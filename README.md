@@ -9,7 +9,7 @@ A mobile-first introduction to RF for systems software engineers working on LTE 
 1. Add the description and ISO publication date to the appropriate row in `course.json`. Two-field rows are shown as upcoming topics.
 2. Add `lessons/NN.md`, using an existing chapter as a template. Put each `@lab N` on its own line with a blank line on either side. Follow it with a fenced Python example that runs with the standard library. Use `@quiz` and `@end` around one `Question|Answer` pair per line and `@check` for each learning objective.
 3. Add `labs/NN-N.html` for each lab. Scope the CSS and JavaScript to its unique section ID. Include a title in an h3, labeled inputs, live results, a chart, presets and reset.
-4. Build and check the book, then push the source changes to `main`. GitHub Actions rebuilds the book, runs checks and publishes the output to GitHub Pages. Inspect the [deployment runs](https://github.com/matanbroner/wireless-engineering/actions/workflows/pages.yml) for status.
+4. Run the build and checks below. Commit the source and rebuilt `docs/` together on `main`. GitHub Pages automatically publishes from `main` → `/docs` when you push the updated book. Check [deployments](https://github.com/matanbroner/wireless-engineering/deployments) for status.
 
 ## Local preview
 
@@ -21,4 +21,4 @@ python3 check.py
 python3 -m http.server --directory docs 8000
 ```
 
-Visit [localhost](http://localhost:8000/). The build generates the HTML, navigation, lab index and search data in `docs/`. Edit `assets/book.css` and `assets/book.js` for shared styling and behavior. Generated pages are excluded from source control.
+Visit [localhost](http://localhost:8000/). The build generates the HTML, navigation, lab index and search data in `docs/`. Edit `assets/book.css` and `assets/book.js` for shared styling and behavior. Regenerate the pages after each change.
