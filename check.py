@@ -30,9 +30,21 @@ for name, page in pages.items():
     for js in re.findall(r"<script>(.*?)</script>", page, re.S):
         subprocess.run(["node", "--check"], input=js, text=True, check=True)
     snippets = re.findall(r'<pre class="python"><code>(.*?)</code>', page, re.S)
-    if name not in ("labs.html", "latest.html"):
+    if name.startswith("day-"):
         assert len(snippets) == page.count('class="lab"') > 0, name
         assert page.count('class="question"') > 0, name
+    grids = re.findall(r'<script type="application/json">(.*?)</script>',page,re.S)
+    if grids:
+        import json
+        assert len(grids)==len(snippets)==3
+        for src, val in zip(snippets, grids):
+            data = json.loads(val)
+            scope = {}
+            exec(unescape(src).split('\nx, y = ')[0],scope)
+            for ix in [0,data['x']['initial'],-1]:
+                for iy in [0,data['y']['initial'],-1]:
+                    output = scope['measure'](data['x']['values'][ix],data['y']['values'][iy])
+                    assert abs(output-data['rows'][iy][ix]) < max(1,abs(output))*1e-7
     for py in snippets:
         subprocess.run([sys.executable, "-I", "-c", unescape(py)], check=True, timeout=10)
     examples += len(snippets)
@@ -40,4 +52,4 @@ for name, page in pages.items():
 for path in docs.glob("*.js"):
     subprocess.run(["node", "--check", str(path)], check=True)
 assert examples == pages["labs.html"].count('class="lablink"')
-print(f"Checked {len(pages)-2} chapters, {examples} experiments and {questions} questions.")
+print(f"Checked {len(pages)-4} chapters, {examples} experiments and {questions} questions.")

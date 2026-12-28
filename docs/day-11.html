@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A spectral peak widens after an FFT change. Did the oscillator drift?">
+<title>Fourier analysis for trace readers - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="11" data-count="40">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>II. The receiver</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" aria-current="page"><b>11.</b> Fourier analysis for trace readers</a>
+<div class="sections"><a href="#determine-the-grid"><b>11.1.</b> Determine the grid</a><a href="#project-one-tone"><b>11.2.</b> Project one tone</a><a href="#choose-a-window"><b>11.3.</b> Choose a window</a><a href="#at-the-engineering-review"><b>11.4.</b> At the engineering review</a><a href="#check-your-understanding"><b>11.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>11.6.</b> Explain it aloud</a></div>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">Fourier analysis for trace readers</a></h1>
+<p>A spectral peak widens after an FFT change. Did the oscillator drift?</p>
+<article><p>A Fourier bin measures resemblance to a particular complex sinusoid. Multiply by the conjugate of that sinusoid and sum. A matching tone stops rotating and accumulates. Other integer-bin tones cancel over the record.</p>
+<h2 id="determine-the-grid"><a href="#determine-the-grid">Determine the grid</a></h2>
+<p>An N-point transform places bins <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">f_s/N</annotation></semantics></math> apart. More real observations increase coherent observation time. Appending zeros gives a denser grid without adding evidence.</p>
+<p><strong>Predict.</strong> What spacing do 2,048 samples at 30.72 MS/s produce?</p>
+<div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Spacing (kHz)">
+<h3>Experiment 1. Spacing (kHz)</h3>
+<script type="application/json">{"x":{"label":"FFT exponent","values":[6,7,8,9,10,11,12,13,14],"initial":5},"y":{"label":"Rate (MS/s)","values":[7.68,15.36,23.04,30.72,38.4,46.08,53.76,61.44],"initial":3},"label":"Spacing (kHz)","rows":[[120.0,60.0,30.0,15.0,7.5,3.75,1.875,0.9375,0.46875],[240.0,120.0,60.0,30.0,15.0,7.5,3.75,1.875,0.9375],[360.0,180.0,90.0,45.0,22.5,11.25,5.625,2.8125,1.40625],[480.0,240.0,120.0,60.0,30.0,15.0,7.5,3.75,1.875],[600.0,300.0,150.0,75.0,37.5,18.75,9.375,4.6875,2.34375],[720.0,360.0,180.0,90.0,45.0,22.5,11.25,5.625,2.8125],[840.0,420.0,210.0,105.0,52.5,26.25,13.125,6.5625,3.28125],[960.0,480.0,240.0,120.0,60.0,30.0,15.0,7.5,3.75]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Spacing (kHz)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = FFT exponent, y = Rate (MS/s)
+def measure(x, y):
+    return y*1000/2**x
+
+x, y = 11, 30.72
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Spacing (kHz) = <strong>15</strong>. Each exponent step doubles FFT size. In an unshifted array frequencies beyond the positive Nyquist edge wrap to the negative half.</p>
+<h2 id="project-one-tone"><a href="#project-one-tone">Project one tone</a></h2>
+<p>Observe 32 complex samples of a tone specified in cycles per block. For candidate bin k the residual is the difference in cycles. Divide by 32 so a centered unit tone reads one.</p>
+<p><strong>Predict.</strong> Move the tone from five cycles to five and a half. Which bin wins?</p>
+<div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Bin amplitude">
+<h3>Experiment 2. Bin amplitude</h3>
+<script type="application/json">{"x":{"label":"Bin index","values":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"initial":5},"y":{"label":"Tone (cycles/block)","values":[2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5,5.25,5.5,5.75,6,6.25,6.5,6.75,7,7.25,7.5,7.75,8,8.25,8.5,8.75,9,9.25,9.5,9.75,10,10.25,10.5,10.75,11,11.25,11.5,11.75,12],"initial":14},"label":"Bin amplitude","rows":[[0,0,1.0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499,0.0359166975,0.0320461024,0.0291822884,0.0270272717,0.0253964111,0.0241706969,0.0232716494],[0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149,0.0524593528,0.0465335169,0.0421755213,0.0389065077,0.0364334355,0.0345689935,0.0331901619],[0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352,0.0383757773,0.0338303822,0.0305104258,0.0280296658,0.0261549312,0.0247385644,0.0236840916],[0,0,0,1.0,0,0,0,0,0,0,0,0,0,0,0,0],[0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499,0.0359166975,0.0320461024,0.0291822884,0.0270272717,0.0253964111,0.0241706969],[0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149,0.0524593528,0.0465335169,0.0421755213,0.0389065077,0.0364334355,0.0345689935],[0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352,0.0383757773,0.0338303822,0.0305104258,0.0280296658,0.0261549312,0.0247385644],[0,0,0,0,1.0,0,0,0,0,0,0,0,0,0,0,0],[0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499,0.0359166975,0.0320461024,0.0291822884,0.0270272717,0.0253964111],[0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149,0.0524593528,0.0465335169,0.0421755213,0.0389065077,0.0364334355],[0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352,0.0383757773,0.0338303822,0.0305104258,0.0280296658,0.0261549312],[0,0,0,0,0,1.0,0,0,0,0,0,0,0,0,0,0],[0.0448309352,0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499,0.0359166975,0.0320461024,0.0291822884,0.0270272717],[0.0607855149,0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149,0.0524593528,0.0465335169,0.0421755213,0.0389065077],[0.0413031499,0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352,0.0383757773,0.0338303822,0.0305104258,0.0280296658],[0,0,0,0,0,0,1.0,0,0,0,0,0,0,0,0,0],[0.0383757773,0.0448309352,0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499,0.0359166975,0.0320461024,0.0291822884],[0.0524593528,0.0607855149,0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149,0.0524593528,0.0465335169,0.0421755213],[0.0359166975,0.0413031499,0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352,0.0383757773,0.0338303822,0.0305104258],[0,0,0,0,0,0,0,1.0,0,0,0,0,0,0,0,0],[0.0338303822,0.0383757773,0.0448309352,0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499,0.0359166975,0.0320461024],[0.0465335169,0.0524593528,0.0607855149,0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149,0.0524593528,0.0465335169],[0.0320461024,0.0359166975,0.0413031499,0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352,0.0383757773,0.0338303822],[0,0,0,0,0,0,0,0,1.0,0,0,0,0,0,0,0],[0.0305104258,0.0338303822,0.0383757773,0.0448309352,0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499,0.0359166975],[0.0421755213,0.0465335169,0.0524593528,0.0607855149,0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149,0.0524593528],[0.0291822884,0.0320461024,0.0359166975,0.0413031499,0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352,0.0383757773],[0,0,0,0,0,0,0,0,0,1.0,0,0,0,0,0,0],[0.0280296658,0.0305104258,0.0338303822,0.0383757773,0.0448309352,0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865,0.0413031499],[0.0389065077,0.0421755213,0.0465335169,0.0524593528,0.0607855149,0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958,0.0607855149],[0.0270272717,0.0291822884,0.0320461024,0.0359166975,0.0413031499,0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185,0.0448309352],[0,0,0,0,0,0,0,0,0,0,1.0,0,0,0,0,0],[0.0261549312,0.0280296658,0.0305104258,0.0338303822,0.0383757773,0.0448309352,0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987,0.0491470865],[0.0364334355,0.0389065077,0.0421755213,0.0465335169,0.0524593528,0.0607855149,0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885,0.0730899958],[0.0253964111,0.0270272717,0.0291822884,0.0320461024,0.0359166975,0.0413031499,0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882,0.0545282185],[0,0,0,0,0,0,0,0,0,0,0,1.0,0,0,0,0],[0.0247385644,0.0261549312,0.0280296658,0.0305104258,0.0338303822,0.0383757773,0.0448309352,0.0545282185,0.0704442882,0.100853317,0.180516012,0.900406713,0.300376782,0.129251537,0.0828497561,0.0613986987],[0.0345689935,0.0364334355,0.0389065077,0.0421755213,0.0465335169,0.0524593528,0.0607855149,0.0730899958,0.0927602885,0.128611313,0.212975526,0.636875508,0.636875508,0.212975526,0.128611313,0.0927602885],[0.0241706969,0.0253964111,0.0270272717,0.0291822884,0.0320461024,0.0359166975,0.0413031499,0.0491470865,0.0613986987,0.0828497561,0.129251537,0.300376782,0.900406713,0.180516012,0.100853317,0.0704442882],[0,0,0,0,0,0,0,0,0,0,0,0,1.0,0,0,0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Bin amplitude"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Bin index, y = Tone (cycles/block)
+def measure(x, y):
+    a=2*pi*(y-x)/32
+    return abs(sum(complex(cos(a*n),sin(a*n)) for n in range(32)))/32
+
+x, y = 5, 5.5
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Bin amplitude = <strong>0.63688</strong>. Two adjacent bins tie at a half-bin offset. Energy also spills farther away. A finite rectangular observation produces leakage even with a perfect oscillator.</p>
+<h2 id="choose-a-window"><a href="#choose-a-window">Choose a window</a></h2>
+<p>A periodic Hann window weights the ends lightly. Normalize by the sum of weights for tone amplitude. A floor keeps the logarithm finite. Compare one bin and 4.5 bins from the tone.</p>
+<p><strong>Predict.</strong> Where does tapering help a weak neighbor most?</p>
+<div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Tone response (dB)">
+<h3>Experiment 3. Tone response (dB)</h3>
+<script type="application/json">{"x":{"label":"Offset (bins)","values":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6],"initial":10},"y":{"label":"Hann (0 off, 1 on)","values":[0,1],"initial":1},"label":"Tone response (dB)","rows":[[0,-0.143210643,-0.57866554,-1.32501386,-2.4178382,-3.91890905,-5.93687234,-8.67896739,-12.6114918,-19.2168956,-120.0,-20.9543144,-16.1221473,-14.0391185,-13.2740668,-13.433406,-14.4255219,-16.3524618,-19.6188195,-25.6679939,-120.0,-26.5261166,-21.3394403,-18.9444649,-17.9025781,-17.8144166,-18.583811,-20.3091643,-23.3921172,-29.273648,-120.0,-29.8360807,-24.5182731,-22.0016417,-20.8465511,-20.6527582,-21.3233331,-22.9560173,-25.9518735,-31.7513727,-120.0,-32.1632,-26.7760712,-24.1936754,-22.976097,-22.7228413,-23.3367518,-24.9153658,-27.8595612,-33.6096411,-120.0,-33.9287583,-28.4980727,-25.8738273,-24.6159999,-24.323998,-24.9005751,-26.4431854,-29.3526299,-35.0691412,-120.0],[0,-0.0560535307,-0.224646253,-0.507093089,-0.905649246,-1.4236127,-2.065483,-2.8371954,-3.74646107,-4.80326407,-6.02059991,-7.41560351,-9.01133649,-10.8397566,-12.9469583,-15.4031755,-18.3239794,-21.922356,-26.6694291,-34.0517456,-120.0,-37.2436449,-33.0947182,-31.6687899,-31.5367385,-32.306786,-33.8889297,-36.3866595,-40.2058665,-46.7911204,-120.0,-48.6752399,-43.9803253,-42.0640518,-41.4885457,-41.8551227,-43.0682403,-45.2268804,-48.7332204,-55.0287368,-120.0,-56.3927597,-51.4633926,-49.3274779,-48.5457343,-48.7182515,-49.7484122,-51.7342529,-55.0771141,-61.2177297,-120.0,-62.2951056,-57.2328681,-54.9703955,-54.0679743,-54.1253025,-55.0454076,-56.9260024,-60.1681328,-66.2122631,-120.0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Tone response (dB)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Offset (bins), y = Hann (0 off, 1 on)
+def measure(x, y):
+    w=[1-y*cos(2*pi*n/32) for n in range(32)]
+    a=2*pi*x/32
+    r=sum(v*complex(cos(a*n),sin(a*n)) for n,v in enumerate(w))
+    return 20*log10(max(1e-6,abs(r)/sum(w)))
+
+x, y = 1, 1
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Tone response (dB) = <strong>-6.0206</strong>. Tapering broadens the main lobe but reduces distant sidelobes. Noise measurements also need squared weights and equivalent noise bandwidth.</p>
+<h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
+<blockquote>
+<p><strong>Can we improve resolution by appending zeros?</strong></p>
+</blockquote>
+<p>We can sample the spectral curve more finely. Resolving close tones usually requires a longer coherent record.</p>
+<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
+<details class="question"><summary>1. Observation time for a 15 kHz grid without padding?</summary><p>The reciprocal is 66.67 µs. A cyclic prefix lies outside this useful interval.</p></details>
+<details class="question"><summary>2. At 8 MS/s with N=8, where is bin 7?</summary><p>Signed index 7−8=−1 represents −1 MHz.</p></details>
+<details class="question"><summary>3. Does padding 1,024 samples at 1.024 MS/s to 4,096 points give 4 ms of evidence?</summary><p>The grid becomes 250 Hz but the nonzero input still spans 1 ms. The extra values interpolate the same finite-record spectrum.</p></details>
+<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
+<p>Distinguish frequency-grid density, resolution and oscillator error using one capture.</p>
+<p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
+<p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
+<p><label class="check"><input type="checkbox">I can answer the review question in my own words.</label></p>
+<p>Further reading — <a href="https://www.dspguide.com/">Smith · The Scientist and Engineer’s Guide to DSP</a></p><div class="end">
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter 11 · 15–20 min</small></div><p><a href="day-12.html">Next chapter — Modulation and constellations</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-10.html" aria-label="Previous chapter, Filtering and convolution" title="Filtering and convolution"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Filtering and convolution</span></a><a class="arrow next" rel="next" href="day-12.html" aria-label="Next chapter, Modulation and constellations" title="Modulation and constellations"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Modulation and constellations</span></a></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
+</body></html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="What do two signed integers in a receive buffer represent?">
+<title>Complex baseband and I/Q - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="9" data-count="40">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>II. The receiver</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" aria-current="page"><b>9.</b> Complex baseband and I/Q</a>
+<div class="sections"><a href="#rotate-the-reference"><b>9.1.</b> Rotate the reference</a><a href="#measure-both-coordinates"><b>9.2.</b> Measure both coordinates</a><a href="#detect-a-channel-swap"><b>9.3.</b> Detect a channel swap</a><a href="#at-the-engineering-review"><b>9.4.</b> At the engineering review</a><a href="#check-your-understanding"><b>9.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>9.6.</b> Explain it aloud</a></div>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">Complex baseband and I/Q</a></h1>
+<p>What do two signed integers in a receive buffer represent?</p>
+<article><p>Track a rotating carrier reference. The in-phase and quadrature coordinates form a complex envelope. Under one common convention the real RF waveform is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Q</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I\cos(2\pi f_ct)-Q\sin(2\pi f_ct)</annotation></semantics></math>. One pair describes one sample.</p>
+<h2 id="rotate-the-reference"><a href="#rotate-the-reference">Rotate the reference</a></h2>
+<p>Multiply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>j</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">I+jQ</annotation></semantics></math> by a unit phasor. Multiplication adds angles while preserving distance from the origin. A projection can vanish even when envelope power is constant. Fix I at one and vary Q.</p>
+<p><strong>Predict.</strong> What does a quarter turn do to the real part of 1+j?</p>
+<div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Rotated I (normalized)">
+<h3>Experiment 1. Rotated I (normalized)</h3>
+<script type="application/json">{"x":{"label":"Rotation (degrees)","values":[-180,-170,-160,-150,-140,-130,-120,-110,-100,-90,-80,-70,-60,-50,-40,-30,-20,-10,0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180],"initial":27},"y":{"label":"Q coordinate","values":[-2,-1.75,-1.5,-1.25,-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1,1.25,1.5,1.75,2],"initial":12},"label":"Rotated I (normalized)","rows":[[-1.0,-1.33210411,-1.62373291,-1.8660254,-2.05161966,-2.1748765,-2.23205081,-2.22140538,-2.14326368,-2.0,-1.79596733,-1.5373651,-1.23205081,-0.889301277,-0.519530776,-0.133974596,0.255652334,0.637511398,1.0,1.33210411,1.62373291,1.8660254,2.05161966,2.1748765,2.23205081,2.22140538,2.14326368,2.0,1.79596733,1.5373651,1.23205081,0.889301277,0.519530776,0.133974596,-0.255652334,-0.637511398,-1.0],[-1.0,-1.28869206,-1.53822787,-1.7410254,-1.89092276,-1.98336539,-2.01554446,-1.98648223,-1.89706175,-1.75,-1.54976539,-1.30244194,-1.01554446,-0.697790166,-0.358833874,-0.00897459622,0.34115737,0.680923442,1.0,1.28869206,1.53822787,1.7410254,1.89092276,1.98336539,2.01554446,1.98648223,1.89706175,1.75,1.54976539,1.30244194,1.01554446,0.697790166,0.358833874,0.00897459622,-0.34115737,-0.680923442,-1.0],[-1.0,-1.24528002,-1.45272284,-1.6160254,-1.73022586,-1.79185427,-1.79903811,-1.75155907,-1.65085981,-1.5,-1.30356345,-1.06751879,-0.799038106,-0.506279055,-0.198136971,0.116025404,0.426662406,0.724335487,1.0,1.24528002,1.45272284,1.6160254,1.73022586,1.79185427,1.79903811,1.75155907,1.65085981,1.5,1.30356345,1.06751879,0.799038106,0.506279055,0.198136971,-0.116025404,-0.426662406,-0.724335487,-1.0],[-1.0,-1.20186798,-1.3672178,-1.4910254,-1.56952896,-1.60034316,-1.58253175,-1.51663592,-1.40465787,-1.25,-1.05736151,-0.832595633,-0.582531755,-0.314767944,-0.037440069,0.241025404,0.512167442,0.767747531,1.0,1.20186798,1.3672178,1.4910254,1.56952896,1.60034316,1.58253175,1.51663592,1.40465787,1.25,1.05736151,0.832595633,0.582531755,0.314767944,0.037440069,-0.241025404,-0.512167442,-0.767747531,-1.0],[-1.0,-1.15845593,-1.28171276,-1.3660254,-1.40883205,-1.40883205,-1.3660254,-1.28171276,-1.15845593,-1.0,-0.811159575,-0.597672477,-0.366025404,-0.123256833,0.123256833,0.366025404,0.597672477,0.811159575,1.0,1.15845593,1.28171276,1.3660254,1.40883205,1.40883205,1.3660254,1.28171276,1.15845593,1.0,0.811159575,0.597672477,0.366025404,0.123256833,-0.123256833,-0.366025404,-0.597672477,-0.811159575,-1.0],[-1.0,-1.11504389,-1.19620773,-1.2410254,-1.24813515,-1.21732094,-1.14951905,-1.04678961,-0.912253992,-0.75,-0.564957637,-0.362749322,-0.149519053,0.0682542773,0.283953736,0.491025404,0.683177513,0.85457162,1.0,1.11504389,1.19620773,1.2410254,1.24813515,1.21732094,1.14951905,1.04678961,0.912253992,0.75,0.564957637,0.362749322,0.149519053,-0.0682542773,-0.283953736,-0.491025404,-0.683177513,-0.85457162,-1.0],[-1.0,-1.07163184,-1.11070269,-1.1160254,-1.08743825,-1.02580983,-0.933012702,-0.811866454,-0.666052054,-0.5,-0.318755699,-0.127826167,0.0669872981,0.259765388,0.444650638,0.616025404,0.768682549,0.897983664,1.0,1.07163184,1.11070269,1.1160254,1.08743825,1.02580983,0.933012702,0.811866454,0.666052054,0.5,0.318755699,0.127826167,-0.0669872981,-0.259765388,-0.444650638,-0.616025404,-0.768682549,-0.897983664,-1.0],[-1.0,-1.0282198,-1.02519766,-0.991025404,-0.926741346,-0.83429872,-0.716506351,-0.576943299,-0.419850116,-0.25,-0.0725537606,0.107096988,0.283493649,0.451276499,0.605347541,0.741025404,0.854187585,0.941395709,1.0,1.0282198,1.02519766,0.991025404,0.926741346,0.83429872,0.716506351,0.576943299,0.419850116,0.25,0.0725537606,-0.107096988,-0.283493649,-0.451276499,-0.605347541,-0.741025404,-0.854187585,-0.941395709,-1.0],[-1.0,-0.984807753,-0.939692621,-0.866025404,-0.766044443,-0.64278761,-0.5,-0.342020143,-0.173648178,0,0.173648178,0.342020143,0.5,0.64278761,0.766044443,0.866025404,0.939692621,0.984807753,1.0,0.984807753,0.939692621,0.866025404,0.766044443,0.64278761,0.5,0.342020143,0.173648178,0,-0.173648178,-0.342020143,-0.5,-0.64278761,-0.766044443,-0.866025404,-0.939692621,-0.984807753,-1.0],[-1.0,-0.941395709,-0.854187585,-0.741025404,-0.605347541,-0.451276499,-0.283493649,-0.107096988,0.0725537606,0.25,0.419850116,0.576943299,0.716506351,0.83429872,0.926741346,0.991025404,1.02519766,1.0282198,1.0,0.941395709,0.854187585,0.741025404,0.605347541,0.451276499,0.283493649,0.107096988,-0.0725537606,-0.25,-0.419850116,-0.576943299,-0.716506351,-0.83429872,-0.926741346,-0.991025404,-1.02519766,-1.0282198,-1.0],[-1.0,-0.897983664,-0.768682549,-0.616025404,-0.444650638,-0.259765388,-0.0669872981,0.127826167,0.318755699,0.5,0.666052054,0.811866454,0.933012702,1.02580983,1.08743825,1.1160254,1.11070269,1.07163184,1.0,0.897983664,0.768682549,0.616025404,0.444650638,0.259765388,0.0669872981,-0.127826167,-0.318755699,-0.5,-0.666052054,-0.811866454,-0.933012702,-1.02580983,-1.08743825,-1.1160254,-1.11070269,-1.07163184,-1.0],[-1.0,-0.85457162,-0.683177513,-0.491025404,-0.283953736,-0.0682542773,0.149519053,0.362749322,0.564957637,0.75,0.912253992,1.04678961,1.14951905,1.21732094,1.24813515,1.2410254,1.19620773,1.11504389,1.0,0.85457162,0.683177513,0.491025404,0.283953736,0.0682542773,-0.149519053,-0.362749322,-0.564957637,-0.75,-0.912253992,-1.04678961,-1.14951905,-1.21732094,-1.24813515,-1.2410254,-1.19620773,-1.11504389,-1.0],[-1.0,-0.811159575,-0.597672477,-0.366025404,-0.123256833,0.123256833,0.366025404,0.597672477,0.811159575,1.0,1.15845593,1.28171276,1.3660254,1.40883205,1.40883205,1.3660254,1.28171276,1.15845593,1.0,0.811159575,0.597672477,0.366025404,0.123256833,-0.123256833,-0.366025404,-0.597672477,-0.811159575,-1.0,-1.15845593,-1.28171276,-1.3660254,-1.40883205,-1.40883205,-1.3660254,-1.28171276,-1.15845593,-1.0],[-1.0,-0.767747531,-0.512167442,-0.241025404,0.037440069,0.314767944,0.582531755,0.832595633,1.05736151,1.25,1.40465787,1.51663592,1.58253175,1.60034316,1.56952896,1.4910254,1.3672178,1.20186798,1.0,0.767747531,0.512167442,0.241025404,-0.037440069,-0.314767944,-0.582531755,-0.832595633,-1.05736151,-1.25,-1.40465787,-1.51663592,-1.58253175,-1.60034316,-1.56952896,-1.4910254,-1.3672178,-1.20186798,-1.0],[-1.0,-0.724335487,-0.426662406,-0.116025404,0.198136971,0.506279055,0.799038106,1.06751879,1.30356345,1.5,1.65085981,1.75155907,1.79903811,1.79185427,1.73022586,1.6160254,1.45272284,1.24528002,1.0,0.724335487,0.426662406,0.116025404,-0.198136971,-0.506279055,-0.799038106,-1.06751879,-1.30356345,-1.5,-1.65085981,-1.75155907,-1.79903811,-1.79185427,-1.73022586,-1.6160254,-1.45272284,-1.24528002,-1.0],[-1.0,-0.680923442,-0.34115737,0.00897459622,0.358833874,0.697790166,1.01554446,1.30244194,1.54976539,1.75,1.89706175,1.98648223,2.01554446,1.98336539,1.89092276,1.7410254,1.53822787,1.28869206,1.0,0.680923442,0.34115737,-0.00897459622,-0.358833874,-0.697790166,-1.01554446,-1.30244194,-1.54976539,-1.75,-1.89706175,-1.98648223,-2.01554446,-1.98336539,-1.89092276,-1.7410254,-1.53822787,-1.28869206,-1.0],[-1.0,-0.637511398,-0.255652334,0.133974596,0.519530776,0.889301277,1.23205081,1.5373651,1.79596733,2.0,2.14326368,2.22140538,2.23205081,2.1748765,2.05161966,1.8660254,1.62373291,1.33210411,1.0,0.637511398,0.255652334,-0.133974596,-0.519530776,-0.889301277,-1.23205081,-1.5373651,-1.79596733,-2.0,-2.14326368,-2.22140538,-2.23205081,-2.1748765,-2.05161966,-1.8660254,-1.62373291,-1.33210411,-1.0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Rotated I (normalized)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Rotation (degrees), y = Q coordinate
+def measure(x, y):
+    a=radians(x)
+    return cos(a)-y*sin(a)
+
+x, y = 90, 1
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Rotated I (normalized) = <strong>-1</strong>. At 90° the new I equals negative old Q. The new Q equals old I. Common phase error can scramble symbol decisions without moving RSSI.</p>
+<h2 id="measure-both-coordinates"><a href="#measure-both-coordinates">Measure both coordinates</a></h2>
+<p>Normalized instantaneous power is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I^2+Q^2</annotation></semantics></math>. Average these values across samples. Physical watts additionally need calibration, impedance and a scale convention.</p>
+<p><strong>Predict.</strong> Double both coordinates. How many dB does power gain?</p>
+<div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Power change (dB)">
+<h3>Experiment 2. Power change (dB)</h3>
+<script type="application/json">{"x":{"label":"Amplitude gain","values":[0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3],"initial":7},"y":{"label":"Phase (degrees)","values":[0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,225,240,255,270,285,300,315,330,345,360],"initial":3},"label":"Power change (dB)","rows":[[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509],[-12.0411998,-6.02059991,-2.49877473,0,1.93820026,3.52182518,4.86076097,6.02059991,7.04365036,7.95880017,8.78665388,9.54242509]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Power change (dB)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Amplitude gain, y = Phase (degrees)
+def measure(x, y):
+    a=radians(y)
+    i=x*cos(a)
+    q=x*sin(a)
+    return 10*log10(i*i+q*q)
+
+x, y = 2, 45
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Power change (dB) = <strong>6.0206</strong>. Changing phase has no effect. Averaging complex samples before squaring can instead cancel opposite phases and hide energy.</p>
+<h2 id="detect-a-channel-swap"><a href="#detect-a-channel-swap">Detect a channel swap</a></h2>
+<p>Interchanging coordinates transforms z into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><msup><mi>z</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">jz^*</annotation></semantics></math>. Conjugation reverses rotation and the constant factor adds a quarter turn. At 1 MS/s multiply sample one by the conjugate of sample zero and measure the signed angle.</p>
+<p><strong>Predict.</strong> What sign does a positive test tone acquire after swapping I and Q?</p>
+<div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Estimated tone (kHz)">
+<h3>Experiment 3. Estimated tone (kHz)</h3>
+<script type="application/json">{"x":{"label":"Tone (kHz)","values":[-450,-425,-400,-375,-350,-325,-300,-275,-250,-225,-200,-175,-150,-125,-100,-75,-50,-25,0,25,50,75,100,125,150,175,200,225,250,275,300,325,350,375,400,425,450],"initial":23},"y":{"label":"Swap (0 off, 1 on)","values":[0,1],"initial":1},"label":"Estimated tone (kHz)","rows":[[-450.0,-425.0,-400.0,-375.0,-350.0,-325.0,-300.0,-275.0,-250.0,-225.0,-200.0,-175.0,-150.0,-125.0,-100.0,-75.0,-50.0,-25.0,0,25.0,50.0,75.0,100.0,125.0,150.0,175.0,200.0,225.0,250.0,275.0,300.0,325.0,350.0,375.0,400.0,425.0,450.0],[450.0,425.0,400.0,375.0,350.0,325.0,300.0,275.0,250.0,225.0,200.0,175.0,150.0,125.0,100.0,75.0,50.0,25.0,0,-25.0,-50.0,-75.0,-100.0,-125.0,-150.0,-175.0,-200.0,-225.0,-250.0,-275.0,-300.0,-325.0,-350.0,-375.0,-400.0,-425.0,-450.0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Estimated tone (kHz)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Tone (kHz), y = Swap (0 off, 1 on)
+def measure(x, y):
+    a=2*pi*x/1000
+    z=complex(cos(a),sin(a))
+    p=complex(z.imag,z.real)*(-1j) if y else z
+    return atan2(p.imag,p.real)*1000/(2*pi)
+
+x, y = 125, 1
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Estimated tone (kHz) = <strong>-125</strong>. A constant phase offset cancels. The mirror survives. A signed tone is a better format test than total power.</p>
+<h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
+<blockquote>
+<p><strong>What belongs in the buffer contract?</strong></p>
+</blockquote>
+<p>Specify order, sign, scale, saturation, sample clock, center frequency and timestamp origin. Include a known tone.</p>
+<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
+<details class="question"><summary>1. What power does 3+4j represent?</summary><p>Magnitude is five and normalized power is 25. Calibration determines watts.</p></details>
+<details class="question"><summary>2. Two samples are 1 and −1. Average power?</summary><p>Both contribute one unit. Averaging first would give zero.</p></details>
+<details class="question"><summary>3. A tone advances 45 degrees each sample at 8 MS/s. How fast does it rotate?</summary><p>One turn takes eight samples. The signed frequency is +1 MHz under the positive-phase convention.</p></details>
+<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
+<p>Describe a bug that preserves power but mirrors a spectrum and give a test for it.</p>
+<p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
+<p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
+<p><label class="check"><input type="checkbox">I can answer the review question in my own words.</label></p>
+<p>Further reading — <a href="https://www.dspguide.com/">Smith · The Scientist and Engineer’s Guide to DSP</a> · <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a></p><div class="end">
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter 9 · 15–20 min</small></div><p><a href="day-10.html">Next chapter — Filtering and convolution</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-08.html" aria-label="Previous chapter, Sampling and aliasing" title="Sampling and aliasing"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Sampling and aliasing</span></a><a class="arrow next" rel="next" href="day-10.html" aria-label="Next chapter, Filtering and convolution" title="Filtering and convolution"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Filtering and convolution</span></a></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
+</body></html>

@@ -67,7 +67,7 @@ function progress() {
     if (done) count++
     a.classList.toggle('done', done)
   }
-  $('#done').textContent = count + ' of ' + document.body.dataset.count + ' lessons'
+  $('#done').textContent = count + ' of ' + document.body.dataset.count + ' chapters'
   if (complete) complete.checked = get('done-' + day) === '1'
   all('.check input').forEach((x,i) => {
     const key = 'check-' + day + '-' + i
@@ -101,13 +101,13 @@ function results() {
   box.replaceChildren()
   if (!query) return
   const hits = entries.filter(([t,l,x,i]) =>
-    query.split(/\s+/).every(word => (t+' '+x+' day '+i).toLowerCase().includes(word)))
+    query.split(/\s+/).every(word => (t+' '+x+' chapter '+i+' day '+i).toLowerCase().includes(word)))
   hits.sort((a,b) => Number(b[0].toLowerCase().includes(query)) - Number(a[0].toLowerCase().includes(query)))
   for (const [title, url, text, i] of hits) {
     const a = document.createElement('a'), sub = document.createElement('small')
     a.href = url
     a.textContent = title
-    sub.textContent = 'Day ' + i + ' · ' + entries.find(e => e[3] === i)[0]
+    sub.textContent = i > 0 ? 'Chapter ' + i + ' · ' + entries.find(e => e[3] === i)[0] : 'Field reference'
     a.append(sub)
     a.onclick = () => showSearch(false, false)
     box.append(a)

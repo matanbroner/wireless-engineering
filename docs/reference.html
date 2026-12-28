@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Diagnostics, formulas, terminology and further reading">
+<title>Field reference - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="-2" data-count="40">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" aria-current="page">Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>II. The receiver</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">Field reference</a></h1>
+<p>Diagnostics, formulas, terminology and further reading</p>
+<article><h2 id="first-five-minutes"><a href="#first-five-minutes">First five minutes</a></h2>
+<ol type="1">
+<li><strong>Name the regression.</strong> Choose one numerator, denominator and time interval. Distinguish first-shot BLER, final discard rate, goodput, airtime efficiency and deadline misses.</li>
+<li><strong>Align time.</strong> Join observations by carrier, cell, direction, UE, slot, symbol range and numerology. Carry the measurement epoch, grant application time, decoder outcome and report delivery time separately.</li>
+<li><strong>Trace the power.</strong> Record commanded, limited and measured total power. Label the reference plane, calibration, bandwidth, AGC state, antenna combination and noise estimator. Compare like resources.</li>
+<li><strong>Trace the block.</strong> Keep PRBs, layer count, waveform, MCS table and index, TBS, HARQ process, NDI, RV and CRC. Separate new payload from retries and padding.</li>
+<li><strong>Choose a falsifier.</strong> Repeat one controlled intervention and record which competing hypothesis it rules out. Retain both successes and failures to avoid selection bias.</li>
+</ol>
+<div style="overflow-x:auto"><table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Compare next</th>
+<th style="text-align: center;">Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">+3 dB idle power</td>
+<td style="text-align: left;">Density, window, AGC</td>
+<td style="text-align: center;"><a href="day-37.html">37</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Power plateau</td>
+<td style="text-align: left;">Request, maximum, actual power</td>
+<td style="text-align: center;"><a href="day-29.html">29</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Negative headroom</td>
+<td style="text-align: left;">Reference grant, age, new width</td>
+<td style="text-align: center;"><a href="day-30.html">30</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mirrored spectrum</td>
+<td style="text-align: left;">Known signed tone and I/Q order</td>
+<td style="text-align: center;"><a href="day-09.html">9</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bad edge subcarriers</td>
+<td style="text-align: left;">Pilot residual, filter, notch</td>
+<td style="text-align: center;"><a href="day-25.html">25</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BLER bursts</td>
+<td style="text-align: left;">Neighbor overlap and timing residual</td>
+<td style="text-align: center;"><a href="day-06.html">6</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">High-power failures</td>
+<td style="text-align: left;">Attenuate after PA, then reduce drive</td>
+<td style="text-align: center;"><a href="day-38.html">38</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Clean link, idle slots</td>
+<td style="text-align: left;">Process availability and feedback delay</td>
+<td style="text-align: center;"><a href="day-32.html">32</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Uplink slows near overhead</td>
+<td style="text-align: left;">Beam age and Doppler rate</td>
+<td style="text-align: center;"><a href="day-34.html">34</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Efficiency falls after wider grants</td>
+<td style="text-align: left;">Unique bytes per RB-symbol</td>
+<td style="text-align: center;"><a href="day-39.html">39</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formula-sheet"><a href="#formula-sheet">Formula sheet</a></h2>
+<p>Use linear units inside sums and logarithms. The numerical bandwidth in noise expressions is in hertz. A gain in dB can be added to a level in dBm.</p>
+<div style="overflow-x:auto"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: left;">Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Power ratio</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msup><mn>10</mn><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mi>/</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">G=10^{g_{\mathrm{dB}}/10}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Amplitude ratio at equal impedance</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mn>10</mn><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mi>/</mi><mn>20</mn></mrow></msup></mrow><annotation encoding="application/x-tex">A=10^{g_{\mathrm{dB}}/20}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Milliwatts from dBm</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mi>/</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{P_{\mathrm{dBm}}/10}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Equal power, M simultaneous RBs</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>−</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mi>M</mi></mrow><annotation encoding="application/x-tex">P_{\mathrm{RB}}=P_{\mathrm{total}}-10\log_{10}M</annotation></semantics></math> in dBm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EIRP</td>
+<td style="text-align: left;">Conducted dBm − feed loss dB + directional gain dBi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Free-space loss</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>d</mi><mi>/</mi><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">20\log_{10}(4\pi d/\lambda)</annotation></semantics></math> dB with equal length units</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thermal power</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>T</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">kTB</annotation></semantics></math> watts, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1.380649</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>23</mn></mrow></msup></mrow><annotation encoding="application/x-tex">k=1.380649\times10^{-23}</annotation></semantics></math> J/K</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Receiver floor at 290 K</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>174</mn><mo>+</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mi>B</mi><mo>+</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">F</mi></mrow></mrow><annotation encoding="application/x-tex">-174+10\log_{10}B+\mathrm{NF}</annotation></semantics></math> dBm, approximately</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Linear SINR</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mo>∑</mo><msub><mi>I</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S/(N+\sum I_k)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Normalized sample power</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I^2+Q^2</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RMS EVM</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>r</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>/</mi><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\sum|r-s|^2/\sum|s|^2}</annotation></semantics></math> after stated corrections</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PAPR</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>/</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max|x|^2/\mathrm{mean}(|x|^2)</annotation></semantics></math> in linear units</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FFT spacing</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">f_s/N</annotation></semantics></math> Hz for N samples and sample rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>s</mi></msub><annotation encoding="application/x-tex">f_s</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OFDM useful time</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">1/\Delta f</annotation></semantics></math> seconds</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">One RB</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">12\Delta f</annotation></semantics></math> Hz</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Doppler</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><msub><mi>f</mi><mi>c</mi></msub><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">v_{\mathrm{closing}} f_c/c</annotation></semantics></math> Hz to first order</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ideal information rate</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B\log_2(1+\mathrm{SNR})</annotation></semantics></math> bit/s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Efficiency</td>
+<td style="text-align: left;">Distinct delivered payload bits divided by scheduled RB-symbols including retries</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="numbers-worth-remembering"><a href="#numbers-worth-remembering">Numbers worth remembering</a></h2>
+<ul>
+<li>+3.01 dB doubles power. +6.02 dB doubles voltage at fixed impedance. +10 dB multiplies power by ten.</li>
+<li>0 dBm is 1 mW. 23 dBm is about 200 mW. 30 dBm is 1 W.</li>
+<li>At 2 GHz, wavelength is about 15 cm. One microsecond of free-space travel is about 300 m.</li>
+<li>At 15 kHz spacing an RB spans 180 kHz. Ten RBs at 290 K and 5 dB NF give approximately −106.45 dBm noise using the rounded density.</li>
+</ul>
+<h2 id="glossary"><a href="#glossary">Glossary</a></h2>
+<p><strong>ACLR</strong> — Adjacent channel leakage ratio. A filtered wanted-to-adjacent power ratio.</p>
+<p><strong>ADC / DAC</strong> — Analog-to-digital and digital-to-analog converters. The boundaries between continuous hardware signals and digital samples.</p>
+<p><strong>AGC</strong> — Automatic gain control. Adjusts receiver gain to use converter range.</p>
+<p><strong>BLER</strong> — Block error rate. Specify whether the denominator counts first attempts, all attempts or complete HARQ sequences.</p>
+<p><strong>BSR</strong> — Buffer status report. A MAC indication of queued uplink data by logical channel group.</p>
+<p><strong>CP</strong> — Cyclic prefix. A repeated tail used as a guard before an OFDM symbol.</p>
+<p><strong>CQI / CSI</strong> — Channel quality indicator and channel state information. CQI is one possible part of a CSI report.</p>
+<p><strong>CRC</strong> — Cyclic redundancy check. Used here to detect decoding errors.</p>
+<p><strong>dB / dBi / dBm</strong> — A logarithmic ratio, directional antenna gain relative to isotropic, and power referenced to one milliwatt.</p>
+<p><strong>DCI</strong> — Downlink control information. Can convey scheduling and power-control commands.</p>
+<p><strong>DFT / FFT</strong> — Discrete Fourier transform and an efficient family of algorithms for computing it. The inverse maps bins to time samples.</p>
+<p><strong>DM-RS</strong> — Demodulation reference signal. Known symbols used to estimate the channel for demodulation.</p>
+<p><strong>EIRP</strong> — Equivalent isotropically radiated power in a stated direction.</p>
+<p><strong>EVM</strong> — Error vector magnitude. Normalized residual between measured and reference symbols.</p>
+<p><strong>gNB / eNB</strong> — NR and LTE base stations respectively.</p>
+<p><strong>HARQ</strong> — Hybrid automatic repeat request. Combines coding with further transmissions and receiver evidence retention.</p>
+<p><strong>I/Q</strong> — In-phase and quadrature coordinates of complex samples.</p>
+<p><strong>INR</strong> — Interference-to-noise power ratio.</p>
+<p><strong>LDPC</strong> — Low-density parity-check coding, used for NR shared-channel data.</p>
+<p><strong>LLR</strong> — Log-likelihood ratio. Check which bit value receives a positive sign.</p>
+<p><strong>LNA / PA</strong> — Low-noise amplifier at the receiver and power amplifier at the transmitter.</p>
+<p><strong>MAC / PHY</strong> — Medium access control and physical layer. The scheduler chooses resources and the physical layer maps and decodes the waveform.</p>
+<p><strong>MCS</strong> — Modulation and coding scheme. Interpretation requires the active table.</p>
+<p><strong>MIMO</strong> — Multiple-input multiple-output transmission using multiple antenna ports and receive observations.</p>
+<p><strong>NDI / RV</strong> — New data indicator and redundancy version. Track HARQ generation and which coded positions are conveyed.</p>
+<p><strong>NF</strong> — Noise figure. Receiver SNR degradation in dB for a reference-temperature input.</p>
+<p><strong>NTN</strong> — Non-terrestrial network. May include service and feeder links with different propagation and compensation terms.</p>
+<p><strong>OFDM</strong> — Orthogonal frequency-division multiplexing. Integer-spaced tones are orthogonal over a common useful interval.</p>
+<p><strong>PAPR</strong> — Peak-to-average power ratio. State the observation interval and sampling convention.</p>
+<p><strong>PF</strong> — Proportional fair scheduling. Weighs current opportunity against recent service.</p>
+<p><strong>PH / PHR</strong> — Power headroom and its report. Identify serving cell, power reference and report age.</p>
+<p><strong>PRB / RE</strong> — Physical resource block and resource element. An RE is one subcarrier in one OFDM symbol on a given port. An RB describes frequency width.</p>
+<p><strong>PSD</strong> — Power spectral density. Power per unit bandwidth.</p>
+<p><strong>PUSCH</strong> — Physical uplink shared channel, carrying scheduled uplink data and sometimes control information.</p>
+<p><strong>QPSK / QAM</strong> — Quadrature phase-shift keying and quadrature amplitude modulation. Four QPSK labels carry two coded bits. Square 64-QAM carries six.</p>
+<p><strong>RSRP / RSRQ / RSSI</strong> — Reference signal received power, reference signal received quality and received signal strength indicator. Identify the measurement resource and bandwidth.</p>
+<p><strong>SNR / SINR</strong> — Signal-to-noise and signal-to-interference-plus-noise ratios.</p>
+<p><strong>TA / TPC</strong> — Timing advance and transmit power control.</p>
+<p><strong>TBS</strong> — Transport block size. A scheduled bit count before the physical layer adds the transport block CRC.</p>
+<p><strong>UE</strong> — User equipment, such as a handset or modem.</p>
+<h2 id="specifications-and-textbooks"><a href="#specifications-and-textbooks">Specifications and textbooks</a></h2>
+<p>Use the link matching the question. These editions are reading anchors from several releases. Check the negotiated release, active configuration and applicable change requests for implementation work.</p>
+<ul>
+<li>For waveform mapping start with TS 38.211 sections 4–6. For coding and rate matching see TS 38.212 section 5.</li>
+<li>For power control see TS 38.213 section 7. For TBS and MCS procedures see TS 38.214 sections 5–6. For MAC reporting see TS 38.321 section 5.4.</li>
+<li>For reference signal measurements see TS 38.215 section 5. Use TS 38.101-1 for the FR1 transmitter test context. For NTN architecture start with TS 38.300.</li>
+<li>For derivations read Tse and Viswanath on fading, diversity, capacity and spatial multiplexing. Smith is a practical companion for discrete-time signals.</li>
+</ul><ol><li><a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/17.10.00_60/ts_138214v171000p.pdf">3GPP TS 38.214 · NR data procedures</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf">3GPP TS 38.213 · NR control procedures</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.02.00_60/ts_138321v180200p.pdf">3GPP TS 38.321 · NR MAC</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/18.02.00_60/ts_138215v180200p.pdf">3GPP TS 38.215 · NR measurements</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/15.21.00_60/ts_13810101v152100p.pdf">3GPP TS 38.101-1 · FR1 UE radio requirements</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/17.11.00_60/ts_138300v171100p.pdf">3GPP TS 38.300 · NR architecture and NTN</a></li><li><a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></li><li><a href="https://www.dspguide.com/">Smith · The Scientist and Engineer’s Guide to DSP</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/136200_136299/136213/12.13.00_60/ts_136213v121300p.pdf">3GPP TS 36.213 · LTE physical layer procedures</a></li><li><a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/16.09.00_60/ts_138212v160900p.pdf">3GPP TS 38.212 · NR coding and multiplexing</a></li><li><a href="https://www.analog.com/en/resources/technical-articles/why-millimeter-wave-requires-a-different-approach.html">Analog Devices · Power amplifier linearization</a></li></ol></article>
+<div class="arrows"></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
+</body></html>

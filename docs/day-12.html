@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Why does doubling the number of coded bits per symbol demand a cleaner receiver?">
+<title>Modulation and constellations - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="12" data-count="40">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>II. The receiver</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" aria-current="page"><b>12.</b> Modulation and constellations</a>
+<div class="sections"><a href="#keep-energy-comparable"><b>12.1.</b> Keep energy comparable</a><a href="#watch-a-decision-change"><b>12.2.</b> Watch a decision change</a><a href="#count-coded-positions"><b>12.3.</b> Count coded positions</a><a href="#at-the-engineering-review"><b>12.4.</b> At the engineering review</a><a href="#check-your-understanding"><b>12.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>12.6.</b> Explain it aloud</a></div>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">Modulation and constellations</a></h1>
+<p>Why does doubling the number of coded bits per symbol demand a cleaner receiver?</p>
+<article><p>A mapper groups coded bits into labels and selects a complex point for each label. Plot I horizontally and Q vertically. A QPSK constellation has four possible points. Square 16-QAM has four levels per axis, giving sixteen possible pairs.</p>
+<h2 id="keep-energy-comparable"><a href="#keep-energy-comparable">Keep energy comparable</a></h2>
+<p>Choose odd integer levels symmetric around zero. For L levels the average squared coordinate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">(L^2-1)/3</annotation></semantics></math>. Divide both axes by the square root of twice that average to make mean symbol energy one. This comparison assumes equiprobable points.</p>
+<p><strong>Predict.</strong> What happens to nearest-neighbor distance from QPSK to 64-QAM?</p>
+<div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Minimum distance (amplitude)">
+<h3>Experiment 1. Minimum distance (amplitude)</h3>
+<script type="application/json">{"x":{"label":"Bits per axis","values":[1,2,3,4,5],"initial":1},"y":{"label":"Mean symbol energy","values":[1,2,3,4,5],"initial":0},"label":"Minimum distance (amplitude)","rows":[[1.41421356,0.632455532,0.3086067,0.153392998,0.0765839581],[2.0,0.894427191,0.43643578,0.216930458,0.108306072],[2.44948974,1.09544512,0.534522484,0.265684466,0.132647306],[2.82842712,1.26491106,0.6172134,0.306785996,0.153167916],[3.16227766,1.41421356,0.690065559,0.34299717,0.171246936]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Minimum distance (amplitude)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Bits per axis, y = Mean symbol energy
+def measure(x, y):
+    levels=2**x
+    return 2*sqrt(3*y/(2*(levels**2-1)))
+
+x, y = 2, 1
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Minimum distance (amplitude) = <strong>0.63246</strong>. At fixed energy the outer extent changes little while the spacing shrinks. This is the geometric cost behind higher required SNR.</p>
+<h2 id="watch-a-decision-change"><a href="#watch-a-decision-change">Watch a decision change</a></h2>
+<p>The positive 16-QAM coordinates before normalization are 1 and 3. Their boundary is 2. Add an error along I and choose the closest allowed value. Break exact ties toward the smaller coordinate.</p>
+<p><strong>Predict.</strong> How far can the inner point move toward the outer one?</p>
+<div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Decided I (raw units)">
+<h3>Experiment 2. Decided I (raw units)</h3>
+<script type="application/json">{"x":{"label":"I error (raw units)","values":[-4,-3.75,-3.5,-3.25,-3,-2.75,-2.5,-2.25,-2,-1.75,-1.5,-1.25,-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4],"initial":19},"y":{"label":"Sent I (raw units)","values":[1,3],"initial":0},"label":"Decided I (raw units)","rows":[[-3.0,-3.0,-3.0,-3.0,-3.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0],[-1.0,-1.0,-1.0,-1.0,-1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Decided I (raw units)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = I error (raw units), y = Sent I (raw units)
+def measure(x, y):
+    return min([-3,-1,1,3],key=lambda a:abs(a-x-y))
+
+x, y = 0.75, 1
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Decided I (raw units) = <strong>1</strong>. A large movement away from the center on an outer point may leave its label intact. Equal error magnitude need not imply equal hard decisions.</p>
+<h2 id="count-coded-positions"><a href="#count-coded-positions">Count coded positions</a></h2>
+<p>One layer contributes one constellation symbol per data resource element. Each point carries the base-two logarithm of the constellation size in coded bits. Exclude pilot and reserved positions before multiplying.</p>
+<p><strong>Predict.</strong> Does 256-QAM carry sixteen times as many bits as 16-QAM?</p>
+<div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Coded bits">
+<h3>Experiment 3. Coded bits</h3>
+<script type="application/json">{"x":{"label":"Bits per axis","values":[1,2,3,4],"initial":3},"y":{"label":"Data elements","values":[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500],"initial":5},"label":"Coded bits","rows":[[200.0,400.0,600.0,800.0],[400.0,800.0,1200.0,1600.0],[600.0,1200.0,1800.0,2400.0],[800.0,1600.0,2400.0,3200.0],[1000.0,2000.0,3000.0,4000.0],[1200.0,2400.0,3600.0,4800.0],[1400.0,2800.0,4200.0,5600.0],[1600.0,3200.0,4800.0,6400.0],[1800.0,3600.0,5400.0,7200.0],[2000.0,4000.0,6000.0,8000.0],[2200.0,4400.0,6600.0,8800.0],[2400.0,4800.0,7200.0,9600.0],[2600.0,5200.0,7800.0,10400.0],[2800.0,5600.0,8400.0,11200.0],[3000.0,6000.0,9000.0,12000.0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Coded bits"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Bits per axis, y = Data elements
+def measure(x, y):
+    return 2*x*y
+
+x, y = 4, 600
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Coded bits = <strong>4800</strong>. Moving from four to eight bits per symbol doubles the label capacity. Redundancy, overhead and decoding failures still separate this count from useful bytes.</p>
+<h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
+<blockquote>
+<p><strong>Can we enable higher QAM based on RSSI?</strong></p>
+</blockquote>
+<p>Inspect equalized decision clouds and residual errors at the relevant power. Extra received energy might be interference.</p>
+<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
+<details class="question"><summary>1. Why divide 16-QAM by √10?</summary><p>Each axis averages (1+9)/2=5 in squared amplitude. Two axes give ten.</p></details>
+<details class="question"><summary>2. How many 64-QAM symbols carry 1,200 coded bits on one layer?</summary><p>Six coded bits per point gives 200 symbols.</p></details>
+<details class="question"><summary>3. What is the minimum normalized spacing of square 64-QAM?</summary><p>There are eight levels per axis and mean raw energy is 2(64−1)/3=42. Divide the raw spacing of 2 by √42 to get about 0.309.</p></details>
+<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
+<p>Sketch the normalized constellations and explain why extra labels cost margin.</p>
+<p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
+<p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
+<p><label class="check"><input type="checkbox">I can answer the review question in my own words.</label></p>
+<p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a> · <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></p><div class="end">
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter 12 · 15–20 min</small></div><p><a href="day-13.html">Next chapter — Decisions and soft information</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-11.html" aria-label="Previous chapter, Fourier analysis for trace readers" title="Fourier analysis for trace readers"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Fourier analysis for trace readers</span></a><a class="arrow next" rel="next" href="day-13.html" aria-label="Next chapter, Decisions and soft information" title="Decisions and soft information"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Decisions and soft information</span></a></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
+</body></html>

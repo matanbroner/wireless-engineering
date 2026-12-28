@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The wanted signal is steady. Why are retransmissions arriving in bursts?">
+<title>SNR, SINR and interference - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="6" data-count="40">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>II. The receiver</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<a data-day="6" href="day-06.html" aria-current="page"><b>6.</b> SNR, SINR and interference</a>
+<div class="sections"><a href="#combine-two-disturbances"><b>6.1.</b> Combine two disturbances</a><a href="#price-a-receiver-upgrade"><b>6.2.</b> Price a receiver upgrade</a><a href="#collisions-occupy-time"><b>6.3.</b> Collisions occupy time</a><a href="#at-the-engineering-review"><b>6.4.</b> At the engineering review</a><a href="#check-your-understanding"><b>6.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>6.6.</b> Explain it aloud</a></div>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">SNR, SINR and interference</a></h1>
+<p>The wanted signal is steady. Why are retransmissions arriving in bursts?</p>
+<article><p>A base station receives −90 dBm over −100 dBm of noise. SNR is a comfortable 10 dB. One neighbor transmission later, decoding fails. Investigate the denominator before changing rate control.</p>
+<h2 id="combine-two-disturbances"><a href="#combine-two-disturbances">Combine two disturbances</a></h2>
+<p>Measure signal S, interference I and noise N over the same resources, antenna combination and window. Divide <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S/(I+N)</annotation></semantics></math> above and below by N. The penalty relative to clean SNR is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>I</mi><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}(1+I/N)</annotation></semantics></math> dB. Here I/N inside the logarithm is linear.</p>
+<p><strong>Predict.</strong> How much SNR disappears when interference equals noise?</p>
+<div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="SINR (dB)">
+<h3>Experiment 1. SINR (dB)</h3>
+<script type="application/json">{"x":{"label":"Interference over noise (dB)","values":[-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"initial":20},"y":{"label":"Clean SNR (dB)","values":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"initial":10},"label":"SINR (dB)","rows":[[-0.0432137378,-0.0543331422,-0.0682912831,-0.0857999923,-0.107742255,-0.135209221,-0.169542893,-0.212384019,-0.265723756,-0.3319562,-0.413926852,-0.51496942,-0.638920341,-0.790097497,-0.973227937,-1.19331048,-1.45540463,-1.76434862,-2.12442603,-2.53901891,-3.01029996,-3.53901891,-4.12442603,-4.76434862,-5.45540463,-6.19331048,-6.97322794,-7.7900975,-8.63892034,-9.51496942,-10.4139269,-11.3319562,-12.2657238,-13.212384,-14.1695429,-15.1352092,-16.1077423,-17.0858,-18.0682913,-19.0543331,-20.0432137],[0.956786262,0.945666858,0.931708717,0.914200008,0.892257745,0.864790779,0.830457107,0.787615981,0.734276244,0.6680438,0.586073148,0.48503058,0.361079659,0.209902503,0.0267720629,-0.193310481,-0.455404631,-0.764348624,-1.12442603,-1.53901891,-2.01029996,-2.53901891,-3.12442603,-3.76434862,-4.45540463,-5.19331048,-5.97322794,-6.7900975,-7.63892034,-8.51496942,-9.41392685,-10.3319562,-11.2657238,-12.212384,-13.1695429,-14.1352092,-15.1077423,-16.0858,-17.0682913,-18.0543331,-19.0432137],[1.95678626,1.94566686,1.93170872,1.91420001,1.89225774,1.86479078,1.83045711,1.78761598,1.73427624,1.6680438,1.58607315,1.48503058,1.36107966,1.2099025,1.02677206,0.806689519,0.544595369,0.235651376,-0.124426028,-0.53901891,-1.01029996,-1.53901891,-2.12442603,-2.76434862,-3.45540463,-4.19331048,-4.97322794,-5.7900975,-6.63892034,-7.51496942,-8.41392685,-9.3319562,-10.2657238,-11.212384,-12.1695429,-13.1352092,-14.1077423,-15.0858,-16.0682913,-17.0543331,-18.0432137],[2.95678626,2.94566686,2.93170872,2.91420001,2.89225774,2.86479078,2.83045711,2.78761598,2.73427624,2.6680438,2.58607315,2.48503058,2.36107966,2.2099025,2.02677206,1.80668952,1.54459537,1.23565138,0.875573972,0.46098109,-0.0102999566,-0.53901891,-1.12442603,-1.76434862,-2.45540463,-3.19331048,-3.97322794,-4.7900975,-5.63892034,-6.51496942,-7.41392685,-8.3319562,-9.26572376,-10.212384,-11.1695429,-12.1352092,-13.1077423,-14.0858,-15.0682913,-16.0543331,-17.0432137],[3.95678626,3.94566686,3.93170872,3.91420001,3.89225774,3.86479078,3.83045711,3.78761598,3.73427624,3.6680438,3.58607315,3.48503058,3.36107966,3.2099025,3.02677206,2.80668952,2.54459537,2.23565138,1.87557397,1.46098109,0.989700043,0.46098109,-0.124426028,-0.764348624,-1.45540463,-2.19331048,-2.97322794,-3.7900975,-4.63892034,-5.51496942,-6.41392685,-7.3319562,-8.26572376,-9.21238402,-10.1695429,-11.1352092,-12.1077423,-13.0858,-14.0682913,-15.0543331,-16.0432137],[4.95678626,4.94566686,4.93170872,4.91420001,4.89225774,4.86479078,4.83045711,4.78761598,4.73427624,4.6680438,4.58607315,4.48503058,4.36107966,4.2099025,4.02677206,3.80668952,3.54459537,3.23565138,2.87557397,2.46098109,1.98970004,1.46098109,0.875573972,0.235651376,-0.455404631,-1.19331048,-1.97322794,-2.7900975,-3.63892034,-4.51496942,-5.41392685,-6.3319562,-7.26572376,-8.21238402,-9.16954289,-10.1352092,-11.1077423,-12.0858,-13.0682913,-14.0543331,-15.0432137],[5.95678626,5.94566686,5.93170872,5.91420001,5.89225774,5.86479078,5.83045711,5.78761598,5.73427624,5.6680438,5.58607315,5.48503058,5.36107966,5.2099025,5.02677206,4.80668952,4.54459537,4.23565138,3.87557397,3.46098109,2.98970004,2.46098109,1.87557397,1.23565138,0.544595369,-0.193310481,-0.973227937,-1.7900975,-2.63892034,-3.51496942,-4.41392685,-5.3319562,-6.26572376,-7.21238402,-8.16954289,-9.13520922,-10.1077423,-11.0858,-12.0682913,-13.0543331,-14.0432137],[6.95678626,6.94566686,6.93170872,6.91420001,6.89225774,6.86479078,6.83045711,6.78761598,6.73427624,6.6680438,6.58607315,6.48503058,6.36107966,6.2099025,6.02677206,5.80668952,5.54459537,5.23565138,4.87557397,4.46098109,3.98970004,3.46098109,2.87557397,2.23565138,1.54459537,0.806689519,0.0267720629,-0.790097497,-1.63892034,-2.51496942,-3.41392685,-4.3319562,-5.26572376,-6.21238402,-7.16954289,-8.13520922,-9.10774226,-10.0858,-11.0682913,-12.0543331,-13.0432137],[7.95678626,7.94566686,7.93170872,7.91420001,7.89225774,7.86479078,7.83045711,7.78761598,7.73427624,7.6680438,7.58607315,7.48503058,7.36107966,7.2099025,7.02677206,6.80668952,6.54459537,6.23565138,5.87557397,5.46098109,4.98970004,4.46098109,3.87557397,3.23565138,2.54459537,1.80668952,1.02677206,0.209902503,-0.638920341,-1.51496942,-2.41392685,-3.3319562,-4.26572376,-5.21238402,-6.16954289,-7.13520922,-8.10774226,-9.08579999,-10.0682913,-11.0543331,-12.0432137],[8.95678626,8.94566686,8.93170872,8.91420001,8.89225774,8.86479078,8.83045711,8.78761598,8.73427624,8.6680438,8.58607315,8.48503058,8.36107966,8.2099025,8.02677206,7.80668952,7.54459537,7.23565138,6.87557397,6.46098109,5.98970004,5.46098109,4.87557397,4.23565138,3.54459537,2.80668952,2.02677206,1.2099025,0.361079659,-0.51496942,-1.41392685,-2.3319562,-3.26572376,-4.21238402,-5.16954289,-6.13520922,-7.10774226,-8.08579999,-9.06829128,-10.0543331,-11.0432137],[9.95678626,9.94566686,9.93170872,9.91420001,9.89225774,9.86479078,9.83045711,9.78761598,9.73427624,9.6680438,9.58607315,9.48503058,9.36107966,9.2099025,9.02677206,8.80668952,8.54459537,8.23565138,7.87557397,7.46098109,6.98970004,6.46098109,5.87557397,5.23565138,4.54459537,3.80668952,3.02677206,2.2099025,1.36107966,0.48503058,-0.413926852,-1.3319562,-2.26572376,-3.21238402,-4.16954289,-5.13520922,-6.10774226,-7.08579999,-8.06829128,-9.05433314,-10.0432137],[10.9567863,10.9456669,10.9317087,10.9142,10.8922577,10.8647908,10.8304571,10.787616,10.7342762,10.6680438,10.5860731,10.4850306,10.3610797,10.2099025,10.0267721,9.80668952,9.54459537,9.23565138,8.87557397,8.46098109,7.98970004,7.46098109,6.87557397,6.23565138,5.54459537,4.80668952,4.02677206,3.2099025,2.36107966,1.48503058,0.586073148,-0.3319562,-1.26572376,-2.21238402,-3.16954289,-4.13520922,-5.10774226,-6.08579999,-7.06829128,-8.05433314,-9.04321374],[11.9567863,11.9456669,11.9317087,11.9142,11.8922577,11.8647908,11.8304571,11.787616,11.7342762,11.6680438,11.5860731,11.4850306,11.3610797,11.2099025,11.0267721,10.8066895,10.5445954,10.2356514,9.87557397,9.46098109,8.98970004,8.46098109,7.87557397,7.23565138,6.54459537,5.80668952,5.02677206,4.2099025,3.36107966,2.48503058,1.58607315,0.6680438,-0.265723756,-1.21238402,-2.16954289,-3.13520922,-4.10774226,-5.08579999,-6.06829128,-7.05433314,-8.04321374],[12.9567863,12.9456669,12.9317087,12.9142,12.8922577,12.8647908,12.8304571,12.787616,12.7342762,12.6680438,12.5860731,12.4850306,12.3610797,12.2099025,12.0267721,11.8066895,11.5445954,11.2356514,10.875574,10.4609811,9.98970004,9.46098109,8.87557397,8.23565138,7.54459537,6.80668952,6.02677206,5.2099025,4.36107966,3.48503058,2.58607315,1.6680438,0.734276244,-0.212384019,-1.16954289,-2.13520922,-3.10774226,-4.08579999,-5.06829128,-6.05433314,-7.04321374],[13.9567863,13.9456669,13.9317087,13.9142,13.8922577,13.8647908,13.8304571,13.787616,13.7342762,13.6680438,13.5860731,13.4850306,13.3610797,13.2099025,13.0267721,12.8066895,12.5445954,12.2356514,11.875574,11.4609811,10.9897,10.4609811,9.87557397,9.23565138,8.54459537,7.80668952,7.02677206,6.2099025,5.36107966,4.48503058,3.58607315,2.6680438,1.73427624,0.787615981,-0.169542893,-1.13520922,-2.10774226,-3.08579999,-4.06829128,-5.05433314,-6.04321374],[14.9567863,14.9456669,14.9317087,14.9142,14.8922577,14.8647908,14.8304571,14.787616,14.7342762,14.6680438,14.5860731,14.4850306,14.3610797,14.2099025,14.0267721,13.8066895,13.5445954,13.2356514,12.875574,12.4609811,11.9897,11.4609811,10.875574,10.2356514,9.54459537,8.80668952,8.02677206,7.2099025,6.36107966,5.48503058,4.58607315,3.6680438,2.73427624,1.78761598,0.830457107,-0.135209221,-1.10774226,-2.08579999,-3.06829128,-4.05433314,-5.04321374],[15.9567863,15.9456669,15.9317087,15.9142,15.8922577,15.8647908,15.8304571,15.787616,15.7342762,15.6680438,15.5860731,15.4850306,15.3610797,15.2099025,15.0267721,14.8066895,14.5445954,14.2356514,13.875574,13.4609811,12.9897,12.4609811,11.875574,11.2356514,10.5445954,9.80668952,9.02677206,8.2099025,7.36107966,6.48503058,5.58607315,4.6680438,3.73427624,2.78761598,1.83045711,0.864790779,-0.107742255,-1.08579999,-2.06829128,-3.05433314,-4.04321374],[16.9567863,16.9456669,16.9317087,16.9142,16.8922577,16.8647908,16.8304571,16.787616,16.7342762,16.6680438,16.5860731,16.4850306,16.3610797,16.2099025,16.0267721,15.8066895,15.5445954,15.2356514,14.875574,14.4609811,13.9897,13.4609811,12.875574,12.2356514,11.5445954,10.8066895,10.0267721,9.2099025,8.36107966,7.48503058,6.58607315,5.6680438,4.73427624,3.78761598,2.83045711,1.86479078,0.892257745,-0.0857999923,-1.06829128,-2.05433314,-3.04321374],[17.9567863,17.9456669,17.9317087,17.9142,17.8922577,17.8647908,17.8304571,17.787616,17.7342762,17.6680438,17.5860731,17.4850306,17.3610797,17.2099025,17.0267721,16.8066895,16.5445954,16.2356514,15.875574,15.4609811,14.9897,14.4609811,13.875574,13.2356514,12.5445954,11.8066895,11.0267721,10.2099025,9.36107966,8.48503058,7.58607315,6.6680438,5.73427624,4.78761598,3.83045711,2.86479078,1.89225774,0.914200008,-0.0682912831,-1.05433314,-2.04321374],[18.9567863,18.9456669,18.9317087,18.9142,18.8922577,18.8647908,18.8304571,18.787616,18.7342762,18.6680438,18.5860731,18.4850306,18.3610797,18.2099025,18.0267721,17.8066895,17.5445954,17.2356514,16.875574,16.4609811,15.9897,15.4609811,14.875574,14.2356514,13.5445954,12.8066895,12.0267721,11.2099025,10.3610797,9.48503058,8.58607315,7.6680438,6.73427624,5.78761598,4.83045711,3.86479078,2.89225774,1.91420001,0.931708717,-0.0543331422,-1.04321374],[19.9567863,19.9456669,19.9317087,19.9142,19.8922577,19.8647908,19.8304571,19.787616,19.7342762,19.6680438,19.5860731,19.4850306,19.3610797,19.2099025,19.0267721,18.8066895,18.5445954,18.2356514,17.875574,17.4609811,16.9897,16.4609811,15.875574,15.2356514,14.5445954,13.8066895,13.0267721,12.2099025,11.3610797,10.4850306,9.58607315,8.6680438,7.73427624,6.78761598,5.83045711,4.86479078,3.89225774,2.91420001,1.93170872,0.945666858,-0.0432137378]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="SINR (dB)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Interference over noise (dB), y = Clean SNR (dB)
+def measure(x, y):
+    return y-10*log10(1+10**(x/10))
+
+x, y = 0, 10
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — SINR (dB) = <strong>6.9897</strong>. The denominator doubles at zero dB INR. On the far right each additional dB of interference costs almost a full dB of SINR. On the left noise dominates.</p>
+<h2 id="price-a-receiver-upgrade"><a href="#price-a-receiver-upgrade">Price a receiver upgrade</a></h2>
+<p>Hold signal and interference fixed. Give a proposed amplifier an optimistic upper bound by reducing the entire original noise floor, including external noise that hardware cannot actually eliminate. Divide the old denominator by the new one to find the improvement.</p>
+<p><strong>Predict.</strong> Would removing 6 dB of noise recover 6 dB of SINR?</p>
+<div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="SINR gain (dB)">
+<h3>Experiment 2. SINR gain (dB)</h3>
+<script type="application/json">{"x":{"label":"Noise reduction (dB)","values":[0,1,2,3,4,5,6,7,8,9,10,11,12],"initial":6},"y":{"label":"Original INR (dB)","values":[-20,-18,-16,-14,-12,-10,-8,-6,-4,-2,0,2,4,6,8,10,12,14,16,18,20],"initial":15},"label":"SINR gain (dB)","rows":[[0,0.988880596,1.97492245,2.95741375,3.93547148,4.90800452,5.87367085,6.83082972,7.77748998,8.71125754,9.62928689,10.5282443,11.4042934],[0,0.982491291,1.96054903,2.93308206,3.89874839,4.85590726,5.80256753,6.73633508,7.65436443,8.55332186,9.42937094,10.2781938,11.0950633],[0,0.972533034,1.93819936,2.89535824,3.8420185,4.77578606,5.6938154,6.59277283,7.46882191,8.31764476,9.13451432,9.91443177,10.6523376],[0,0.957158874,1.90381914,2.83758669,3.75561604,4.65457347,5.53062255,6.3794454,7.19631496,7.97623241,8.71413826,9.40519427,10.0451169],[0,0.933767556,1.8517969,2.75075434,3.62680341,4.47562626,5.29249582,6.07241328,6.81031912,7.50137513,8.14129773,8.72670485,9.2554238],[0,0.898957431,1.77500651,2.62382936,3.44069891,4.22061637,4.95852222,5.64957823,6.28950082,6.87490794,7.40362689,7.87490794,8.28950082],[0,0.848822845,1.6656924,2.44560986,3.18351571,3.87457172,4.51449431,5.09990143,5.62862038,6.09990143,6.51449431,6.87457172,7.18351571],[0,0.779917456,1.51782331,2.20887931,2.84880191,3.43420903,3.96292798,4.43420903,4.84880191,5.20887931,5.51782331,5.77991746,6.0],[0,0.691056007,1.3309786,1.91638572,2.44510467,2.91638572,3.3309786,3.69105601,4.0,4.26209415,4.48217669,4.66530713,4.81648429],[0,0.585407118,1.11412607,1.58540712,2.0,2.3600774,2.6690214,2.93111555,3.15119809,3.33432853,3.48550569,3.60945661,3.71049918],[0,0.471281046,0.885873929,1.24595133,1.55489533,1.81698948,2.03707202,2.22020246,2.37137962,2.49533054,2.59637311,2.67834376,2.7445762],[0,0.360077404,0.669021397,0.931115547,1.15119809,1.33432853,1.48550569,1.60945661,1.71049918,1.79246983,1.85870227,1.91204201,1.95488314],[0,0.26209415,0.482176694,0.665307135,0.81648429,0.940435211,1.04147778,1.12344843,1.18968088,1.24302061,1.28586174,1.32019541,1.34766238],[0,0.183130441,0.334307596,0.458258517,0.559301086,0.641271737,0.707504181,0.760843918,0.803685044,0.838018716,0.865485682,0.887427945,0.904936654],[0,0.123950921,0.22499349,0.306964142,0.373196585,0.426536322,0.469377449,0.50371112,0.531178086,0.553120349,0.570629058,0.584587199,0.595706604],[0,0.0819706517,0.148203096,0.201542832,0.244383959,0.278717631,0.306184596,0.328126859,0.345635568,0.359593709,0.370713114,0.379565904,0.386610808],[0,0.0533397368,0.0961808632,0.130514535,0.157981501,0.179923764,0.197432473,0.211390614,0.222510018,0.231362808,0.238407713,0.244011834,0.248468506],[0,0.0343336717,0.0618006377,0.0837429005,0.10125161,0.115209751,0.126329155,0.135181945,0.142226849,0.147830971,0.152287643,0.155830964,0.158647587],[0,0.0219422628,0.039450972,0.0534091129,0.0645285173,0.0733813076,0.0804262118,0.0860303335,0.0904870048,0.0940303268,0.0968469491,0.0990855743,0.1008646],[0,0.0139581409,0.0250775453,0.0339303356,0.0409752398,0.0465793615,0.0510360328,0.0545793548,0.0573959771,0.0596346023,0.0614136282,0.0628272782,0.0639505083],[0,0.00885279031,0.0158976945,0.0215018162,0.0259584875,0.0295018095,0.0323184318,0.034557057,0.0363360829,0.0377497329,0.038872963,0.0397653835,0.040474389]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="SINR gain (dB)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Noise reduction (dB), y = Original INR (dB)
+def measure(x, y):
+    i=10**(y/10)
+    return 10*log10((1+i)/(10**(-x/10)+i))
+
+x, y = 6, 10
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — SINR gain (dB) = <strong>0.30618</strong>. Compare +10 and −20 dB INR. With a strong neighbor even a perfect receiver approaches a signal-to-interference ceiling.</p>
+<h2 id="collisions-occupy-time"><a href="#collisions-occupy-time">Collisions occupy time</a></h2>
+<p>A clean 10 dB link experiences collisions during a fraction of slots. Average the interfering power over time before forming the ratio. Then ask whether any individual decoder invocation actually experienced that ratio.</p>
+<p><strong>Predict.</strong> What does a 10% collision rate do to this summary?</p>
+<div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Ratio of means (dB)">
+<h3>Experiment 3. Ratio of means (dB)</h3>
+<script type="application/json">{"x":{"label":"Collision duty (%)","values":[0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100],"initial":2},"y":{"label":"Collision INR (dB)","values":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30],"initial":5},"label":"Ratio of means (dB)","rows":[[10.0,9.78810701,9.58607315,9.3930216,9.20818754,9.03089987,8.86056648,8.69666232,8.53871964,8.38631998,8.23908741,8.09668302,7.95880017,7.82516056,7.69551079,7.56961951,7.44727495,7.32828272,7.21246399,7.09965389,6.98970004],[10.0,9.66880092,9.36107966,9.07372686,8.80421269,8.55045119,8.31070217,8.08349877,7.86759303,7.66191443,7.46553775,7.27765789,7.09756996,6.92465332,6.75835863,6.59819736,6.44373312,6.2945745,6.15036909,6.01079848,5.87557397],[10.0,9.48618107,9.02677206,8.61134516,8.23220991,7.88353174,7.56077901,7.26036183,6.97938787,6.71549265,6.46671836,6.23142569,6.00822824,5.79594308,5.59355273,5.40017571,5.21504333,5.03748122,4.86689451,4.70275581,4.54459537],[10.0,9.21161408,8.54459537,7.96651369,7.4564184,6.99998779,6.58699739,6.20989232,5.86293182,5.54165127,5.24250987,4.96265215,4.6997418,4.4518429,4.21733344,3.99484085,3.7831934,3.58138276,3.38853504,3.20388783,3.02677206],[10.0,8.80916189,7.87557397,7.10759868,6.45523779,5.88819294,5.38670777,4.93718165,4.52985128,4.1574704,3.81451265,3.49666693,3.2005053,2.92325713,2.66265104,2.41680174,2.18412722,1.96328697,1.7531352,1.55268487,1.36107966],[10.0,8.23908741,6.98970004,6.02059991,5.22878745,4.55931956,3.97940009,3.46787486,3.01029996,2.59637311,2.2184875,1.87086643,1.5490196,1.24938737,0.96910013,0.705810743,0.457574906,0.222763947,0,-0.211892991,-0.413926852],[10.0,7.46553775,5.87557397,4.71425244,3.79886193,3.04322849,2.39978853,1.83949289,1.34329219,0.898015958,0.494177625,0.124717054,-0.215762342,-0.531478386,-0.825790259,-1.10141683,-1.3605897,-1.60516314,-1.83669459,-2.05650487,-2.26572376],[10.0,6.46671836,4.54459537,3.2167927,2.20131412,1.37885559,0.687629283,0.0914622501,-0.432658078,-0.900282833,-1.32241503,-1.7071266,-2.0605151,-2.38729937,-2.69120618,-2.97523022,-3.24181412,-3.49297632,-3.73040393,-3.95552152,-4.16954289],[10.0,5.24250987,3.02677206,1.56667068,0.475881108,-0.395203701,-1.12042169,-1.74168905,-2.28510377,-2.76802274,-3.2025762,-3.59757613,-3.95962605,-4.29380243,-4.60409204,-4.89368307,-5.16516516,-5.42067046,-5.66197537,-5.89057558,-6.10774226],[10.0,3.81451265,1.36107966,-0.19712679,-1.34149904,-2.2463492,-2.99479413,-3.63301791,-4.1893559,-4.68245104,-5.12522536,-5.527005,-5.89474193,-6.23375707,-6.54821381,-6.84143111,-7.11609749,-7.37442126,-7.61823843,-7.84909204,-8.06829128],[10.0,2.2184875,-0.413926852,-2.04119983,-3.22219295,-4.14973348,-4.91361694,-5.56302501,-6.12783857,-6.62757832,-7.07570176,-7.48188027,-7.85329835,-8.19543936,-8.51258349,-8.80813592,-9.08485019,-9.34498451,-9.59041392,-9.82271233,-10.0432137],[10.0,0.494177625,-2.26572376,-3.93985578,-5.14519381,-6.08764828,-6.86160571,-7.51827491,-8.08857055,-8.5925958,-9.04416139,-9.45316534,-9.82694426,-10.1710874,-10.4899509,-10.786996,-11.0650182,-11.326308,-11.5727657,-11.805985,-12.027316],[10.0,-1.32241503,-4.16954289,-5.87467338,-7.09589869,-8.04801351,-8.82846542,-9.4898004,-10.0636102,-10.5703775,-11.0241423,-11.4349493,-11.8102333,-12.1556518,-12.4756098,-12.7736044,-13.0524582,-13.3144824,-13.5615934,-13.7953976,-14.0172553],[10.0,-3.2025762,-6.10774226,-7.83303693,-9.06450519,-10.0228183,-10.8074244,-11.4717377,-12.0477871,-12.5562999,-13.0114634,-13.4234163,-13.7996562,-14.1458843,-14.4665368,-14.7651336,-15.0445147,-15.3070044,-15.5545293,-15.788704,-16.0108953],[10.0,-5.12522536,-8.06829128,-9.80655922,-11.0445798,-12.0068456,-12.7940958,-13.4603021,-14.0377737,-14.5473941,-15.0034445,-15.4161236,-15.7929692,-16.1397101,-16.4608023,-16.7597804,-17.0394952,-17.3022795,-17.5500663,-17.7844754,-18.0068777],[10.0,-7.07570176,-10.0432137,-11.7897695,-13.0319606,-13.9967372,-14.785665,-15.4530712,-16.0314437,-16.5417654,-16.9983773,-17.411516,-17.7887447,-18.1358099,-18.4571802,-18.7563994,-19.0363252,-19.2992956,-19.5472479,-19.7818052,-20.0043408]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Ratio of means (dB)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Collision duty (%), y = Collision INR (dB)
+def measure(x, y):
+    return 10-10*log10(1+x/100*10**(y/10))
+
+x, y = 10, 10
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Ratio of means (dB) = <strong>6.9897</strong>. Nine slots in ten still see 10 dB and the tenth sees about −0.41 dB at the default. Join CRC results to neighbor activity by slot and PRB before fitting a BLER curve.</p>
+<h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
+<blockquote>
+<p><strong>Lower the MCS everywhere?</strong></p>
+</blockquote>
+<p>Compare overlapping and quiet grants at matched power. A narrow collision pattern suggests moving the grant. Uniform loss suggests revisiting the link budget.</p>
+<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
+<details class="question"><summary>1. What is SINR when S=8, I=3 and N=1 in linear units?</summary><p>8/(3+1)=2 or 3.01 dB.</p></details>
+<details class="question"><summary>2. Can 10 dB SNR coexist with negative SINR?</summary><p>Yes. With N=1, S=10 and I=20 the ratio is 10/21 or −3.22 dB.</p></details>
+<details class="question"><summary>3. The radio sees −90 dBm wanted power, −100 dBm noise and two independent −100 dBm interferers. What is the SINR?</summary><p>Relative to one noise unit, signal is 10 and disturbance is 3. The ratio 10/3 gives 5.23 dB. Muting just one interferer raises that to 6.99 dB.</p></details>
+<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
+<p>Explain why a lower noise figure might leave BLER unchanged. Name a test that could disprove your explanation.</p>
+<p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
+<p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
+<p><label class="check"><input type="checkbox">I can answer the review question in my own words.</label></p>
+<p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/18.02.00_60/ts_138215v180200p.pdf">3GPP TS 38.215 · NR measurements</a> · <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></p><div class="end">
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter 6 · 15–20 min</small></div><p><a href="day-07.html">Next chapter — Sensitivity and receiver measurements</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-05.html" aria-label="Previous chapter, Thermal noise and noise figure" title="Thermal noise and noise figure"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Thermal noise and noise figure</span></a><a class="arrow next" rel="next" href="day-07.html" aria-label="Next chapter, Sensitivity and receiver measurements" title="Sensitivity and receiver measurements"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Sensitivity and receiver measurements</span></a></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
+</body></html>

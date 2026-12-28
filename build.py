@@ -1,6 +1,6 @@
 """Build the textbook and interactive labs for GitHub Pages."""
 from pathlib import Path
-import datetime
+from sweeps import prepare, REFERENCES
 import html
 import json
 import re
@@ -16,7 +16,7 @@ repo = 'https://github.com/matanbroner/wireless-engineering'
 
 
 def link(i):
-    return 'index.html' if i == 1 else f'day-{i:02}.html'
+    return f'day-{i:02}.html'
 
 
 def icon(k):
@@ -56,6 +56,7 @@ pages={};search=[];labs=[]
 for i in days:
     group,title,desc,date=course[i-1]
     raw=Path(f'lessons/{i:02}.md').read_text()
+    raw, sweeps = prepare(raw, i)
     def quiz(m):
         rows=[l.split('|',1) for l in m[1].strip().splitlines() if l.strip()]
         return '\n\n'+'\n'.join(f'<details class="question"><summary>{j}. {esc(q)}</summary><p>{esc(a)}</p></details>' for j,(q,a) in enumerate(rows,1))+'\n\n'
@@ -69,16 +70,20 @@ for i in days:
         key,heading,body=re.match(r'(.*?)">(.*?)</h2>(.*)',section,re.S).groups()
         search.append([simple(heading),link(i)+'#'+key,simple(re.sub(r'<pre.*?</pre>','',body,flags=re.S)),i])
     def insert(m):
-        n=int(m[1]);lab=Path(f'labs/{i:02}-{n}.html').read_text()
+        n=int(m[1]);lab=sweeps.get(n) or Path(f'labs/{i:02}-{n}.html').read_text()
         label=re.search(r'<h3>([^<]+)</h3>',lab)[1]
         labs.append([i,n,label]);return f'<div class="lab" id="lab-{n}">{lab.replace("<h3>", "<h3>Experiment " + str(n) + ". ", 1)}</div>'
     content=re.sub(r'<div data-lab="(\d+)">\s*</div>',insert,content)
     assert '@lab' not in content and 'data-lab=' not in content and len(toc)>2
     content = re.sub(r'<pre class="(\w+)">.*?</pre>', code_block, content, flags=re.S)
-    stamp = datetime.date.fromisoformat(date).strftime('%B %d, %Y')
+    assert len(sweeps) == 3 if i > 5 else not sweeps
     content += f'''<div class="end">
-<label><input type="checkbox" class="complete"> Mark lesson complete</label>
-<small>Day {i} · {stamp} · 15–20 min</small></div>'''
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter {i} · 15–20 min</small></div>'''
+    if i < len(course):
+        content += f'<p><a href="{link(i+1)}">Next chapter — {path_title(i+1)}</a></p>'
+    else:
+        content += '<p><a href="reference.html">Review the field reference</a> · <a href="index.html">Contents</a></p>'
     if i == days[-1] and i < len(course):
         content += f'<p>Coming next — {path_title(i+1)}</p>'
     pages[i] = (title, desc, content, toc)
@@ -87,21 +92,43 @@ lablist = ''
 labtoc = []
 for i in days:
     lablist += f'<h2 id="day-{i}">{i}. {path_title(i)}</h2><ol>'
-    labtoc.append((f'day-{i}', f'Day {i}'))
+    labtoc.append((f'day-{i}', f'Chapter {i}'))
     for d, n, label in labs:
         if d == i:
             url = link(i) + f'#lab-{n}'
             lablist += f'<li><a class="lablink" href="{url}">{esc(label)}</a></li>'
             search.append([label, url, 'Interactive lab · ' + course[i-1][1], i])
     lablist += '</ol>'
-pages[0] = ('Lab index', f'{len(labs)} interactive experiments from {len(days)} lessons. '
+pages[0] = ('Lab index', f'{len(labs)} interactive experiments from {len(days)} chapters. '
             'Each link opens the experiment alongside its Python implementation.', lablist, labtoc)
+contents = md(Path('preface.md').read_text())
+last = None
+for j in days:
+    group = course[j-1][0]
+    if group != last:
+        if last:
+            contents += '</ol>'
+        contents += f'<h3 id="part-{j}">{esc(group)}</h3><ol start="{j}">'
+        last = group
+    contents += f'<li><a href="{link(j)}">{path_title(j)}</a></li>'
+contents += '</ol><p><a href="reference.html">Appendix · Formula sheet, glossary and references</a></p>'
+pages[-1] = ('Wireless Engineering', 'An Interactive Introduction for Systems Software Engineers', contents, [])
+ref = md(Path('reference.md').read_text())
+ref += '<ol>' + ''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label,url in REFERENCES) + '</ol>'
+ref = ref.replace('<table', '<div style="overflow-x:auto"><table').replace('</table>','</table></div>')
+pages[-2] = ('Field reference', 'Diagnostics, formulas, terminology and further reading', ref, [])
+search.append(['Field reference','reference.html','Glossary and formulas',-2])
+for section in re.split(r'<h2 id="',ref)[1:]:
+    key,heading,body=re.match(r'(.*?)">(.*?)</h2>(.*)',section,re.S).groups()
+    search.append([simple(heading),'reference.html#'+key,simple(body),-2])
 (out/'search.js').write_text('const entries=' + json.dumps(search, ensure_ascii=False))
 
 
 def sidebar(current):
-    active = 'aria-current="page"' if current == 0 else ''
-    items = [f'<a href="latest.html">Latest lesson</a><a href="labs.html" {active}>Lab index</a>']
+    items = []
+    for number, path, label in [(-1,'index.html','Title and contents'),(0,'labs.html','Lab index'),(-2,'reference.html','Field reference')]:
+        active = 'aria-current="page"' if number == current else ''
+        items.append(f'<a href="{path}" {active}>{label}</a>')
     last = None
     for j, row in enumerate(course, 1):
         if row[0] != last:
@@ -121,7 +148,7 @@ def sidebar(current):
 
 
 def arrow(i, step):
-    j = i + step
+    j = (0 if i == -1 else i) + step
     if j not in days or i == 0:
         return ''
     direction = 'prev' if step < 0 else 'next'
@@ -134,14 +161,18 @@ def arrow(i, step):
 themes = ['Auto', 'Light', 'Rust', 'Coal', 'Navy', 'Ayu']
 choices = ''.join(f'<button data-choice="{theme.lower()}">{theme}</button>' for theme in themes)
 for i, (title, desc, body, toc) in pages.items():
-    outpath = out/(link(i) if i else 'labs.html')
+    outpath = out/(link(i) if i > 0 else {-1:"index.html",0:"labs.html",-2:"reference.html"}[i])
+    legacy = ''
+    if i == -1:
+        fragments = re.findall(r' id="([^"]+)"', pages[1][2])
+        legacy = '<script>if('+json.dumps(fragments)+'.includes(location.hash.slice(1))) location.replace("day-01.html"+location.hash)</script>'
     outpath.write_text(f'''<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{legacy}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(desc)}">
-<title>{esc(title)} - Wireless Engineering</title>
+<title>{esc(title)}{" - Wireless Engineering" if i != -1 else ""}</title>
 <script>
 try {{
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -185,13 +216,13 @@ try {{
 <div class="arrows">{arrow(i,-1)}{arrow(i,1)}</div>
 </main>
 </div>
-<script src="search.js"></script><script src="book.js"></script>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
 </body></html>''')
 
 latest = link(days[-1])
 (out/"latest.html").write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="refresh" content="0;url={latest}">
-<title>Latest lesson · Wireless Engineering</title></head>
-<body><a href="{latest}">Day {days[-1]:02} · {path_title(days[-1])}</a></body></html>""")
+<title>Final chapter · Wireless Engineering</title></head>
+<body><a href="{latest}">Chapter {days[-1]:02} · {path_title(days[-1])}</a></body></html>""")
 print(len(days),'chapters,',len(labs),'labs')

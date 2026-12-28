@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>if(["power-ratios", "from-dbm-to-milliwatts", "how-much-power-does-backoff-cost", "lab-1", "day-one-power", "sharing-power-across-rbs", "lab-2", "day-one-grant", "adding-interference", "lab-3", "day-one-interference", "treat-units-as-types", "check-your-understanding", "explain-it-aloud"].includes(location.hash.slice(1))) location.replace("day-01.html"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Why does a larger uplink grant sometimes make a phone harder to hear?">
-<title>Thinking in dB and dBm - Wireless Engineering</title>
+<meta name="description" content="An Interactive Introduction for Systems Software Engineers">
+<title>Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -14,33 +14,65 @@ try {
 </script>
 <link rel="stylesheet" href="book.css">
 </head>
-<body data-day="1" data-count="16">
+<body data-day="-1" data-count="40">
 <a class="skip" href="#main">Skip to content</a>
 <div id="shade"></div>
 <aside id="sidebar" aria-label="Table of contents">
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
-<nav aria-label="Chapters"><a href="latest.html">Latest lesson</a><a href="labs.html" >Lab index</a>
-<h2>RF fundamentals</h2>
-<a data-day="1" href="index.html" aria-current="page"><b>1.</b> Thinking in dB and dBm</a>
-<div class="sections"><a href="#power-ratios"><b>1.1.</b> Power ratios</a><a href="#from-dbm-to-milliwatts"><b>1.2.</b> From dBm to milliwatts</a><a href="#sharing-power-across-rbs"><b>1.3.</b> Sharing power across RBs</a><a href="#adding-interference"><b>1.4.</b> Adding interference</a><a href="#treat-units-as-types"><b>1.5.</b> Treat units as types</a><a href="#check-your-understanding"><b>1.6.</b> Check your understanding</a><a href="#explain-it-aloud"><b>1.7.</b> Explain it aloud</a></div>
+<nav aria-label="Chapters"><a href="index.html" aria-current="page">Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
 <a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
 <a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
-<h2>Receiver &amp; interference</h2>
+<h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<span class="soon" title="Upcoming lesson"><b>6.</b> SNR, SINR and interference</span>
-<span class="soon" title="Upcoming lesson"><b>7.</b> Uplink power control and PHR</span>
-<h2>Waveforms</h2>
-<span class="soon" title="Upcoming lesson"><b>8.</b> Complex signals and I/Q</span>
-<span class="soon" title="Upcoming lesson"><b>9.</b> Modulation and constellations</span>
-<span class="soon" title="Upcoming lesson"><b>10.</b> Amplifiers, clipping and EVM</span>
-<span class="soon" title="Upcoming lesson"><b>11.</b> Fourier transforms</span>
-<span class="soon" title="Upcoming lesson"><b>12.</b> OFDM and cyclic prefixes</span>
-<span class="soon" title="Upcoming lesson"><b>13.</b> PAPR and DFT-s-OFDM</span>
-<h2>Cellular systems</h2>
-<span class="soon" title="Upcoming lesson"><b>14.</b> Fading, multipath and Doppler</span>
-<span class="soon" title="Upcoming lesson"><b>15.</b> Link adaptation, MCS and BLER</span>
-<span class="soon" title="Upcoming lesson"><b>16.</b> Capstone · Uplink scheduling</span></nav>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
 <div class="page">
@@ -63,284 +95,21 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Thinking in dB and dBm</a></h1>
-<p>Why does a larger uplink grant sometimes make a phone harder to hear?</p>
-<article><h2 id="power-ratios"><a href="#power-ratios">Power ratios</a></h2>
-<p>A PHY engineer tells you, “The UE is already at 23 dBm. Doubling its grant costs us 3 dB per RB.” Those two units tell you different things. <strong>dBm tells you how much power you have. dB tells you how much it changed.</strong></p>
-<p>Start with a phone transmitting 200 mW. If the base station receives just 0.00000000002 mW, the power has fallen by a factor of ten trillion. A logarithm turns that unwieldy ratio into a loss of 130 dB.</p>
-<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>P</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>P</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_{\mathrm{dB}}=10\log_{10}\left(\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}\right)</annotation></semantics></math></p>
-<p>The payoff is that multiplication becomes addition. An amplifier multiplies power by 100, a cable halves it, and another amplifier multiplies it by 10. You can multiply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mn>0.5</mn><mo>×</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">100\times0.5\times10</annotation></semantics></math> or add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mn>3.01</mn><mo>+</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">20-3.01+10</annotation></semantics></math>. Both describe a gain of 500×, or 26.99 dB.</p>
-<blockquote>
-<p><strong>Mental shortcut</strong><br />
-Remember two numbers. A 3 dB increase roughly doubles power. A 10 dB increase multiplies it by ten. Put them together and 13 dB means about 20×.</p>
-</blockquote>
-<div style="overflow-x:auto"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Change</th>
-<th style="text-align: right;">Power ratio</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">+20 dB</td>
-<td style="text-align: right;">100×</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">+10 dB</td>
-<td style="text-align: right;">10×</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">+9 dB</td>
-<td style="text-align: right;">≈ 8×</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">+6 dB</td>
-<td style="text-align: right;">≈ 4×</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">+3 dB</td>
-<td style="text-align: right;">≈ 2×</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">0 dB</td>
-<td style="text-align: right;">1×</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">−3 dB</td>
-<td style="text-align: right;">≈ ½</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">−6 dB</td>
-<td style="text-align: right;">≈ ¼</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">−10 dB</td>
-<td style="text-align: right;">⅒</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="from-dbm-to-milliwatts"><a href="#from-dbm-to-milliwatts">From dBm to milliwatts</a></h2>
-<p>Use 1 mW as your reference and the ratio becomes an absolute power level. If the numerical value of power is in milliwatts, the conversion works in both directions.</p>
-<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{dBm}}=10\log_{10}(P_{\mathrm{mW}})</annotation></semantics></math></p>
-<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></msub><mo>=</mo><msup><mn>10</mn><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mi>/</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_{\mathrm{mW}}=10^{P_{\mathrm{dBm}}/10}</annotation></semantics></math></p>
-<p>Zero dBm means 1 mW. A negative value falls below that reference. Every 30 dB step changes power by a factor of 1,000.</p>
-<div style="overflow-x:auto"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Level</th>
-<th style="text-align: right;">Power</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">30 dBm</td>
-<td style="text-align: right;">1 W</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">23 dBm</td>
-<td style="text-align: right;">≈ 200 mW</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">20 dBm</td>
-<td style="text-align: right;">100 mW</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">0 dBm</td>
-<td style="text-align: right;">1 mW</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">−30 dBm</td>
-<td style="text-align: right;">1 µW</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">−60 dBm</td>
-<td style="text-align: right;">1 nW</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">−90 dBm</td>
-<td style="text-align: right;">1 pW</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">−120 dBm</td>
-<td style="text-align: right;">1 fW</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="how-much-power-does-backoff-cost"><a href="#how-much-power-does-backoff-cost">How much power does backoff cost?</a></h3>
-<p>Suppose the RF team needs to reduce the phone’s output by 6 dB to keep its waveform clean. This reduction from a reference operating point is called <strong>backoff</strong>. Predict how much of the original 23 dBm remains. Try −3 dB, then −6 dB. Positive changes assume an unconstrained transmitter.</p>
-<div class="lab" id="lab-1"><section id="day-one-power" class="tabular-nums" aria-label="Power change and transmitter backoff">
-<style>
-#day-one-power .meter{height:18px;background:var(--muted);margin-block:6px 12px}
-#day-one-power .meter div{height:100%;background:var(--viz-series-1)}
-#day-one-power .meter:first-of-type div{opacity:.5}
-@media(prefers-reduced-motion:no-preference){#day-one-power .meter div{transition:width .16s}}
-</style>
-<h3>Experiment 1. UE output power</h3>
-<label class="form-label">Starting power · <output>23 dBm</output>
-<input class="form-range" type="range" min="0" max="23" value="23"></label>
-<label class="form-label">Power change · <output>0 dB</output>
-<input class="form-range" type="range" min="-23" max="10" value="0"></label>
-<div class="viz-row"><button class="btn">−3 dB</button><button class="btn">−6 dB</button><button class="btn">+9 dB</button><button class="btn">Reset</button></div>
-<hr>
-<div aria-live="polite">
-<span class="reading"></span><div class="meter"><div></div></div>
-<span class="reading"></span><div class="meter"><div></div></div>
-<h3></h3>
-</div>
-</section>
-<script>
-(()=>{
-const root=document.getElementById('day-one-power')
-const [start,change]=root.querySelectorAll('input'),[x,y]=root.querySelectorAll('output'),[a,b]=root.querySelectorAll('.reading'),[m,n]=root.querySelectorAll('.meter div')
-function render(){
-const p=+start.value,d=+change.value,v=10**(p/10),w=10**((p+d)/10),max=Math.max(v,w)
-x.value=p+' dBm'; y.value=(d>0?'+':'')+d+' dB'
-a.textContent='Before · '+p+' dBm · '+v.toFixed(3)+' mW'
-b.textContent='After · '+(p+d)+' dBm · '+w.toFixed(3)+' mW'
-m.style.width=100*v/max+'%';n.style.width=100*w/max+'%'
-root.querySelector('[aria-live] h3').textContent=(w/v).toFixed(3)+'× · '+(100*w/v).toFixed(1)+'% of starting power'
-}
-start.oninput=change.oninput=render
-root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===3)start.value=23;change.value=[-3,-6,9,0][i];render()})
-render()
-})()
-</script></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>for change in (0, -3, -6, -9):
-    ratio = 10 ** (change / 10)
-    mw = 10 ** ((23 + change) / 10)
-    print(f&quot;{mw:.2f} mW, {ratio:.1%}&quot;)</code></pre></details>
-<p><strong>What to notice.</strong> At 17 dBm you have 50.12 mW, roughly 25% of the original RF output. Battery consumption also depends on amplifier efficiency and the other electronics, so the same percentage needn’t apply to battery life.</p>
-<h2 id="sharing-power-across-rbs"><a href="#sharing-power-across-rbs">Sharing power across RBs</a></h2>
-<p>A resource block (RB) represents a slice of spectrum. Assume equal power across all simultaneously allocated RBs and a fixed total transmit power. In linear units you divide by the number of RBs. In logarithmic units you subtract.</p>
-<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">B</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>−</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">B</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{RB,dBm}}=P_{\mathrm{total,dBm}}-10\log_{10}(N_{\mathrm{RB}})</annotation></semantics></math></p>
-<p><strong>Predict</strong> how much power each RB gets if your scheduler expands a grant from 10 to 40 RBs. The first stripe shows one RB’s share. Try 20, then 40. Finally compare 17 dBm over 10 RBs with 23 dBm over 40.</p>
-<div class="lab" id="lab-2"><section id="day-one-grant" class="tabular-nums" aria-label="Effect of grant size on power per resource block">
-<style>
-#day-one-grant .strip{height:30px;display:flex;gap:0;background:var(--muted);margin-block:6px 12px}
-#day-one-grant .strip div{flex:1;background:var(--viz-series-1)}
-#day-one-grant .strip div:nth-child(n+2){opacity:.28} #day-one-grant .strip div:nth-child(even){opacity:.5}
-</style>
-<h3>Experiment 2. Power per RB</h3>
-<label class="form-label">Total UE power · <output>23 dBm</output>
-<input class="form-range" type="range" min="10" max="23" value="23"></label>
-<label class="form-label">Uplink grant · <output>10 RBs</output>
-<input class="form-range" type="range" min="1" max="100" value="10"></label>
-<div class="viz-row"><button class="btn">20 RBs</button><button class="btn">40 RBs</button><button class="btn">Reset</button></div>
-<hr>
-<div aria-live="polite">
-<span class="reading"></span><div class="strip" aria-hidden="true"></div>
-<span class="reading"></span><div class="strip" aria-hidden="true"></div>
-<h3></h3><div class="text-muted"></div>
-</div>
-</section>
-<script>
-(()=>{
-const r=document.getElementById('day-one-grant'),[p,n]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),[a,b]=r.querySelectorAll('.reading'),[s,t]=r.querySelectorAll('.strip')
-function blocks(node,count){
-node.replaceChildren(...Array.from({length:count},()=>document.createElement('div')))
-}
-blocks(s,10)
-function draw(){
-const k=+n.value,v=+p.value,base=10**(v/10),delta=10*Math.log10(10/k)
-x.value=v+' dBm';y.value=k+' RB'+(k===1?'':'s')
-a.textContent='10 RBs · '+(base/10).toFixed(2)+' mW per RB'
-b.textContent=y.value+' · '+(base/k).toFixed(2)+' mW per RB'
-blocks(t,k)
-r.querySelector('[aria-live] h3').textContent=(v-10*Math.log10(k)).toFixed(2)+' dBm per RB'
-r.querySelector('.text-muted').textContent=(delta>0?'+':'')+delta.toFixed(2)+' dB vs. 10 RBs at '+v+' dBm total'
-}
-p.oninput=n.oninput=draw
-r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)p.value=23;n.value=[20,40,10][i];draw()})
-draw()
-})()
-</script></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import log10
-
-for tx, n in [(23, 10), (23, 20), (23, 40), (17, 10)]:
-    per_rb = tx - 10 * log10(n)
-    print(tx, n, round(per_rb, 2))</code></pre></details>
-<p>The four answers are 13.00, 9.99, 6.98 and 7.00 dBm per RB. Increasing total power by 6 dB almost exactly compensates for quadrupling the allocation.</p>
-<p>That spare capacity is the intuition behind <strong>power headroom</strong>. Once the UE reaches its ceiling, a wider grant dilutes power per RB. With equal channel gain and unchanged interference plus noise per RB, the signal-to-interference-plus-noise ratio (SINR) falls too.</p>
-<p>The scheduler can choose a more robust modulation and coding scheme (MCS). Holding MCS fixed instead may increase block error rate (BLER) and HARQ retransmissions.</p>
-<h2 id="adding-interference"><a href="#adding-interference">Adding interference</a></h2>
-<p>Two independent interferers each arrive at −90 dBm. Adding those numbers would give −180 dBm, implying less power after adding a source. Convert to milliwatts, add, and convert back.</p>
-<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msup><mn>10</mn><mrow><msub><mi>P</mi><mi>i</mi></msub><mi>/</mi><mn>10</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{sum,dBm}}=10\log_{10}\left(\sum_i 10^{P_i/10}\right)</annotation></semantics></math></p>
-<p>Hold A at −90 dBm. Predict the impact of a source 20 dB weaker, then bring the two sources to equal power.</p>
-<div class="lab" id="lab-3"><section id="day-one-interference" class="tabular-nums" aria-label="Combined power from two independent interferers">
-<style>
-#day-one-interference .parts{background:var(--viz-series-2);height:22px;margin-block:8px}
-#day-one-interference .parts div{background:var(--viz-series-1);height:100%}
-@media(prefers-reduced-motion:no-preference){#day-one-interference .parts div{transition:width .16s}}
-</style>
-<h3>Experiment 3. Interference at the gNB</h3>
-<label class="form-label">Source A · <output>−90 dBm</output>
-<input class="form-range" type="range" min="-120" max="-75" value="-90"></label>
-<label class="form-label">Source B · <output>−110 dBm</output>
-<input class="form-range" type="range" min="-120" max="-75" value="-110"></label>
-<div class="viz-row"><button class="btn">Equal</button><button class="btn">10 dB apart</button><button class="btn">Reset</button></div>
-<hr>
-<div aria-live="polite">
-<h3></h3>
-<div class="parts"><div></div></div>
-<div style="display:flex;justify-content:space-between"><span class="reading"></span><span class="reading"></span></div>
-<div class="text-muted"></div>
-</div>
-</section>
-<script>
-(()=>{
-const r=document.getElementById('day-one-interference'),[a,b]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),[u,v]=r.querySelectorAll('.reading')
-function draw(){
-const p=10**(a.value/10),q=10**(b.value/10),t=10*Math.log10(p+q),f=100*p/(p+q)
-x.value=a.value+' dBm';y.value=b.value+' dBm'
-r.querySelector('[aria-live] h3').textContent=t.toFixed(3)+' dBm combined'
-r.querySelector('.parts div').style.width=f+'%'
-u.textContent='A · '+f.toFixed(2)+'%';v.textContent='B · '+(100-f).toFixed(2)+'%'
-r.querySelector('.text-muted').textContent='+'+(t-Math.max(+a.value,+b.value)).toFixed(3)+' dB above the stronger source'
-}
-a.oninput=b.oninput=draw
-r.querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{if(i===2)a.value=-90;b.value=+a.value+(+a.value < -110?10:-10)*i;draw()})
-draw()
-})()
-</script></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import log10
-
-def sum_dbm(*powers):
-    mw = sum(10 ** (p / 10) for p in powers)
-    return 10 * log10(mw)
-
-for b in (-110, -100, -90):
-    print(round(sum_dbm(-90, b), 4))</code></pre></details>
-<p>The totals are −89.9568, −89.5861 and −86.9897 dBm. Eliminating that first weak interferer buys just 0.043 dB. Eliminating one of the equal sources buys 3.01 dB. That’s worth calculating before assigning a team to remove an interference source.</p>
-<p>This rule applies to uncorrelated average powers. Coherent signals can add or cancel depending on phase.</p>
-<h2 id="treat-units-as-types"><a href="#treat-units-as-types">Treat units as types</a></h2>
-<p>A small C++ interface can catch unit errors at compile time. Subtracting two absolute levels produces a difference. Combining independent sources deserves its own function.</p>
-<details class="code" open><summary>C++</summary><button class="copy" aria-label="Copy C++">Copy</button><pre class="cpp"><code>struct Dbm { double value; };
-struct Decibel { double value; };
-
-Dbm operator+(Dbm power, Decibel gain);
-Dbm operator-(Dbm power, Decibel loss);
-Decibel operator-(Dbm a, Dbm b);
-Dbm sum_independent_power(Dbm a, Dbm b);</code></pre></details>
-<p>For the same reason, averaging dBm readings and converting the result back gives a geometric mean. If you want mean physical power, average in linear units.</p>
-<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
-<p>Try each question first. Open it to see the worked answer.</p>
-<details class="question"><summary>1. How much more power is 23 dBm than 17 dBm?</summary><p>The 6 dB difference gives 10⁰·⁶ ≈ 3.98 times as much power.</p></details>
-<details class="question"><summary>2. A UE transmits at 23 dBm through 110 dB of path loss. What arrives with zero antenna gains?</summary><p>23 − 110 = −87 dBm.</p></details>
-<details class="question"><summary>3. Which is stronger, −85 dBm or −95 dBm?</summary><p>−85 dBm is 10 dB higher, or ten times stronger.</p></details>
-<details class="question"><summary>4. A capped UE moves from 10 to 40 RBs. How much SINR per RB does it lose?</summary><p>10 log₁₀(40/10) = 6.02 dB if channel gain and interference plus noise per RB stay constant.</p></details>
-<details class="question"><summary>5. Four independent interferers arrive at −100 dBm each. What is their total?</summary><p>Four times the power adds 6.02 dB. The result is −93.98 dBm.</p></details>
-<details class="question"><summary>6. At fixed MCS, a 10-to-40 RB expansion drops SINR from 8 to 2 dB and raises BLER from 5% to 35%. Did goodput fall?</summary><p>The loss fits a power ceiling. If payload scales with RB count, expected first-pass delivery rises from 10 × 0.95 = 9.5 to 40 × 0.65 = 26 units, while efficiency per RB falls. Check PHR timing, actual payload, retransmission cost and link adaptation before concluding that goodput fell.</p></details>
-<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
-<p><strong>Why can’t we just give this cell-edge UE more RBs?</strong> Give a 30-second answer that mentions power headroom, MCS and delivered payload per RB.</p>
-<p><label class="check"><input type="checkbox">I can convert dB changes to power ratios and explain negative dBm.</label></p>
-<p><label class="check"><input type="checkbox">I can calculate power per RB and sum independent interference.</label></p>
-<p><label class="check"><input type="checkbox">I can distinguish a UE’s delivered throughput from cell resource efficiency.</label></p>
-<p>Next, see why a receiver collects more noise as the allocated bandwidth grows.</p><div class="end">
-<label><input type="checkbox" class="complete"> Mark lesson complete</label>
-<small>Day 1 · December 24, 2026 · 15–20 min</small></div></article>
-<div class="arrows"><a class="arrow next" rel="next" href="day-02.html" aria-label="Next chapter, Power spectral density" title="Power spectral density"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Power spectral density</span></a></div>
+<h1 id="title"><a href="#title">Wireless Engineering</a></h1>
+<p>An Interactive Introduction for Systems Software Engineers</p>
+<article><p><em>From decibels to the physical layer of LTE and 5G</em></p>
+<p><a href="day-01.html">Start with Chapter 1</a> · <a href="labs.html">Experiment index</a> · <a href="reference.html">Field reference</a></p>
+<h2 id="preface"><a href="#preface">Preface</a></h2>
+<p>A scheduler gives a phone four times as many resource blocks. The phone sends more bytes, the decoder fails more often, and the cell delivers fewer useful bits per resource block. Which engineer is right about the change?</p>
+<p>All three observations can be true. By the end of this book you will be able to predict the power change, trace it through the waveform and receiver, and design a comparison that tells you whether the change is worth shipping.</p>
+<p>This book is for systems programmers who can follow a packet through a queue but want to understand what happens between an antenna and a decoder. Familiarity with loops, ratios and basic algebra is enough. We introduce logarithms and complex samples as they become useful. You can do the experiments on a phone.</p>
+<h2 id="how-to-use-the-book"><a href="#how-to-use-the-book">How to use the book</a></h2>
+<p>Allow 15–20 minutes for one chapter. Predict the result before touching a slider. Find a setting that breaks your intuition, then explain why. Each experiment includes standalone Python 3 using the standard library. The controls work directly in the browser. From Chapter 6 onward, the book plots values computed by the accompanying Python at build time. Swap axes to vary the other input, or tap a point to inspect it.</p>
+<p>Try the questions with the answers closed. Mark a chapter complete once you can explain the result and name a measurement that might rule out your hypothesis. Your checks stay in this browser. Publishing a chapter never marks it complete.</p>
+<p>Working on a live issue? Start with the <a href="reference.html#first-five-minutes">diagnostic checklist</a>, <a href="day-37.html">noise regression</a>, <a href="day-38.html">distortion case</a> or <a href="day-40.html">uplink simulator</a>. The experiments make simplifying assumptions explicit. Use the applicable release and an implementation-specific trace when checking a real modem.</p>
+<h2 id="contents"><a href="#contents">Contents</a></h2><h3 id="part-1"><a href="#part-1">I. RF fundamentals</a></h3><ol start="1"><li><a href="day-01.html">Thinking in dB and dBm</a></li><li><a href="day-02.html">Power spectral density</a></li><li><a href="day-03.html">Antenna gain and EIRP</a></li><li><a href="day-04.html">Path loss and link budgets</a></li></ol><h3 id="part-5"><a href="#part-5">II. The receiver</a></h3><ol start="5"><li><a href="day-05.html">Thermal noise and noise figure</a></li><li><a href="day-06.html">SNR, SINR and interference</a></li><li><a href="day-07.html">Sensitivity and receiver measurements</a></li></ol><h3 id="part-8"><a href="#part-8">III. Signal processing</a></h3><ol start="8"><li><a href="day-08.html">Sampling and aliasing</a></li><li><a href="day-09.html">Complex baseband and I/Q</a></li><li><a href="day-10.html">Filtering and convolution</a></li><li><a href="day-11.html">Fourier analysis for trace readers</a></li></ol><h3 id="part-12"><a href="#part-12">IV. Digital communication</a></h3><ol start="12"><li><a href="day-12.html">Modulation and constellations</a></li><li><a href="day-13.html">Decisions and soft information</a></li><li><a href="day-14.html">Coding, redundancy and rate matching</a></li><li><a href="day-15.html">Capacity and energy per bit</a></li></ol><h3 id="part-16"><a href="#part-16">V. RF hardware</a></h3><ol start="16"><li><a href="day-16.html">The power amplifier</a></li><li><a href="day-17.html">Clipping in complex samples</a></li><li><a href="day-18.html">EVM and adjacent leakage</a></li></ol><h3 id="part-19"><a href="#part-19">VI. OFDM</a></h3><ol start="19"><li><a href="day-19.html">OFDM and orthogonality</a></li><li><a href="day-20.html">Cyclic prefixes and FFT timing</a></li><li><a href="day-21.html">NR numerology and resource accounting</a></li><li><a href="day-22.html">PAPR and DFT-spread OFDM</a></li></ol><h3 id="part-23"><a href="#part-23">VII. The wireless channel</a></h3><ol start="23"><li><a href="day-23.html">Multipath and fading</a></li><li><a href="day-24.html">Motion and channel aging</a></li><li><a href="day-25.html">Pilots and equalization</a></li></ol><h3 id="part-26"><a href="#part-26">VIII. Antenna arrays</a></h3><ol start="26"><li><a href="day-26.html">Receive diversity</a></li><li><a href="day-27.html">Steering and beam errors</a></li><li><a href="day-28.html">MIMO and spatial layers</a></li></ol><h3 id="part-29"><a href="#part-29">IX. LTE and 5G</a></h3><ol start="29"><li><a href="day-29.html">Uplink power control</a></li><li><a href="day-30.html">Power headroom reports</a></li><li><a href="day-31.html">CQI, MCS and link adaptation</a></li><li><a href="day-32.html">HARQ and soft combining</a></li><li><a href="day-33.html">Scheduling, fairness and queues</a></li></ol><h3 id="part-34"><a href="#part-34">X. Satellite communications</a></h3><ol start="34"><li><a href="day-34.html">Following a low Earth orbit pass</a></li><li><a href="day-35.html">Timing advance and long delays</a></li><li><a href="day-36.html">NTN frequency compensation</a></li></ol><h3 id="part-37"><a href="#part-37">XI. Practical engineering</a></h3><ol start="37"><li><a href="day-37.html">Case study — a rising noise floor</a></li><li><a href="day-38.html">Case study — clean RSSI, bad symbols</a></li><li><a href="day-39.html">Case study — more grants, less efficiency</a></li><li><a href="day-40.html">Capstone — simulate a power-limited uplink</a></li></ol><p><a href="reference.html">Appendix · Formula sheet, glossary and references</a></p></article>
+<div class="arrows"><a class="arrow next" rel="next" href="day-01.html" aria-label="Next chapter, Thinking in dB and dBm" title="Thinking in dB and dBm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Thinking in dB and dBm</span></a></div>
 </main>
 </div>
-<script src="search.js"></script><script src="book.js"></script>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
 </body></html>

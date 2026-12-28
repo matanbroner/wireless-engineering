@@ -1,0 +1,50 @@
+[
+  [
+    "3GPP TS 38.211 · NR physical channels and modulation",
+    "https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf"
+  ],
+  [
+    "3GPP TS 38.214 · NR data procedures",
+    "https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/17.10.00_60/ts_138214v171000p.pdf"
+  ],
+  [
+    "3GPP TS 38.213 · NR control procedures",
+    "https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf"
+  ],
+  [
+    "3GPP TS 38.321 · NR MAC",
+    "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.02.00_60/ts_138321v180200p.pdf"
+  ],
+  [
+    "3GPP TS 38.215 · NR measurements",
+    "https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/18.02.00_60/ts_138215v180200p.pdf"
+  ],
+  [
+    "3GPP TS 38.101-1 · FR1 UE radio requirements",
+    "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/15.21.00_60/ts_13810101v152100p.pdf"
+  ],
+  [
+    "3GPP TS 38.300 · NR architecture and NTN",
+    "https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/17.11.00_60/ts_138300v171100p.pdf"
+  ],
+  [
+    "Tse and Viswanath · Fundamentals of Wireless Communication",
+    "https://stanford.edu/~dntse/wireless_book.html"
+  ],
+  [
+    "Smith · The Scientist and Engineer’s Guide to DSP",
+    "https://www.dspguide.com/"
+  ],
+  [
+    "3GPP TS 36.213 · LTE physical layer procedures",
+    "https://www.etsi.org/deliver/etsi_ts/136200_136299/136213/12.13.00_60/ts_136213v121300p.pdf"
+  ],
+  [
+    "3GPP TS 38.212 · NR coding and multiplexing",
+    "https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/16.09.00_60/ts_138212v160900p.pdf"
+  ],
+  [
+    "Analog Devices · Power amplifier linearization",
+    "https://www.analog.com/en/resources/technical-articles/why-millimeter-wave-requires-a-different-approach.html"
+  ]
+]

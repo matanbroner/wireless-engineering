@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Two detected bits both say one. Should the decoder trust them equally?">
+<title>Decisions and soft information - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="13" data-count="40">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>II. The receiver</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" aria-current="page"><b>13.</b> Decisions and soft information</a>
+<div class="sections"><a href="#compute-a-likelihood-ratio"><b>13.1.</b> Compute a likelihood ratio</a><a href="#combine-independent-observations"><b>13.2.</b> Combine independent observations</a><a href="#quantize-a-decoder-input"><b>13.3.</b> Quantize a decoder input</a><a href="#at-the-engineering-review"><b>13.4.</b> At the engineering review</a><a href="#check-your-understanding"><b>13.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>13.6.</b> Explain it aloud</a></div>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">Decisions and soft information</a></h1>
+<p>Two detected bits both say one. Should the decoder trust them equally?</p>
+<article><p>Use antipodal signaling. Bit one maps to +1 and zero to −1. On a real Gaussian channel the nearest point minimizes squared distance for equally likely symbols. The sign decides the bit, but preserving distance gives the decoder more information.</p>
+<h2 id="compute-a-likelihood-ratio"><a href="#compute-a-likelihood-ratio">Compute a likelihood ratio</a></h2>
+<p>Subtract the two squared distances in the Gaussian exponents. With real noise variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> the natural log of the likelihood of one divided by that of zero is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">2r/v</annotation></semantics></math>. Some interfaces reverse this convention.</p>
+<p><strong>Predict.</strong> Which is stronger evidence, a large sample or a quiet channel?</p>
+<div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Log odds (nats)">
+<h3>Experiment 1. Log odds (nats)</h3>
+<script type="application/json">{"x":{"label":"Observed amplitude","values":[-2,-1.9,-1.8,-1.7,-1.6,-1.5,-1.4,-1.3,-1.2,-1.1,-1,-0.9,-0.8,-0.7,-0.6,-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2],"initial":25},"y":{"label":"Noise variance","values":[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2],"initial":4},"label":"Log odds (nats)","rows":[[-40.0,-38.0,-36.0,-34.0,-32.0,-30.0,-28.0,-26.0,-24.0,-22.0,-20.0,-18.0,-16.0,-14.0,-12.0,-10.0,-8.0,-6.0,-4.0,-2.0,0,2.0,4.0,6.0,8.0,10.0,12.0,14.0,16.0,18.0,20.0,22.0,24.0,26.0,28.0,30.0,32.0,34.0,36.0,38.0,40.0],[-20.0,-19.0,-18.0,-17.0,-16.0,-15.0,-14.0,-13.0,-12.0,-11.0,-10.0,-9.0,-8.0,-7.0,-6.0,-5.0,-4.0,-3.0,-2.0,-1.0,0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0],[-13.3333333,-12.6666667,-12.0,-11.3333333,-10.6666667,-10.0,-9.33333333,-8.66666667,-8.0,-7.33333333,-6.66666667,-6.0,-5.33333333,-4.66666667,-4.0,-3.33333333,-2.66666667,-2.0,-1.33333333,-0.666666667,0,0.666666667,1.33333333,2.0,2.66666667,3.33333333,4.0,4.66666667,5.33333333,6.0,6.66666667,7.33333333,8.0,8.66666667,9.33333333,10.0,10.6666667,11.3333333,12.0,12.6666667,13.3333333],[-10.0,-9.5,-9.0,-8.5,-8.0,-7.5,-7.0,-6.5,-6.0,-5.5,-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0],[-8.0,-7.6,-7.2,-6.8,-6.4,-6.0,-5.6,-5.2,-4.8,-4.4,-4.0,-3.6,-3.2,-2.8,-2.4,-2.0,-1.6,-1.2,-0.8,-0.4,0,0.4,0.8,1.2,1.6,2.0,2.4,2.8,3.2,3.6,4.0,4.4,4.8,5.2,5.6,6.0,6.4,6.8,7.2,7.6,8.0],[-6.66666667,-6.33333333,-6.0,-5.66666667,-5.33333333,-5.0,-4.66666667,-4.33333333,-4.0,-3.66666667,-3.33333333,-3.0,-2.66666667,-2.33333333,-2.0,-1.66666667,-1.33333333,-1.0,-0.666666667,-0.333333333,0,0.333333333,0.666666667,1.0,1.33333333,1.66666667,2.0,2.33333333,2.66666667,3.0,3.33333333,3.66666667,4.0,4.33333333,4.66666667,5.0,5.33333333,5.66666667,6.0,6.33333333,6.66666667],[-5.71428571,-5.42857143,-5.14285714,-4.85714286,-4.57142857,-4.28571429,-4.0,-3.71428571,-3.42857143,-3.14285714,-2.85714286,-2.57142857,-2.28571429,-2.0,-1.71428571,-1.42857143,-1.14285714,-0.857142857,-0.571428571,-0.285714286,0,0.285714286,0.571428571,0.857142857,1.14285714,1.42857143,1.71428571,2.0,2.28571429,2.57142857,2.85714286,3.14285714,3.42857143,3.71428571,4.0,4.28571429,4.57142857,4.85714286,5.14285714,5.42857143,5.71428571],[-5.0,-4.75,-4.5,-4.25,-4.0,-3.75,-3.5,-3.25,-3.0,-2.75,-2.5,-2.25,-2.0,-1.75,-1.5,-1.25,-1.0,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,4.0,4.25,4.5,4.75,5.0],[-4.44444444,-4.22222222,-4.0,-3.77777778,-3.55555556,-3.33333333,-3.11111111,-2.88888889,-2.66666667,-2.44444444,-2.22222222,-2.0,-1.77777778,-1.55555556,-1.33333333,-1.11111111,-0.888888889,-0.666666667,-0.444444444,-0.222222222,0,0.222222222,0.444444444,0.666666667,0.888888889,1.11111111,1.33333333,1.55555556,1.77777778,2.0,2.22222222,2.44444444,2.66666667,2.88888889,3.11111111,3.33333333,3.55555556,3.77777778,4.0,4.22222222,4.44444444],[-4.0,-3.8,-3.6,-3.4,-3.2,-3.0,-2.8,-2.6,-2.4,-2.2,-2.0,-1.8,-1.6,-1.4,-1.2,-1.0,-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0,2.2,2.4,2.6,2.8,3.0,3.2,3.4,3.6,3.8,4.0],[-3.63636364,-3.45454545,-3.27272727,-3.09090909,-2.90909091,-2.72727273,-2.54545455,-2.36363636,-2.18181818,-2.0,-1.81818182,-1.63636364,-1.45454545,-1.27272727,-1.09090909,-0.909090909,-0.727272727,-0.545454545,-0.363636364,-0.181818182,0,0.181818182,0.363636364,0.545454545,0.727272727,0.909090909,1.09090909,1.27272727,1.45454545,1.63636364,1.81818182,2.0,2.18181818,2.36363636,2.54545455,2.72727273,2.90909091,3.09090909,3.27272727,3.45454545,3.63636364],[-3.33333333,-3.16666667,-3.0,-2.83333333,-2.66666667,-2.5,-2.33333333,-2.16666667,-2.0,-1.83333333,-1.66666667,-1.5,-1.33333333,-1.16666667,-1.0,-0.833333333,-0.666666667,-0.5,-0.333333333,-0.166666667,0,0.166666667,0.333333333,0.5,0.666666667,0.833333333,1.0,1.16666667,1.33333333,1.5,1.66666667,1.83333333,2.0,2.16666667,2.33333333,2.5,2.66666667,2.83333333,3.0,3.16666667,3.33333333],[-3.07692308,-2.92307692,-2.76923077,-2.61538462,-2.46153846,-2.30769231,-2.15384615,-2.0,-1.84615385,-1.69230769,-1.53846154,-1.38461538,-1.23076923,-1.07692308,-0.923076923,-0.769230769,-0.615384615,-0.461538462,-0.307692308,-0.153846154,0,0.153846154,0.307692308,0.461538462,0.615384615,0.769230769,0.923076923,1.07692308,1.23076923,1.38461538,1.53846154,1.69230769,1.84615385,2.0,2.15384615,2.30769231,2.46153846,2.61538462,2.76923077,2.92307692,3.07692308],[-2.85714286,-2.71428571,-2.57142857,-2.42857143,-2.28571429,-2.14285714,-2.0,-1.85714286,-1.71428571,-1.57142857,-1.42857143,-1.28571429,-1.14285714,-1.0,-0.857142857,-0.714285714,-0.571428571,-0.428571429,-0.285714286,-0.142857143,0,0.142857143,0.285714286,0.428571429,0.571428571,0.714285714,0.857142857,1.0,1.14285714,1.28571429,1.42857143,1.57142857,1.71428571,1.85714286,2.0,2.14285714,2.28571429,2.42857143,2.57142857,2.71428571,2.85714286],[-2.66666667,-2.53333333,-2.4,-2.26666667,-2.13333333,-2.0,-1.86666667,-1.73333333,-1.6,-1.46666667,-1.33333333,-1.2,-1.06666667,-0.933333333,-0.8,-0.666666667,-0.533333333,-0.4,-0.266666667,-0.133333333,0,0.133333333,0.266666667,0.4,0.533333333,0.666666667,0.8,0.933333333,1.06666667,1.2,1.33333333,1.46666667,1.6,1.73333333,1.86666667,2.0,2.13333333,2.26666667,2.4,2.53333333,2.66666667],[-2.5,-2.375,-2.25,-2.125,-2.0,-1.875,-1.75,-1.625,-1.5,-1.375,-1.25,-1.125,-1.0,-0.875,-0.75,-0.625,-0.5,-0.375,-0.25,-0.125,0,0.125,0.25,0.375,0.5,0.625,0.75,0.875,1.0,1.125,1.25,1.375,1.5,1.625,1.75,1.875,2.0,2.125,2.25,2.375,2.5],[-2.35294118,-2.23529412,-2.11764706,-2.0,-1.88235294,-1.76470588,-1.64705882,-1.52941176,-1.41176471,-1.29411765,-1.17647059,-1.05882353,-0.941176471,-0.823529412,-0.705882353,-0.588235294,-0.470588235,-0.352941176,-0.235294118,-0.117647059,0,0.117647059,0.235294118,0.352941176,0.470588235,0.588235294,0.705882353,0.823529412,0.941176471,1.05882353,1.17647059,1.29411765,1.41176471,1.52941176,1.64705882,1.76470588,1.88235294,2.0,2.11764706,2.23529412,2.35294118],[-2.22222222,-2.11111111,-2.0,-1.88888889,-1.77777778,-1.66666667,-1.55555556,-1.44444444,-1.33333333,-1.22222222,-1.11111111,-1.0,-0.888888889,-0.777777778,-0.666666667,-0.555555556,-0.444444444,-0.333333333,-0.222222222,-0.111111111,0,0.111111111,0.222222222,0.333333333,0.444444444,0.555555556,0.666666667,0.777777778,0.888888889,1.0,1.11111111,1.22222222,1.33333333,1.44444444,1.55555556,1.66666667,1.77777778,1.88888889,2.0,2.11111111,2.22222222],[-2.10526316,-2.0,-1.89473684,-1.78947368,-1.68421053,-1.57894737,-1.47368421,-1.36842105,-1.26315789,-1.15789474,-1.05263158,-0.947368421,-0.842105263,-0.736842105,-0.631578947,-0.526315789,-0.421052632,-0.315789474,-0.210526316,-0.105263158,0,0.105263158,0.210526316,0.315789474,0.421052632,0.526315789,0.631578947,0.736842105,0.842105263,0.947368421,1.05263158,1.15789474,1.26315789,1.36842105,1.47368421,1.57894737,1.68421053,1.78947368,1.89473684,2.0,2.10526316],[-2.0,-1.9,-1.8,-1.7,-1.6,-1.5,-1.4,-1.3,-1.2,-1.1,-1.0,-0.9,-0.8,-0.7,-0.6,-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Log odds (nats)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Observed amplitude, y = Noise variance
+def measure(x, y):
+    return 2*x/y
+
+x, y = 0.5, 0.5
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Log odds (nats) = <strong>2</strong>. Doubling variance halves confidence. Inverting all signs preserves the confidence histogram while reversing every decision. Use known symbols in integration tests.</p>
+<h2 id="combine-independent-observations"><a href="#combine-independent-observations">Combine independent observations</a></h2>
+<p>Independent conditional likelihoods multiply, so their logarithms add. Combine a new soft value with an earlier one. Convert the sum to a posterior for equal priors using the logistic function.</p>
+<p><strong>Predict.</strong> Can one strong observation override a weak opposite decision?</p>
+<div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Probability of one (%)">
+<h3>Experiment 2. Probability of one (%)</h3>
+<script type="application/json">{"x":{"label":"New log odds (nats)","values":[-8,-7.5,-7,-6.5,-6,-5.5,-5,-4.5,-4,-3.5,-3,-2.5,-2,-1.5,-1,-0.5,0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8],"initial":10},"y":{"label":"Previous log odds (nats)","values":[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6],"initial":8},"label":"Probability of one (%)","rows":[[8.31528028e-05,0.000137095721,0.00022603243,0.000372663928,0.00061441746,0.0010129991,0.00167014218,0.00275356911,0.00453978687,0.00748462275,0.0123394576,0.0203426978,0.033535013,0.0552778637,0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078],[0.00022603243,0.000372663928,0.00061441746,0.0010129991,0.00167014218,0.00275356911,0.00453978687,0.00748462275,0.0123394576,0.0203426978,0.033535013,0.0552778637,0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127],[0.00061441746,0.0010129991,0.00167014218,0.00275356911,0.00453978687,0.00748462275,0.0123394576,0.0203426978,0.033535013,0.0552778637,0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379],[0.00167014218,0.00275356911,0.00453978687,0.00748462275,0.0123394576,0.0203426978,0.033535013,0.0552778637,0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149],[0.00453978687,0.00748462275,0.0123394576,0.0203426978,0.033535013,0.0552778637,0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377],[0.0123394576,0.0203426978,0.033535013,0.0552778637,0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949],[0.033535013,0.0552778637,0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949,99.9447221,99.966465],[0.0911051194,0.150118226,0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949,99.9447221,99.966465,99.9796573,99.9876605],[0.247262316,0.407013772,0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949,99.9447221,99.966465,99.9796573,99.9876605,99.9925154,99.9954602],[0.669285092,1.09869426,1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949,99.9447221,99.966465,99.9796573,99.9876605,99.9925154,99.9954602,99.9972464,99.9983299],[1.798621,2.93122308,4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949,99.9447221,99.966465,99.9796573,99.9876605,99.9925154,99.9954602,99.9972464,99.9983299,99.998987,99.9993856],[4.74258732,7.585818,11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949,99.9447221,99.966465,99.9796573,99.9876605,99.9925154,99.9954602,99.9972464,99.9983299,99.998987,99.9993856,99.9996273,99.999774],[11.9202922,18.2425524,26.8941421,37.7540669,50.0,62.2459331,73.1058579,81.7574476,88.0797078,92.414182,95.2574127,97.0687769,98.201379,98.9013057,99.3307149,99.5929862,99.7527377,99.8498818,99.9088949,99.9447221,99.966465,99.9796573,99.9876605,99.9925154,99.9954602,99.9972464,99.9983299,99.998987,99.9993856,99.9996273,99.999774,99.9998629,99.9999168]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Probability of one (%)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = New log odds (nats), y = Previous log odds (nats)
+def measure(x, y):
+    return 100/(1+exp(-x-y))
+
+x, y = -3, 2
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Probability of one (%) = <strong>26.894</strong>. Opposite equal terms return 50%. Combining the same capture twice would create false confidence because the noise realization repeats.</p>
+<h2 id="quantize-a-decoder-input"><a href="#quantize-a-decoder-input">Quantize a decoder input</a></h2>
+<p>A fixed-point interface rounds and clips to a bounded signed integer. Here one real unit maps to a configurable number of counts, with a symmetric limit of 31. Convert back into the original units to inspect lost resolution.</p>
+<p><strong>Predict.</strong> What do you sacrifice when you increase the scale?</p>
+<div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Reconstructed log odds">
+<h3>Experiment 3. Reconstructed log odds</h3>
+<script type="application/json">{"x":{"label":"Input log odds","values":[-10,-9.75,-9.5,-9.25,-9,-8.75,-8.5,-8.25,-8,-7.75,-7.5,-7.25,-7,-6.75,-6.5,-6.25,-6,-5.75,-5.5,-5.25,-5,-4.75,-4.5,-4.25,-4,-3.75,-3.5,-3.25,-3,-2.75,-2.5,-2.25,-2,-1.75,-1.5,-1.25,-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5,5.25,5.5,5.75,6,6.25,6.5,6.75,7,7.25,7.5,7.75,8,8.25,8.5,8.75,9,9.25,9.5,9.75,10],"initial":64},"y":{"label":"Counts per unit","values":[1,2,3,4,5,6,7,8,9,10,11,12],"initial":7},"label":"Reconstructed log odds","rows":[[-10.0,-10.0,-10.0,-9.0,-9.0,-9.0,-8.0,-8.0,-8.0,-8.0,-8.0,-7.0,-7.0,-7.0,-6.0,-6.0,-6.0,-6.0,-6.0,-5.0,-5.0,-5.0,-4.0,-4.0,-4.0,-4.0,-4.0,-3.0,-3.0,-3.0,-2.0,-2.0,-2.0,-2.0,-2.0,-1.0,-1.0,-1.0,0,0,0,0,0,1.0,1.0,1.0,2.0,2.0,2.0,2.0,2.0,3.0,3.0,3.0,4.0,4.0,4.0,4.0,4.0,5.0,5.0,5.0,6.0,6.0,6.0,6.0,6.0,7.0,7.0,7.0,8.0,8.0,8.0,8.0,8.0,9.0,9.0,9.0,10.0,10.0,10.0],[-10.0,-10.0,-9.5,-9.0,-9.0,-9.0,-8.5,-8.0,-8.0,-8.0,-7.5,-7.0,-7.0,-7.0,-6.5,-6.0,-6.0,-6.0,-5.5,-5.0,-5.0,-5.0,-4.5,-4.0,-4.0,-4.0,-3.5,-3.0,-3.0,-3.0,-2.5,-2.0,-2.0,-2.0,-1.5,-1.0,-1.0,-1.0,-0.5,0,0,0,0.5,1.0,1.0,1.0,1.5,2.0,2.0,2.0,2.5,3.0,3.0,3.0,3.5,4.0,4.0,4.0,4.5,5.0,5.0,5.0,5.5,6.0,6.0,6.0,6.5,7.0,7.0,7.0,7.5,8.0,8.0,8.0,8.5,9.0,9.0,9.0,9.5,10.0,10.0],[-10.0,-9.66666667,-9.33333333,-9.33333333,-9.0,-8.66666667,-8.66666667,-8.33333333,-8.0,-7.66666667,-7.33333333,-7.33333333,-7.0,-6.66666667,-6.66666667,-6.33333333,-6.0,-5.66666667,-5.33333333,-5.33333333,-5.0,-4.66666667,-4.66666667,-4.33333333,-4.0,-3.66666667,-3.33333333,-3.33333333,-3.0,-2.66666667,-2.66666667,-2.33333333,-2.0,-1.66666667,-1.33333333,-1.33333333,-1.0,-0.666666667,-0.666666667,-0.333333333,0,0.333333333,0.666666667,0.666666667,1.0,1.33333333,1.33333333,1.66666667,2.0,2.33333333,2.66666667,2.66666667,3.0,3.33333333,3.33333333,3.66666667,4.0,4.33333333,4.66666667,4.66666667,5.0,5.33333333,5.33333333,5.66666667,6.0,6.33333333,6.66666667,6.66666667,7.0,7.33333333,7.33333333,7.66666667,8.0,8.33333333,8.66666667,8.66666667,9.0,9.33333333,9.33333333,9.66666667,10.0],[-7.75,-7.75,-7.75,-7.75,-7.75,-7.75,-7.75,-7.75,-7.75,-7.75,-7.5,-7.25,-7.0,-6.75,-6.5,-6.25,-6.0,-5.75,-5.5,-5.25,-5.0,-4.75,-4.5,-4.25,-4.0,-3.75,-3.5,-3.25,-3.0,-2.75,-2.5,-2.25,-2.0,-1.75,-1.5,-1.25,-1.0,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,4.0,4.25,4.5,4.75,5.0,5.25,5.5,5.75,6.0,6.25,6.5,6.75,7.0,7.25,7.5,7.75,7.75,7.75,7.75,7.75,7.75,7.75,7.75,7.75,7.75],[-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.2,-6.0,-5.8,-5.6,-5.2,-5.0,-4.8,-4.4,-4.2,-4.0,-3.8,-3.6,-3.2,-3.0,-2.8,-2.4,-2.2,-2.0,-1.8,-1.6,-1.2,-1.0,-0.8,-0.4,-0.2,0,0.2,0.4,0.8,1.0,1.2,1.6,1.8,2.0,2.2,2.4,2.8,3.0,3.2,3.6,3.8,4.0,4.2,4.4,4.8,5.0,5.2,5.6,5.8,6.0,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2,6.2],[-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.16666667,-5.0,-4.66666667,-4.5,-4.33333333,-4.0,-3.66666667,-3.5,-3.33333333,-3.0,-2.66666667,-2.5,-2.33333333,-2.0,-1.66666667,-1.5,-1.33333333,-1.0,-0.666666667,-0.5,-0.333333333,0,0.333333333,0.5,0.666666667,1.0,1.33333333,1.5,1.66666667,2.0,2.33333333,2.5,2.66666667,3.0,3.33333333,3.5,3.66666667,4.0,4.33333333,4.5,4.66666667,5.0,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667,5.16666667],[-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.42857143,-4.28571429,-4.0,-3.71428571,-3.42857143,-3.28571429,-3.0,-2.71428571,-2.57142857,-2.28571429,-2.0,-1.71428571,-1.42857143,-1.28571429,-1.0,-0.714285714,-0.571428571,-0.285714286,0,0.285714286,0.571428571,0.714285714,1.0,1.28571429,1.42857143,1.71428571,2.0,2.28571429,2.57142857,2.71428571,3.0,3.28571429,3.42857143,3.71428571,4.0,4.28571429,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143,4.42857143],[-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.875,-3.75,-3.5,-3.25,-3.0,-2.75,-2.5,-2.25,-2.0,-1.75,-1.5,-1.25,-1.0,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875,3.875],[-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.44444444,-3.22222222,-3.0,-2.77777778,-2.44444444,-2.22222222,-2.0,-1.77777778,-1.55555556,-1.22222222,-1.0,-0.777777778,-0.444444444,-0.222222222,0,0.222222222,0.444444444,0.777777778,1.0,1.22222222,1.55555556,1.77777778,2.0,2.22222222,2.44444444,2.77777778,3.0,3.22222222,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444,3.44444444],[-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.1,-3.0,-2.8,-2.5,-2.2,-2.0,-1.8,-1.5,-1.2,-1.0,-0.8,-0.5,-0.2,0,0.2,0.5,0.8,1.0,1.2,1.5,1.8,2.0,2.2,2.5,2.8,3.0,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1,3.1],[-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.81818182,-2.72727273,-2.54545455,-2.27272727,-2.0,-1.72727273,-1.45454545,-1.27272727,-1.0,-0.727272727,-0.545454545,-0.272727273,0,0.272727273,0.545454545,0.727272727,1.0,1.27272727,1.45454545,1.72727273,2.0,2.27272727,2.54545455,2.72727273,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182,2.81818182],[-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.58333333,-2.5,-2.25,-2.0,-1.75,-1.5,-1.25,-1.0,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333,2.58333333]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Reconstructed log odds"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Input log odds, y = Counts per unit
+def measure(x, y):
+    return max(-31,min(31,round(x*y)))/y
+
+x, y = 6, 8
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Reconstructed log odds = <strong>3.875</strong>. Small signals gain resolution while large signals hit the rail sooner. Record fractions at zero and at both rails, split by modulation order.</p>
+<h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
+<blockquote>
+<p><strong>Why did a decoder replacement regress only at high SNR?</strong></p>
+</blockquote>
+<p>Compare variance conventions, sign and saturation before comparing iteration counts. Replay floating-point and quantized inputs side by side.</p>
+<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
+<details class="question"><summary>1. What happens at zero observed amplitude?</summary><p>The observation is equidistant from both points. Equal priors leave equal posterior probabilities.</p></details>
+<details class="question"><summary>2. Does clipping at ±31 necessarily change the hard bit?</summary><p>No. It preserves sign for large inputs but changes their weight relative to other evidence.</p></details>
+<details class="question"><summary>3. Two independent observations give signed log odds +3 and −1. What is the combined probability of one?</summary><p>With equal priors the sum is +2. The logistic function gives about 88.1%. An equal-weight hard vote would tie.</p></details>
+<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
+<p>Explain why a soft buffer stores graded evidence and how you would detect a sign inversion.</p>
+<p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
+<p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
+<p><label class="check"><input type="checkbox">I can answer the review question in my own words.</label></p>
+<p>Further reading — <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a> · <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/16.09.00_60/ts_138212v160900p.pdf">3GPP TS 38.212 · NR coding and multiplexing</a></p><div class="end">
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter 13 · 15–20 min</small></div><p><a href="day-14.html">Next chapter — Coding, redundancy and rate matching</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-12.html" aria-label="Previous chapter, Modulation and constellations" title="Modulation and constellations"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Modulation and constellations</span></a><a class="arrow next" rel="next" href="day-14.html" aria-label="Next chapter, Coding, redundancy and rate matching" title="Coding, redundancy and rate matching"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Coding, redundancy and rate matching</span></a></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
+</body></html>

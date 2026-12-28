@@ -14,33 +14,66 @@ try {
 </script>
 <link rel="stylesheet" href="book.css">
 </head>
-<body data-day="4" data-count="16">
+<body data-day="4" data-count="40">
 <a class="skip" href="#main">Skip to content</a>
 <div id="shade"></div>
 <aside id="sidebar" aria-label="Table of contents">
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
-<nav aria-label="Chapters"><a href="latest.html">Latest lesson</a><a href="labs.html" >Lab index</a>
-<h2>RF fundamentals</h2>
-<a data-day="1" href="index.html" ><b>1.</b> Thinking in dB and dBm</a>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
 <a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
 <a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
 <a data-day="4" href="day-04.html" aria-current="page"><b>4.</b> Path loss and link budgets</a>
 <div class="sections"><a href="#why-distance-costs-6-db"><b>4.1.</b> Why distance costs 6 dB</a><a href="#the-friis-equation"><b>4.2.</b> The Friis equation</a><a href="#follow-a-satellite-pass"><b>4.3.</b> Follow a satellite pass</a><a href="#does-frequency-cost-6-db"><b>4.4.</b> Does frequency cost 6 dB?</a><a href="#build-the-uplink-budget"><b>4.5.</b> Build the uplink budget</a><a href="#size-the-grant"><b>4.6.</b> Size the grant</a><a href="#check-your-understanding"><b>4.7.</b> Check your understanding</a><a href="#explain-it-aloud"><b>4.8.</b> Explain it aloud</a></div>
-<h2>Receiver &amp; interference</h2>
+<h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<span class="soon" title="Upcoming lesson"><b>6.</b> SNR, SINR and interference</span>
-<span class="soon" title="Upcoming lesson"><b>7.</b> Uplink power control and PHR</span>
-<h2>Waveforms</h2>
-<span class="soon" title="Upcoming lesson"><b>8.</b> Complex signals and I/Q</span>
-<span class="soon" title="Upcoming lesson"><b>9.</b> Modulation and constellations</span>
-<span class="soon" title="Upcoming lesson"><b>10.</b> Amplifiers, clipping and EVM</span>
-<span class="soon" title="Upcoming lesson"><b>11.</b> Fourier transforms</span>
-<span class="soon" title="Upcoming lesson"><b>12.</b> OFDM and cyclic prefixes</span>
-<span class="soon" title="Upcoming lesson"><b>13.</b> PAPR and DFT-s-OFDM</span>
-<h2>Cellular systems</h2>
-<span class="soon" title="Upcoming lesson"><b>14.</b> Fading, multipath and Doppler</span>
-<span class="soon" title="Upcoming lesson"><b>15.</b> Link adaptation, MCS and BLER</span>
-<span class="soon" title="Upcoming lesson"><b>16.</b> Capstone · Uplink scheduling</span></nav>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
 <div class="page">
@@ -373,10 +406,10 @@ for angle in (90, 30, 10):
 <p><label class="check"><input type="checkbox">I can estimate sustainable bandwidth and isolate unexplained loss.</label></p>
 <p>Next, derive the assumed noise density and see why amplification alone cannot fix a weak link.</p>
 <p>Further reading — <a href="https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-4-201908-S%21%21PDF-E.pdf">ITU-R P.525 on free-space attenuation</a> and <a href="https://capmimo.ece.wisc.edu/capmimo_papers/friis_original_1946.pdf">Friis’s transmission formula</a>.</p><div class="end">
-<label><input type="checkbox" class="complete"> Mark lesson complete</label>
-<small>Day 4 · December 27, 2026 · 15–20 min</small></div></article>
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter 4 · 15–20 min</small></div><p><a href="day-05.html">Next chapter — Thermal noise and noise figure</a></p></article>
 <div class="arrows"><a class="arrow prev" rel="prev" href="day-03.html" aria-label="Previous chapter, Antenna gain and EIRP" title="Antenna gain and EIRP"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Antenna gain and EIRP</span></a><a class="arrow next" rel="next" href="day-05.html" aria-label="Next chapter, Thermal noise and noise figure" title="Thermal noise and noise figure"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Thermal noise and noise figure</span></a></div>
 </main>
 </div>
-<script src="search.js"></script><script src="book.js"></script>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
 </body></html>

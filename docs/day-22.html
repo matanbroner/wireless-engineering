@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Why might an uplink choose transform precoding near the power ceiling?">
+<title>PAPR and DFT-spread OFDM - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="22" data-count="40">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
+<a href="labs.html" >Lab index</a>
+<a href="reference.html" >Field reference</a>
+<h2>I. RF fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>II. The receiver</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<h2>III. Signal processing</h2>
+<a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<h2>IV. Digital communication</h2>
+<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
+<h2>V. RF hardware</h2>
+<a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
+<a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
+<h2>VI. OFDM</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
+<a data-day="22" href="day-22.html" aria-current="page"><b>22.</b> PAPR and DFT-spread OFDM</a>
+<div class="sections"><a href="#align-the-tones"><b>22.1.</b> Align the tones</a><a href="#cancel-a-transform-pair"><b>22.2.</b> Cancel a transform pair</a><a href="#translate-backoff-into-coverage"><b>22.3.</b> Translate backoff into coverage</a><a href="#at-the-engineering-review"><b>22.4.</b> At the engineering review</a><a href="#check-your-understanding"><b>22.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>22.6.</b> Explain it aloud</a></div>
+<h2>VII. The wireless channel</h2>
+<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
+<h2>VIII. Antenna arrays</h2>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<h2>IX. LTE and 5G</h2>
+<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
+<h2>X. Satellite communications</h2>
+<a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
+<a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<h2>XI. Practical engineering</h2>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">PAPR and DFT-spread OFDM</a></h1>
+<p>Why might an uplink choose transform precoding near the power ceiling?</p>
+<article><p>Peak-to-average power ratio compares the largest instantaneous power with the mean over a defined interval. Its distribution depends on symbols, oversampling, allocation and filtering. A single peak example is instructive but cannot specify a device backoff.</p>
+<h2 id="align-the-tones"><a href="#align-the-tones">Align the tones</a></h2>
+<p>Give K orthogonal tones the same phase at one instant. Their peak amplitude is K and their average total power is K. Reserve enough headroom to keep even that constructed peak within a given peak limit.</p>
+<p><strong>Predict.</strong> Does doubling the tone count double the worst-case amplitude or power?</p>
+<div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Safe average (dBm)">
+<h3>Experiment 1. Safe average (dBm)</h3>
+<script type="application/json">{"x":{"label":"Aligned tones","values":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64],"initial":15},"y":{"label":"Peak budget (dBm)","values":[20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36],"initial":10},"label":"Safe average (dBm)","rows":[[20.0,16.9897,15.2287875,13.9794001,13.0103,12.2184875,11.5490196,10.9691001,10.4575749,10.0,9.58607315,9.20818754,8.86056648,8.53871964,8.23908741,7.95880017,7.69551079,7.44727495,7.21246399,6.98970004,6.77780705,6.57577319,6.38272164,6.19788758,6.02059991,5.85026652,5.68636236,5.52841969,5.37602002,5.22878745,5.08638306,4.94850022,4.8148606,4.68521083,4.55931956,4.43697499,4.31798276,4.20216403,4.08935393,3.97940009,3.87216143,3.7675071,3.66531544,3.56547324,3.46787486,3.37242168,3.27902142,3.18758763,3.0980392,3.01029996,2.92429824,2.83996656,2.7572413,2.6760624,2.59637311,2.51811973,2.44125144,2.36572006,2.29147988,2.2184875,2.14670165,2.07608311,2.00659451,1.93820026],[21.0,17.9897,16.2287875,14.9794001,14.0103,13.2184875,12.5490196,11.9691001,11.4575749,11.0,10.5860731,10.2081875,9.86056648,9.53871964,9.23908741,8.95880017,8.69551079,8.44727495,8.21246399,7.98970004,7.77780705,7.57577319,7.38272164,7.19788758,7.02059991,6.85026652,6.68636236,6.52841969,6.37602002,6.22878745,6.08638306,5.94850022,5.8148606,5.68521083,5.55931956,5.43697499,5.31798276,5.20216403,5.08935393,4.97940009,4.87216143,4.7675071,4.66531544,4.56547324,4.46787486,4.37242168,4.27902142,4.18758763,4.0980392,4.01029996,3.92429824,3.83996656,3.7572413,3.6760624,3.59637311,3.51811973,3.44125144,3.36572006,3.29147988,3.2184875,3.14670165,3.07608311,3.00659451,2.93820026],[22.0,18.9897,17.2287875,15.9794001,15.0103,14.2184875,13.5490196,12.9691001,12.4575749,12.0,11.5860731,11.2081875,10.8605665,10.5387196,10.2390874,9.95880017,9.69551079,9.44727495,9.21246399,8.98970004,8.77780705,8.57577319,8.38272164,8.19788758,8.02059991,7.85026652,7.68636236,7.52841969,7.37602002,7.22878745,7.08638306,6.94850022,6.8148606,6.68521083,6.55931956,6.43697499,6.31798276,6.20216403,6.08935393,5.97940009,5.87216143,5.7675071,5.66531544,5.56547324,5.46787486,5.37242168,5.27902142,5.18758763,5.0980392,5.01029996,4.92429824,4.83996656,4.7572413,4.6760624,4.59637311,4.51811973,4.44125144,4.36572006,4.29147988,4.2184875,4.14670165,4.07608311,4.00659451,3.93820026],[23.0,19.9897,18.2287875,16.9794001,16.0103,15.2184875,14.5490196,13.9691001,13.4575749,13.0,12.5860731,12.2081875,11.8605665,11.5387196,11.2390874,10.9588002,10.6955108,10.4472749,10.212464,9.98970004,9.77780705,9.57577319,9.38272164,9.19788758,9.02059991,8.85026652,8.68636236,8.52841969,8.37602002,8.22878745,8.08638306,7.94850022,7.8148606,7.68521083,7.55931956,7.43697499,7.31798276,7.20216403,7.08935393,6.97940009,6.87216143,6.7675071,6.66531544,6.56547324,6.46787486,6.37242168,6.27902142,6.18758763,6.0980392,6.01029996,5.92429824,5.83996656,5.7572413,5.6760624,5.59637311,5.51811973,5.44125144,5.36572006,5.29147988,5.2184875,5.14670165,5.07608311,5.00659451,4.93820026],[24.0,20.9897,19.2287875,17.9794001,17.0103,16.2184875,15.5490196,14.9691001,14.4575749,14.0,13.5860731,13.2081875,12.8605665,12.5387196,12.2390874,11.9588002,11.6955108,11.4472749,11.212464,10.9897,10.7778071,10.5757732,10.3827216,10.1978876,10.0205999,9.85026652,9.68636236,9.52841969,9.37602002,9.22878745,9.08638306,8.94850022,8.8148606,8.68521083,8.55931956,8.43697499,8.31798276,8.20216403,8.08935393,7.97940009,7.87216143,7.7675071,7.66531544,7.56547324,7.46787486,7.37242168,7.27902142,7.18758763,7.0980392,7.01029996,6.92429824,6.83996656,6.7572413,6.6760624,6.59637311,6.51811973,6.44125144,6.36572006,6.29147988,6.2184875,6.14670165,6.07608311,6.00659451,5.93820026],[25.0,21.9897,20.2287875,18.9794001,18.0103,17.2184875,16.5490196,15.9691001,15.4575749,15.0,14.5860731,14.2081875,13.8605665,13.5387196,13.2390874,12.9588002,12.6955108,12.4472749,12.212464,11.9897,11.7778071,11.5757732,11.3827216,11.1978876,11.0205999,10.8502665,10.6863624,10.5284197,10.37602,10.2287875,10.0863831,9.94850022,9.8148606,9.68521083,9.55931956,9.43697499,9.31798276,9.20216403,9.08935393,8.97940009,8.87216143,8.7675071,8.66531544,8.56547324,8.46787486,8.37242168,8.27902142,8.18758763,8.0980392,8.01029996,7.92429824,7.83996656,7.7572413,7.6760624,7.59637311,7.51811973,7.44125144,7.36572006,7.29147988,7.2184875,7.14670165,7.07608311,7.00659451,6.93820026],[26.0,22.9897,21.2287875,19.9794001,19.0103,18.2184875,17.5490196,16.9691001,16.4575749,16.0,15.5860731,15.2081875,14.8605665,14.5387196,14.2390874,13.9588002,13.6955108,13.4472749,13.212464,12.9897,12.7778071,12.5757732,12.3827216,12.1978876,12.0205999,11.8502665,11.6863624,11.5284197,11.37602,11.2287875,11.0863831,10.9485002,10.8148606,10.6852108,10.5593196,10.436975,10.3179828,10.202164,10.0893539,9.97940009,9.87216143,9.7675071,9.66531544,9.56547324,9.46787486,9.37242168,9.27902142,9.18758763,9.0980392,9.01029996,8.92429824,8.83996656,8.7572413,8.6760624,8.59637311,8.51811973,8.44125144,8.36572006,8.29147988,8.2184875,8.14670165,8.07608311,8.00659451,7.93820026],[27.0,23.9897,22.2287875,20.9794001,20.0103,19.2184875,18.5490196,17.9691001,17.4575749,17.0,16.5860731,16.2081875,15.8605665,15.5387196,15.2390874,14.9588002,14.6955108,14.4472749,14.212464,13.9897,13.7778071,13.5757732,13.3827216,13.1978876,13.0205999,12.8502665,12.6863624,12.5284197,12.37602,12.2287875,12.0863831,11.9485002,11.8148606,11.6852108,11.5593196,11.436975,11.3179828,11.202164,11.0893539,10.9794001,10.8721614,10.7675071,10.6653154,10.5654732,10.4678749,10.3724217,10.2790214,10.1875876,10.0980392,10.0103,9.92429824,9.83996656,9.7572413,9.6760624,9.59637311,9.51811973,9.44125144,9.36572006,9.29147988,9.2184875,9.14670165,9.07608311,9.00659451,8.93820026],[28.0,24.9897,23.2287875,21.9794001,21.0103,20.2184875,19.5490196,18.9691001,18.4575749,18.0,17.5860731,17.2081875,16.8605665,16.5387196,16.2390874,15.9588002,15.6955108,15.4472749,15.212464,14.9897,14.7778071,14.5757732,14.3827216,14.1978876,14.0205999,13.8502665,13.6863624,13.5284197,13.37602,13.2287875,13.0863831,12.9485002,12.8148606,12.6852108,12.5593196,12.436975,12.3179828,12.202164,12.0893539,11.9794001,11.8721614,11.7675071,11.6653154,11.5654732,11.4678749,11.3724217,11.2790214,11.1875876,11.0980392,11.0103,10.9242982,10.8399666,10.7572413,10.6760624,10.5963731,10.5181197,10.4412514,10.3657201,10.2914799,10.2184875,10.1467016,10.0760831,10.0065945,9.93820026],[29.0,25.9897,24.2287875,22.9794001,22.0103,21.2184875,20.5490196,19.9691001,19.4575749,19.0,18.5860731,18.2081875,17.8605665,17.5387196,17.2390874,16.9588002,16.6955108,16.4472749,16.212464,15.9897,15.7778071,15.5757732,15.3827216,15.1978876,15.0205999,14.8502665,14.6863624,14.5284197,14.37602,14.2287875,14.0863831,13.9485002,13.8148606,13.6852108,13.5593196,13.436975,13.3179828,13.202164,13.0893539,12.9794001,12.8721614,12.7675071,12.6653154,12.5654732,12.4678749,12.3724217,12.2790214,12.1875876,12.0980392,12.0103,11.9242982,11.8399666,11.7572413,11.6760624,11.5963731,11.5181197,11.4412514,11.3657201,11.2914799,11.2184875,11.1467016,11.0760831,11.0065945,10.9382003],[30.0,26.9897,25.2287875,23.9794001,23.0103,22.2184875,21.5490196,20.9691001,20.4575749,20.0,19.5860731,19.2081875,18.8605665,18.5387196,18.2390874,17.9588002,17.6955108,17.4472749,17.212464,16.9897,16.7778071,16.5757732,16.3827216,16.1978876,16.0205999,15.8502665,15.6863624,15.5284197,15.37602,15.2287875,15.0863831,14.9485002,14.8148606,14.6852108,14.5593196,14.436975,14.3179828,14.202164,14.0893539,13.9794001,13.8721614,13.7675071,13.6653154,13.5654732,13.4678749,13.3724217,13.2790214,13.1875876,13.0980392,13.0103,12.9242982,12.8399666,12.7572413,12.6760624,12.5963731,12.5181197,12.4412514,12.3657201,12.2914799,12.2184875,12.1467016,12.0760831,12.0065945,11.9382003],[31.0,27.9897,26.2287875,24.9794001,24.0103,23.2184875,22.5490196,21.9691001,21.4575749,21.0,20.5860731,20.2081875,19.8605665,19.5387196,19.2390874,18.9588002,18.6955108,18.4472749,18.212464,17.9897,17.7778071,17.5757732,17.3827216,17.1978876,17.0205999,16.8502665,16.6863624,16.5284197,16.37602,16.2287875,16.0863831,15.9485002,15.8148606,15.6852108,15.5593196,15.436975,15.3179828,15.202164,15.0893539,14.9794001,14.8721614,14.7675071,14.6653154,14.5654732,14.4678749,14.3724217,14.2790214,14.1875876,14.0980392,14.0103,13.9242982,13.8399666,13.7572413,13.6760624,13.5963731,13.5181197,13.4412514,13.3657201,13.2914799,13.2184875,13.1467016,13.0760831,13.0065945,12.9382003],[32.0,28.9897,27.2287875,25.9794001,25.0103,24.2184875,23.5490196,22.9691001,22.4575749,22.0,21.5860731,21.2081875,20.8605665,20.5387196,20.2390874,19.9588002,19.6955108,19.4472749,19.212464,18.9897,18.7778071,18.5757732,18.3827216,18.1978876,18.0205999,17.8502665,17.6863624,17.5284197,17.37602,17.2287875,17.0863831,16.9485002,16.8148606,16.6852108,16.5593196,16.436975,16.3179828,16.202164,16.0893539,15.9794001,15.8721614,15.7675071,15.6653154,15.5654732,15.4678749,15.3724217,15.2790214,15.1875876,15.0980392,15.0103,14.9242982,14.8399666,14.7572413,14.6760624,14.5963731,14.5181197,14.4412514,14.3657201,14.2914799,14.2184875,14.1467016,14.0760831,14.0065945,13.9382003],[33.0,29.9897,28.2287875,26.9794001,26.0103,25.2184875,24.5490196,23.9691001,23.4575749,23.0,22.5860731,22.2081875,21.8605665,21.5387196,21.2390874,20.9588002,20.6955108,20.4472749,20.212464,19.9897,19.7778071,19.5757732,19.3827216,19.1978876,19.0205999,18.8502665,18.6863624,18.5284197,18.37602,18.2287875,18.0863831,17.9485002,17.8148606,17.6852108,17.5593196,17.436975,17.3179828,17.202164,17.0893539,16.9794001,16.8721614,16.7675071,16.6653154,16.5654732,16.4678749,16.3724217,16.2790214,16.1875876,16.0980392,16.0103,15.9242982,15.8399666,15.7572413,15.6760624,15.5963731,15.5181197,15.4412514,15.3657201,15.2914799,15.2184875,15.1467016,15.0760831,15.0065945,14.9382003],[34.0,30.9897,29.2287875,27.9794001,27.0103,26.2184875,25.5490196,24.9691001,24.4575749,24.0,23.5860731,23.2081875,22.8605665,22.5387196,22.2390874,21.9588002,21.6955108,21.4472749,21.212464,20.9897,20.7778071,20.5757732,20.3827216,20.1978876,20.0205999,19.8502665,19.6863624,19.5284197,19.37602,19.2287875,19.0863831,18.9485002,18.8148606,18.6852108,18.5593196,18.436975,18.3179828,18.202164,18.0893539,17.9794001,17.8721614,17.7675071,17.6653154,17.5654732,17.4678749,17.3724217,17.2790214,17.1875876,17.0980392,17.0103,16.9242982,16.8399666,16.7572413,16.6760624,16.5963731,16.5181197,16.4412514,16.3657201,16.2914799,16.2184875,16.1467016,16.0760831,16.0065945,15.9382003],[35.0,31.9897,30.2287875,28.9794001,28.0103,27.2184875,26.5490196,25.9691001,25.4575749,25.0,24.5860731,24.2081875,23.8605665,23.5387196,23.2390874,22.9588002,22.6955108,22.4472749,22.212464,21.9897,21.7778071,21.5757732,21.3827216,21.1978876,21.0205999,20.8502665,20.6863624,20.5284197,20.37602,20.2287875,20.0863831,19.9485002,19.8148606,19.6852108,19.5593196,19.436975,19.3179828,19.202164,19.0893539,18.9794001,18.8721614,18.7675071,18.6653154,18.5654732,18.4678749,18.3724217,18.2790214,18.1875876,18.0980392,18.0103,17.9242982,17.8399666,17.7572413,17.6760624,17.5963731,17.5181197,17.4412514,17.3657201,17.2914799,17.2184875,17.1467016,17.0760831,17.0065945,16.9382003],[36.0,32.9897,31.2287875,29.9794001,29.0103,28.2184875,27.5490196,26.9691001,26.4575749,26.0,25.5860731,25.2081875,24.8605665,24.5387196,24.2390874,23.9588002,23.6955108,23.4472749,23.212464,22.9897,22.7778071,22.5757732,22.3827216,22.1978876,22.0205999,21.8502665,21.6863624,21.5284197,21.37602,21.2287875,21.0863831,20.9485002,20.8148606,20.6852108,20.5593196,20.436975,20.3179828,20.202164,20.0893539,19.9794001,19.8721614,19.7675071,19.6653154,19.5654732,19.4678749,19.3724217,19.2790214,19.1875876,19.0980392,19.0103,18.9242982,18.8399666,18.7572413,18.6760624,18.5963731,18.5181197,18.4412514,18.3657201,18.2914799,18.2184875,18.1467016,18.0760831,18.0065945,17.9382003]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Safe average (dBm)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Aligned tones, y = Peak budget (dBm)
+def measure(x, y):
+    return y-10*log10(x)
+
+x, y = 16, 30
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Safe average (dBm) = <strong>17.959</strong>. Peak power grows quadratically while average grows linearly. This bound can be very conservative for ordinary data.</p>
+<h2 id="cancel-a-transform-pair"><a href="#cancel-a-transform-pair">Cancel a transform pair</a></h2>
+<p>Compare direct mapping and a full-size DFT followed by an equal-size inverse DFT. Send sixteen BPSK values, the first run positive and the rest negative. For full occupancy the transform pair reconstructs the original sequence exactly up to scaling.</p>
+<p><strong>Predict.</strong> Which mode has a constant envelope at the sampled instants?</p>
+<div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Sampled PAPR (dB)">
+<h3>Experiment 2. Sampled PAPR (dB)</h3>
+<script type="application/json">{"x":{"label":"Positive run length","values":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"initial":12},"y":{"label":"Spread (0 off, 1 on)","values":[0,1],"initial":0},"label":"Sampled PAPR (dB)","rows":[[12.0411998,10.8813609,9.54242509,7.95880017,6.02059991,6.57161321,7.48699249,8.00616436,8.17468558,8.00616436,7.48699249,6.57161321,6.02059991,7.95880017,9.54242509,10.8813609,12.0411998],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Sampled PAPR (dB)"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Positive run length, y = Spread (0 off, 1 on)
+def measure(x, y):
+    s=[1 if k&lt;x else -1 for k in range(16)]
+    w=complex(cos(pi/8),sin(pi/8))
+    z=s if y else [sum(v*w**(n*k) for k,v in enumerate(s)) for n in range(16)]
+    p=[abs(v)**2 for v in z]
+    return 10*log10(max(p)*16/sum(p))
+
+x, y = 12, 0
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Sampled PAPR (dB) = <strong>6.0206</strong>. Partial allocation, oversampling and filtering break that exact cancellation. Transform precoding often reduces crest requirements without guaranteeing constant continuous-time power.</p>
+<h2 id="translate-backoff-into-coverage"><a href="#translate-backoff-into-coverage">Translate backoff into coverage</a></h2>
+<p>Assume reduced backoff releases an equal amount of allowable average power. With received power proportional to distance to the negative exponent n, solve for the distance ratio at constant target SNR.</p>
+<p><strong>Predict.</strong> Does recovering 3 dB double the service radius?</p>
+<div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Distance ratio">
+<h3>Experiment 3. Distance ratio</h3>
+<script type="application/json">{"x":{"label":"Recovered average (dB)","values":[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8],"initial":6},"y":{"label":"Path exponent","values":[2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5],"initial":4},"label":"Distance ratio","rows":[[1.0,1.05925373,1.12201845,1.18850223,1.25892541,1.33352143,1.41253754,1.49623566,1.58489319,1.67880402,1.77827941,1.88364909,1.99526231,2.11348904,2.23872114,2.37137371,2.51188643],[1.0,1.05250029,1.10775685,1.1659144,1.22712524,1.29154967,1.35935639,1.43072299,1.50583635,1.58489319,1.66810054,1.75567629,1.8478498,1.94486244,2.04696827,2.15443469,2.26754313],[1.0,1.04712855,1.0964782,1.14815362,1.20226443,1.25892541,1.31825674,1.38038426,1.44543977,1.51356125,1.58489319,1.65958691,1.73780083,1.81970086,1.90546072,1.99526231,2.08929613],[1.0,1.04275389,1.08733567,1.1338235,1.18229887,1.23284674,1.28555573,1.34051824,1.39783061,1.4575933,1.51991108,1.58489319,1.65265354,1.72331091,1.79698915,1.87381742,1.9539304],[1.0,1.0391223,1.07977516,1.12201845,1.1659144,1.21152766,1.25892541,1.30817747,1.35935639,1.41253754,1.46779927,1.52522296,1.58489319,1.64689787,1.7113283,1.77827941,1.8478498],[1.0,1.0360593,1.07341888,1.11212562,1.1522281,1.19377664,1.2368234,1.28142239,1.32762959,1.37550299,1.42510267,1.47649088,1.52973212,1.58489319,1.64204334,1.70125428,1.76260033],[1.0,1.03344106,1.06800043,1.1037155,1.14062492,1.17876863,1.21818791,1.25892541,1.30102522,1.34453288,1.38949549,1.4359617,1.48398179,1.53360772,1.58489319,1.63789371,1.69266662],[1.0,1.03117727,1.06332657,1.0964782,1.1306634,1.1659144,1.20226443,1.23974776,1.27839972,1.31825674,1.35935639,1.40173742,1.44543977,1.49050464,1.53697452,1.58489319,1.63430584],[1.0,1.02920053,1.05925373,1.09018449,1.12201845,1.15478198,1.18850223,1.22320712,1.25892541,1.2956867,1.33352143,1.37246096,1.41253754,1.45378439,1.49623566,1.53992653,1.58489319],[1.0,1.02745949,1.05567299,1.08466123,1.11444547,1.14504757,1.17648999,1.2087958,1.24198871,1.27609308,1.31113394,1.347137,1.38412869,1.42213615,1.46118728,1.50131073,1.54253595],[1.0,1.02591437,1.05250029,1.07977516,1.10775685,1.13646367,1.1659144,1.19612833,1.22712524,1.25892541,1.29154967,1.32501936,1.35935639,1.39458325,1.43072299,1.46779927,1.50583635],[1.0,1.02453386,1.04966963,1.07542208,1.10180633,1.12883789,1.15653264,1.18490685,1.21397719,1.24376073,1.27427499,1.30553787,1.33756775,1.37038345,1.40400425,1.43844989,1.47374062],[1.0,1.02329299,1.04712855,1.07151931,1.0964782,1.12201845,1.14815362,1.17489755,1.20226443,1.23026877,1.25892541,1.28824955,1.31825674,1.34896288,1.38038426,1.41253754,1.44543977]]}</script>
+<div class="controls"></div><div class="viz-row"></div>
+<div aria-live="polite" class="readout"></div>
+<svg class="graph" role="img" aria-label="Distance ratio"></svg>
+<div class="ledger"></div>
+<small>Each dot is a Python result. The selected point updates the code below.</small>
+</section></div>
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+
+# x = Recovered average (dB), y = Path exponent
+def measure(x, y):
+    return 10**(x/(10*y))
+
+x, y = 3, 3
+print(measure(x, y))</code></pre></details>
+<p><strong>At reset</strong> — Distance ratio = <strong>1.2589</strong>. The gain matters only if the amplifier limit binds and regulations allow the extra average power. Interference, blockage and changing geometry complicate any coverage prediction.</p>
+<h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
+<blockquote>
+<p><strong>Can the MAC infer the waveform benefit from PHR alone?</strong></p>
+</blockquote>
+<p>Control allocation, modulation, maximum power and temperature. Compare measured output, EVM and BLER for supported waveform configurations.</p>
+<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
+<details class="question"><summary>1. PAPR for a peak of 12 W and mean of 3 W?</summary><p>Four to one corresponds to 6.02 dB.</p></details>
+<details class="question"><summary>2. Why oversample a crest measurement?</summary><p>An analog peak may lie between nominal sample instants. Missing it biases peak statistics downward.</p></details>
+<details class="question"><summary>3. What extra width could 2 dB of recovered power support at a fixed density?</summary><p>10 to the power 0.2 gives roughly 1.58 times the original bandwidth if the allocation and power constraints permit it.</p></details>
+<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
+<p>Explain how a change before the IFFT can affect available uplink power after the amplifier.</p>
+<p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
+<p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
+<p><label class="check"><input type="checkbox">I can answer the review question in my own words.</label></p>
+<p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a> · <a href="https://www.analog.com/en/resources/technical-articles/why-millimeter-wave-requires-a-different-approach.html">Analog Devices · Power amplifier linearization</a></p><div class="end">
+<label><input type="checkbox" class="complete"> Mark chapter complete</label>
+<small>Chapter 22 · 15–20 min</small></div><p><a href="day-23.html">Next chapter — Multipath and fading</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-21.html" aria-label="Previous chapter, NR numerology and resource accounting" title="NR numerology and resource accounting"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>NR numerology and resource accounting</span></a><a class="arrow next" rel="next" href="day-23.html" aria-label="Next chapter, Multipath and fading" title="Multipath and fading"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Multipath and fading</span></a></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
+</body></html>
