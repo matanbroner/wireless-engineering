@@ -99,11 +99,11 @@ try {
 <p>Diagnostics, formulas, terminology and further reading</p>
 <article><h2 id="first-five-minutes"><a href="#first-five-minutes">First five minutes</a></h2>
 <ol type="1">
-<li><strong>Name the regression.</strong> Choose one numerator, denominator and time interval. Distinguish first-shot BLER, final discard rate, goodput, airtime efficiency and deadline misses.</li>
-<li><strong>Align time.</strong> Join observations by carrier, cell, direction, UE, slot, symbol range and numerology. Carry the measurement epoch, grant application time, decoder outcome and report delivery time separately.</li>
-<li><strong>Trace the power.</strong> Record commanded, limited and measured total power. Label the reference plane, calibration, bandwidth, AGC state, antenna combination and noise estimator. Compare like resources.</li>
-<li><strong>Trace the block.</strong> Keep PRBs, layer count, waveform, MCS table and index, TBS, HARQ process, NDI, RV and CRC. Separate new payload from retries and padding.</li>
-<li><strong>Choose a falsifier.</strong> Repeat one controlled intervention and record which competing hypothesis it rules out. Retain both successes and failures to avoid selection bias.</li>
+<li>Decide what got worse. For a first-attempt block error rate (BLER), divide the number of failed first transmissions by all first transmissions in the same interval. A block that succeeds on retry still counts as a first-attempt failure. For goodput, count its payload once. Final discards, airtime efficiency and missed deadlines each need their own count.</li>
+<li>Find the same transmission in both logs. Match the carrier, cell, direction and phone (UE), then the slot, symbol range and numerology. Keep separate times for the measurement, the grant taking effect, the decoder result and the report arriving. A fresh log entry can describe an old measurement.</li>
+<li>Follow the power from the command through the applicable limit to the measured output. Identify where the measurement was taken (the reference plane). Match the calibration, bandwidth, automatic gain control (AGC) state, antennas and noise estimator before comparing the same resources.</li>
+<li>Follow one block through its retries. Record the physical resource blocks (PRBs), layer count, waveform, modulation and coding scheme (MCS) table and index, and transport block size (TBS). Use the HARQ process, new data indicator (NDI), redundancy version (RV) and error check (CRC) to separate new data from retries. Account for padding.</li>
+<li>Change one thing that could prove your explanation wrong. For example, if you suspect interference from a neighbor, repeat the same grant while the neighbor is quiet. Record what the test rules out. Keep both successes and failures so you can calculate rates.</li>
 </ol>
 <div style="overflow-x:auto"><table>
 <colgroup>
@@ -172,7 +172,7 @@ try {
 </tbody>
 </table></div>
 <h2 id="formula-sheet"><a href="#formula-sheet">Formula sheet</a></h2>
-<p>Use linear units inside sums and logarithms. The numerical bandwidth in noise expressions is in hertz. A gain in dB can be added to a level in dBm.</p>
+<p>If you have two independent signals in dBm, convert each to milliwatts before adding them. If you have one signal and a gain, add the gain in dB directly to the level in dBm. The noise formulas use bandwidth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> in hertz. For a worked example, see <a href="day-04.html#build-the-uplink-budget">the uplink budget</a>.</p>
 <div style="overflow-x:auto"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -267,48 +267,60 @@ try {
 <li>At 15 kHz spacing an RB spans 180 kHz. Ten RBs at 290 K and 5 dB NF give approximately −106.45 dBm noise using the rounded density.</li>
 </ul>
 <h2 id="glossary"><a href="#glossary">Glossary</a></h2>
-<p><strong>ACLR</strong> — Adjacent channel leakage ratio. A filtered wanted-to-adjacent power ratio.</p>
+<p><strong>ACLR</strong> — Adjacent channel leakage ratio. Divide the filtered power in the wanted channel by the filtered power in the neighboring channel. A larger ratio means less relative leakage.</p>
 <p><strong>ADC / DAC</strong> — Analog-to-digital and digital-to-analog converters. The boundaries between continuous hardware signals and digital samples.</p>
-<p><strong>AGC</strong> — Automatic gain control. Adjusts receiver gain to use converter range.</p>
+<p><strong>AGC</strong> — Automatic gain control. The receiver adjusts its gain to keep the incoming signal within the converter’s range without wasting too much of that range.</p>
 <p><strong>BLER</strong> — Block error rate. Specify whether the denominator counts first attempts, all attempts or complete HARQ sequences.</p>
 <p><strong>BSR</strong> — Buffer status report. A MAC indication of queued uplink data by logical channel group.</p>
 <p><strong>CP</strong> — Cyclic prefix. A repeated tail used as a guard before an OFDM symbol.</p>
 <p><strong>CQI / CSI</strong> — Channel quality indicator and channel state information. CQI is one possible part of a CSI report.</p>
 <p><strong>CRC</strong> — Cyclic redundancy check. Used here to detect decoding errors.</p>
-<p><strong>dB / dBi / dBm</strong> — A logarithmic ratio, directional antenna gain relative to isotropic, and power referenced to one milliwatt.</p>
-<p><strong>DCI</strong> — Downlink control information. Can convey scheduling and power-control commands.</p>
+<p><strong>dB / dBi / dBm</strong> — A decibel (dB) expresses a ratio. Antenna gain in dBi compares one direction with an antenna that radiates equally in every direction. A power level in dBm uses 1 mW as its reference. See <a href="day-01.html#from-dbm-to-milliwatts">the power conversions</a>.</p>
+<p><strong>DCI</strong> — Downlink control information. The base station can use it to tell a phone when and where to transmit and how to adjust power.</p>
+<p><strong>Decimation</strong> — Reducing the sample rate by keeping one sample out of each group. Filter first to prevent unwanted frequencies from folding into the band you keep.</p>
 <p><strong>DFT / FFT</strong> — Discrete Fourier transform and an efficient family of algorithms for computing it. The inverse maps bins to time samples.</p>
 <p><strong>DM-RS</strong> — Demodulation reference signal. Known symbols used to estimate the channel for demodulation.</p>
 <p><strong>EIRP</strong> — Equivalent isotropically radiated power in a stated direction.</p>
-<p><strong>EVM</strong> — Error vector magnitude. Normalized residual between measured and reference symbols.</p>
-<p><strong>gNB / eNB</strong> — NR and LTE base stations respectively.</p>
-<p><strong>HARQ</strong> — Hybrid automatic repeat request. Combines coding with further transmissions and receiver evidence retention.</p>
-<p><strong>I/Q</strong> — In-phase and quadrature coordinates of complex samples.</p>
+<p><strong>EVM</strong> — Error vector magnitude. The RMS distance between measured and intended signal points relative to the RMS length of the intended points. Check which corrections were applied before measuring.</p>
+<p><strong>gNB / eNB</strong> — The base stations in 5G New Radio (NR) and LTE, respectively.</p>
+<p><strong>Goodput</strong> — New payload bits successfully delivered per second. Count a payload only once, no matter how many tries it took.</p>
+<p><strong>Grant</strong> — The radio resources assigned for a transmission, including when it takes place and which frequencies it uses.</p>
+<p><strong>HARQ</strong> — Hybrid automatic repeat request. A receiver can keep evidence from a failed decoding attempt and combine it with evidence from another transmission of the same block.</p>
+<p><strong>I/Q</strong> — In-phase and quadrature. Together they locate a sample on a plane. The distance from the origin gives its amplitude and the angle gives its phase.</p>
+<p><strong>IFFT</strong> — Inverse fast Fourier transform. Converts the values in frequency bins into a sequence of time samples.</p>
 <p><strong>INR</strong> — Interference-to-noise power ratio.</p>
 <p><strong>LDPC</strong> — Low-density parity-check coding, used for NR shared-channel data.</p>
 <p><strong>LLR</strong> — Log-likelihood ratio. Check which bit value receives a positive sign.</p>
 <p><strong>LNA / PA</strong> — Low-noise amplifier at the receiver and power amplifier at the transmitter.</p>
+<p><strong>LTE / NR</strong> — Long Term Evolution and New Radio. These are the radio technologies discussed here for 4G and 5G, respectively.</p>
 <p><strong>MAC / PHY</strong> — Medium access control and physical layer. The scheduler chooses resources and the physical layer maps and decodes the waveform.</p>
 <p><strong>MCS</strong> — Modulation and coding scheme. Interpretation requires the active table.</p>
 <p><strong>MIMO</strong> — Multiple-input multiple-output transmission using multiple antenna ports and receive observations.</p>
-<p><strong>NDI / RV</strong> — New data indicator and redundancy version. Track HARQ generation and which coded positions are conveyed.</p>
+<p><strong>NDI / RV</strong> — New data indicator and redundancy version. The first helps distinguish a new block from a retry on the same HARQ process. The second helps identify which coded bits the transmitter sent.</p>
 <p><strong>NF</strong> — Noise figure. Receiver SNR degradation in dB for a reference-temperature input.</p>
-<p><strong>NTN</strong> — Non-terrestrial network. May include service and feeder links with different propagation and compensation terms.</p>
-<p><strong>OFDM</strong> — Orthogonal frequency-division multiplexing. Integer-spaced tones are orthogonal over a common useful interval.</p>
+<p><strong>NTN</strong> — Non-terrestrial network. A satellite system may include a service link to the phone and a feeder link to a ground station. Each leg can need its own timing and frequency corrections.</p>
+<p><strong>Numerology</strong> — The choice of subcarrier spacing and associated symbol timing. In NR, the index μ sets the spacing to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>×</mo><msup><mn>2</mn><mi>μ</mi></msup></mrow><annotation encoding="application/x-tex">15\times 2^\mu</annotation></semantics></math> kHz.</p>
+<p><strong>OFDM</strong> — Orthogonal frequency-division multiplexing. The transmitter sends many tones at once. Over the useful symbol interval each other tone cancels when the receiver measures one tone, provided the timing and frequency assumptions hold.</p>
 <p><strong>PAPR</strong> — Peak-to-average power ratio. State the observation interval and sampling convention.</p>
 <p><strong>PF</strong> — Proportional fair scheduling. Weighs current opportunity against recent service.</p>
-<p><strong>PH / PHR</strong> — Power headroom and its report. Identify serving cell, power reference and report age.</p>
-<p><strong>PRB / RE</strong> — Physical resource block and resource element. An RE is one subcarrier in one OFDM symbol on a given port. An RB describes frequency width.</p>
+<p><strong>PH / PHR</strong> — Power headroom and power headroom report. For the Type 1 example, subtract the power the grant calls for from the applicable limit. Check which cell and grant the value describes and how old it is.</p>
+<p><strong>Pilot</strong> — A known signal the receiver can use to measure how the channel changes a transmission.</p>
+<p><strong>PRB / RE</strong> — Physical resource block and resource element. A resource block (RB) spans twelve adjacent subcarriers in frequency. An RE occupies one subcarrier for one OFDM symbol on a given port. An RB-symbol counts one RB for one symbol interval.</p>
 <p><strong>PSD</strong> — Power spectral density. Power per unit bandwidth.</p>
 <p><strong>PUSCH</strong> — Physical uplink shared channel, carrying scheduled uplink data and sometimes control information.</p>
 <p><strong>QPSK / QAM</strong> — Quadrature phase-shift keying and quadrature amplitude modulation. Four QPSK labels carry two coded bits. Square 64-QAM carries six.</p>
-<p><strong>RSRP / RSRQ / RSSI</strong> — Reference signal received power, reference signal received quality and received signal strength indicator. Identify the measurement resource and bandwidth.</p>
-<p><strong>SNR / SINR</strong> — Signal-to-noise and signal-to-interference-plus-noise ratios.</p>
+<p><strong>RMS</strong> — Root mean square. Square the values, average the squares and take the square root. Positive and negative samples contribute equally.</p>
+<p><strong>RF</strong> — Radio frequency. In a hardware diagram the RF path handles the signal at the frequencies used over the air.</p>
+<p><strong>RSRP / RSRQ / RSSI</strong> — Reference signal received power, reference signal received quality and received signal strength indicator. RSRP measures a known signal. RSSI includes other signals and noise in the measurement window. RSRQ relates the two using the measurement width. See <a href="day-07.html">the receiver measurements</a>.</p>
+<p><strong>Slot</strong> — A scheduling interval made up of consecutive symbol periods. Its length in NR depends on numerology.</p>
+<p><strong>SNR / SINR</strong> — Signal-to-noise and signal-to-interference-plus-noise ratios. Compare powers over the same time interval and bandwidth. For SINR, add interfering power to noise power in linear units before dividing.</p>
+<p><strong>Subcarrier</strong> — One of the individual tones that share the bandwidth of an OFDM transmission.</p>
 <p><strong>TA / TPC</strong> — Timing advance and transmit power control.</p>
 <p><strong>TBS</strong> — Transport block size. A scheduled bit count before the physical layer adds the transport block CRC.</p>
 <p><strong>UE</strong> — User equipment, such as a handset or modem.</p>
+<p><strong>Uplink / downlink</strong> — The uplink carries transmissions from the device to the base station. The downlink runs in the other direction.</p>
 <h2 id="specifications-and-textbooks"><a href="#specifications-and-textbooks">Specifications and textbooks</a></h2>
-<p>Use the link matching the question. These editions are reading anchors from several releases. Check the negotiated release, active configuration and applicable change requests for implementation work.</p>
+<p>The links below cover several releases. Choose the procedure you’re investigating, then check which release and configuration the equipment uses and whether any applicable change requests affect that procedure.</p>
 <ul>
 <li>For waveform mapping start with TS 38.211 sections 4–6. For coding and rate matching see TS 38.212 section 5.</li>
 <li>For power control see TS 38.213 section 7. For TBS and MCS procedures see TS 38.214 sections 5–6. For MAC reporting see TS 38.321 section 5.4.</li>
