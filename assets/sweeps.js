@@ -162,7 +162,7 @@ function geometry(key, x, y, result, ledger) {
     circle(pos(x+y),57,4,red,red)
     text(180,26,`Received I = ${fmt(x+y)}`,red)
     text(180,158,`Sent ${y}     ·     Nearest level ${result}`,blue)
-    title=`Received ${x+y}, nearest I level ${result}, dashed lines mark decision boundaries`
+    title=`Received ${fmt(x+y)}, nearest I level ${result}, dashed lines mark decision boundaries`
   } else if (key==='17-2') {
     const [u,v]=polar(y,x*rad)
     line(17,146,161,146)
@@ -199,7 +199,10 @@ function geometry(key, x, y, result, ledger) {
     }
     text(180,98,`Echo delayed by ${x} sample${x===1?'':'s'}`)
     text(180,163,x>y?'× comes from the previous symbol':'All samples belong to this symbol',x>y?red:blue)
-    title=`${Math.max(0,x-y)} samples from the previous symbol enter the FFT window`
+    const count=Math.max(0,x-y)
+    if (!count) title=`The echo starts at sample ${result}. All 16 samples belong to the current symbol.`
+    else if (count===1) title='Only the first sample of the echo comes from the previous symbol.'
+    else title=`The first ${count} samples of the echo come from the previous symbol.`
   } else if (key==='28-1') {
     const q=Math.sqrt(1-x*x)
     line(18,142,148,142)

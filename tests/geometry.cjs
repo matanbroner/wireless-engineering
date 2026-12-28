@@ -20,6 +20,9 @@ for (const key of ['9-1','12-2','17-2','19-1','20-1','23-1','28-1','40-3']) {
     if(key==='20-1'){
       assert.equal((s.match(/>×<\/text>/g)||[]).length,Math.max(0,x-y))
       assert.equal(val,x>y?-1:(16-x)%16)
+      if (x<=y) assert(s.includes(`echo starts at sample ${val}.`))
+      else if (x===y+1) assert(s.includes('Only the first sample of the echo'))
+      else assert(s.includes(`first ${x-y} samples of the echo`))
     }
     if(key==='28-1')assert(Math.abs(val-y-10*Math.log10((1-Math.cos(Math.acos(x)))/2))<1e-6)
     if(key==='40-3') {
