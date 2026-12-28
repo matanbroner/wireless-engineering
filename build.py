@@ -71,11 +71,17 @@ for i,(title,desc,crumbs,meta,body,toc) in pages.items():
     outpath.write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc)}"><title>{esc(title)} · Wireless Engineering</title><link rel="stylesheet" href="book.css"><script>try{{document.documentElement.dataset.mode=localStorage.getItem("rf-mode")||"light"}}catch{{}}</script></head>
 <body data-day="{i}" data-count="{len(course)}"><header><div class="bar"><button class="mobile" id="menu" aria-label="Course contents">{icon("menu")}</button><a class="brand" href="index.html">{icon("wave")}Wireless Engineering</a><button id="search" aria-label="Search textbook">{icon("search")}<span>Search textbook</span><kbd>/</kbd></button><a class="labindex" href="labs.html" aria-label="All labs">{icon("labs")}<span>All labs</span></a><button id="theme" aria-label="Toggle day and night theme">{icon("theme")}</button></div></header>
-<div class="shell"><div id="shade"></div><aside><div class="progress"><strong>Course progress</strong><span id="done"></span><progress value="0" max="{len(course)}"></progress><small style="grid-column:1/-1">Saved on this device</small></div><nav aria-label="Chapters">{nav}</nav></aside>
+<div class="shell"><div id="shade"></div><aside><div class="progress"><strong>Course progress</strong><span id="done"></span><progress value="0" max="{len(course)}"></progress><small style="grid-column:1/-1">Saved on this device</small></div><a class="latest" href="latest.html">Latest · Day {days[-1]:02} {icon("book")}</a><nav aria-label="Chapters">{nav}</nav></aside>
 <main><div class="crumbs">{crumbs}</div><h1>{esc(title)}</h1><p class="lead">{esc(desc)}</p>{meta}
 <details class="local"><summary>{icon('list')} On this page</summary>{toc_html}</details>
 <article>{body}</article></main>
 <div class="toc"><strong>{icon('list')} On this page</strong>{toc_html}</div></div>
 <dialog><div class="find">{icon('search')}<input type="search" placeholder="Search lessons and labs" aria-label="Search lessons and labs"><button aria-label="Close">{icon('close')}</button></div><div id="results"></div></dialog>
 <script src="search.js"></script><script src="book.js"></script></body></html>''')
+latest = link(days[-1])
+(out/"latest.html").write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url={latest}">
+<title>Latest lesson · Wireless Engineering</title></head>
+<body><a href="{latest}">Day {days[-1]:02} · {path_title(days[-1])}</a></body></html>""")
 print(len(days),'chapters,',len(labs),'labs')

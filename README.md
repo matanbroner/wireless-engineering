@@ -1,6 +1,6 @@
 # Wireless Engineering
 
-[Read the textbook](https://matanbroner.github.io/wireless-engineering/) · [Browse the labs](https://matanbroner.github.io/wireless-engineering/labs.html)
+[Read the textbook](https://matanbroner.github.io/wireless-engineering/) · [Latest lesson](https://matanbroner.github.io/wireless-engineering/latest.html) · [Browse the labs](https://matanbroner.github.io/wireless-engineering/labs.html)
 
 A mobile-first introduction to RF for systems software engineers working on LTE and 5G. Each chapter combines a link or scheduling question with adjustable experiments, equivalent Python, worked answers and a short verbal challenge. Lab controls run in the browser. Reading progress is optional and stored on the current device.
 

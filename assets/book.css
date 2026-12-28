@@ -89,3 +89,4 @@ article table{overflow-wrap:normal}
 article p:has(>math[display=block]){overflow-x:auto}
 @media(max-width:500px){.bar button,.labindex{min-width:30px}.bar{gap:10px}.brand{flex:1}}
 @media(max-width:350px){.brand{font-size:.9rem}.bar{gap:5px}}
+.latest{display:flex;align-items:center;justify-content:space-between;margin:18px 9px 0;padding:9px 0 14px;border-bottom:1px solid var(--border);font-size:.91rem;font-weight:550}

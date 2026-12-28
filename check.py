@@ -25,7 +25,7 @@ for name, page in pages.items():
     for js in re.findall(r"<script>(.*?)</script>", page, re.S):
         subprocess.run(["node", "--check"], input=js, text=True, check=True)
     snippets = re.findall(r'<pre class="python"><code>(.*?)</code>', page, re.S)
-    if name != "labs.html":
+    if name not in ("labs.html", "latest.html"):
         assert len(snippets) == page.count('class="lab"') > 0, name
         assert page.count('class="question"') > 0, name
     for py in snippets:
@@ -35,4 +35,4 @@ for name, page in pages.items():
 for path in docs.glob("*.js"):
     subprocess.run(["node", "--check", str(path)], check=True)
 assert examples == pages["labs.html"].count('class="lablink"')
-print(f"Checked {len(pages)-1} chapters, {examples} experiments and {questions} questions.")
+print(f"Checked {len(pages)-2} chapters, {examples} experiments and {questions} questions.")
