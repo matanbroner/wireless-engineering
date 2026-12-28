@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,8 +98,15 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Filtering and convolution</a></h1>
-<p>A filter removes an unwanted signal. Why do the packets now appear to arrive later?</p>
+
 <article><p>A moving average is a simple radio filter. Keep the last few samples, multiply each by a weight and add the products. Each weight is called a <strong>tap</strong>. If you feed the filter a single 1 surrounded by zeros (an impulse), you’ll see the weights come out one after another. Once they run out, the output returns to zero. That’s where the name <em>finite impulse response</em> (FIR) comes from.</p>
+<p>A radio delivers samples in buffers, but a filter operates on one continuous stream. Suppose the last two samples in a buffer are the first two ones of a step. The next buffer starts with two more ones. A four-sample average should rise from one quarter to one half in the first buffer and from three quarters to one in the second. If you initialize the filter every time a buffer arrives, it repeats the first half of the rise.</p>
+<figure class="plate" id="fig-fir"><svg role="img" aria-label="A four-tap moving average advances by one sample. Windows with two and three ones yield one half and three quarters at their right edges." viewBox="0 0 400 259" stroke-linejoin="round" stroke-linecap="round"><text x="20" y="22" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Input stream</text><rect x="40" y="39" width="39" height="30" fill="var(--quiet)" fill-opacity="0.1" stroke="var(--quiet)" stroke-width="0.85"/><text x="60" y="59" fill="var(--quiet)" text-anchor="middle" font-size="14" font-weight="bold">0</text><rect x="80" y="39" width="39" height="30" fill="var(--quiet)" fill-opacity="0.1" stroke="var(--quiet)" stroke-width="0.85"/><text x="100" y="59" fill="var(--quiet)" text-anchor="middle" font-size="14" font-weight="bold">0</text><rect x="120" y="39" width="39" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="140" y="59" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="160" y="39" width="39" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="180" y="59" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="200" y="39" width="39" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="220" y="59" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="240" y="39" width="39" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="260" y="59" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="280" y="39" width="39" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="300" y="59" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="320" y="39" width="39" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="340" y="59" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><polyline points="40,76 40,84" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="200,76 200,84" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="40,80 200,80" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><text x="120" y="98" fill="var(--ochre)" text-anchor="middle" font-size="14">First window</text><polyline points="80,109 80,117" fill="none" stroke="var(--links)" stroke-width="1.2"/><polyline points="240,109 240,117" fill="none" stroke="var(--links)" stroke-width="1.2"/><polyline points="80,113 240,113" fill="none" stroke="var(--links)" stroke-width="1.2"/><text x="160" y="131" fill="var(--links)" text-anchor="middle" font-size="14">Next window</text><text x="20" y="162" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Output stream</text><polyline points="60,232 60,232" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="60" cy="232" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="100,232 100,232" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="100" cy="232" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="140,232 140,218.75" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="140" cy="218.75" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="180,232 180,205.5" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="180" cy="205.5" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="220,232 220,192.25" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="220" cy="192.25" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="260,232 260,179" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="260" cy="179" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="300,232 300,179" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="300" cy="179" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="340,232 340,179" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="340" cy="179" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="30,232 364,232" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><text x="16" y="184" fill="currentColor" text-anchor="middle" font-size="14">1</text><text x="16" y="237" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="180" y="249" fill="var(--ochre)" text-anchor="middle" font-size="14">½</text><text x="220" y="249" fill="var(--links)" text-anchor="middle" font-size="14">¾</text></svg><figcaption><a href="#fig-fir">Figure 10.1</a> &ensp;Consecutive windows share three of their four samples. Each output sits underneath the newest input in its window. The zero samples before the drawing are implicit.</figcaption></figure>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">x[n]</annotation></semantics></math> for the sample at index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y[n]</annotation></semantics></math> for the corresponding output. A four-sample average has a direct implementation,</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">y[n]=\frac{x[n]+x[n-1]+x[n-2]+x[n-3]}{4}.</annotation></semantics></math></p>
+<p>Subtract the previous output from this one. Three terms cancel, leaving a second implementation,</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mfrac><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">y[n]=y[n-1]+\frac{x[n]-x[n-4]}{4}.</annotation></semantics></math></p>
+<p>The second version has a fixed arithmetic cost even for a very long window. It still has to remember which sample leaves the window. If you store an integer running sum, allow enough bits for the whole sum and round only when forming the output. Repeatedly feeding back a rounded average can change the filter.</p>
 <h2 id="follow-a-step"><a href="#follow-a-step">Follow a step</a></h2>
 <p>Turn the input from zero to one at sample zero and leave it there. Our moving average uses the current sample and the previous <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L-1</annotation></semantics></math> samples. A filter that only uses present and past inputs is called causal. Sliding the same set of weights along the input and adding the products is called convolution. Here every weight is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math>, so you can just count the ones in the window and divide by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.</p>
 <p>When does an eight-sample average first reach one?</p>
@@ -109,9 +117,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Step response (normalized)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Step response (normalized) at reset = 0.5. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Sample index, y = Window (samples)
 def measure(x, y):
@@ -119,9 +127,10 @@ def measure(x, y):
 
 x, y = 3, 8
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Step response (normalized) = <strong>0.5</strong>. At index 3, four samples have arrived since the step. An eight-sample average has reached only half its final value. Clear the history whenever a new buffer arrives by direct memory access (DMA) and this startup error repeats at every buffer boundary. Compare those samples with the interior of the buffer.</p>
+<p>At index 3, four samples have arrived since the step. An eight-sample average has reached only half its final value. Clear the history whenever a new buffer arrives by direct memory access (DMA) and this startup error repeats at every buffer boundary. Compare those samples with the interior of the buffer.</p>
 <h2 id="cancel-a-tone"><a href="#cancel-a-tone">Cancel a tone</a></h2>
 <p>Think of a tone as a rotating arrow. Each delayed copy points a little farther back around the circle. With four taps and one cycle per window, the arrows point right, down, left and up. Opposite pairs cancel. For longer windows the arrows still form a closed polygon when you place them tip to tail. This zero in the response is called a null.</p>
+<p>Try the same argument with numbers. Start a cosine at its peak and take four samples per cycle. Its values repeat <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1,0,-1,0</annotation></semantics></math>. Every complete four-sample window sums to zero regardless of where it starts. Two samples per cycle also cancel, but eight samples per cycle leave the window looking at only half a cycle. A moving average can remove some tones exactly and pass a nearby tone quite well.</p>
 <p>Where is the first null for four taps?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Amplitude ratio">
 <h3>Experiment 2. Amplitude ratio</h3>
@@ -130,9 +139,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Amplitude ratio"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Amplitude ratio at reset = 0. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Frequency (cycles/sample), y = Window (samples)
 def measure(x, y):
@@ -141,7 +150,7 @@ def measure(x, y):
 
 x, y = 0.25, 4
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Amplitude ratio = <strong>0</strong>. At zero frequency (DC) every tap sees the same value, so the average passes it unchanged. Double the window and the first null moves to half its old frequency. A strong, unwanted signal spread across a wide band can still get through on either side of that null.</p>
+<p>At zero frequency (DC) every tap sees the same value, so the average passes it unchanged. Double the window and the first null moves to half its old frequency. A strong, unwanted signal spread across a wide band can still get through on either side of that null.</p>
 <h2 id="account-for-delay"><a href="#account-for-delay">Account for delay</a></h2>
 <p>A symmetric FIR uses the same weights forwards and backwards. Samples pass through the filter with a delay centered halfway between the first and last taps. For this linear-phase filter the <em>group delay</em> in the band we keep is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(L-1)/2</annotation></semantics></math> samples. Divide by the sample rate to compare delays in seconds across different streams.</p>
 <p>Can an even tap count give an integer delay?</p>
@@ -152,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Delay (µs)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Delay (µs) at reset = 0.96875. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Tap count, y = Rate (MS/s)
 def measure(x, y):
@@ -162,7 +171,7 @@ def measure(x, y):
 
 x, y = 32, 16
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Delay (µs) = <strong>0.96875</strong>. The center of 32 taps lies 15.5 samples behind the newest one. Keep the half sample in the timing calculation even if the buffer index is an integer. Carry the offset through any sample rate change and account for time spent in queues separately.</p>
+<p>The center of 32 taps lies 15.5 samples behind the newest one. Keep the half sample in the timing calculation even if the buffer index is an integer. Carry the offset through any sample rate change and account for time spent in queues separately.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Did the packet propagate farther?</strong></p>

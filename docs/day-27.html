@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,8 +98,14 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Steering and beam errors</a></h1>
-<p>Why does a larger array sometimes make tracking less forgiving?</p>
+
 <article><p>Line up several small antennas and point straight out from the row. Engineers call that direction <em>broadside</em>. A distant wave arriving from broadside reaches every antenna at once. From an angle, it reaches one end of the row first. We can make the signals line up again by rotating each antenna’s samples through a different angle. That’s how we steer a receive beam.</p>
+<figure class="plate" id="fig-wavefront"><svg role="img" aria-label="A sloping wavefront crosses a row of antennas. With half-wavelength spacing and arrival 30 degrees off broadside the phase increment is 90 degrees." viewBox="0 0 400 268" stroke-linejoin="round" stroke-linecap="round"><polyline points="28,202 373,202" fill="none" stroke="var(--quiet)" stroke-width="1"/><polyline points="62,202 62,202" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="62" cy="202" r="5" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="62" y="225" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">0°</text><polyline points="150,202 150,151.19" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="150" cy="202" r="5" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="150" y="225" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">90°</text><polyline points="238,202 238,100.39" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="238" cy="202" r="5" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="238" y="225" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">180°</text><polyline points="326,202 326,49.58" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="326" cy="202" r="5" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="326" y="225" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">270°</text><polyline points="43,213 353,34" fill="none" stroke="var(--ochre)" stroke-width="2"/><text x="80" y="66" fill="var(--ochre)" text-anchor="middle" font-size="14">Wavefront</text><polyline points="121,69 154,147" fill="none" stroke="var(--ochre)" stroke-width="1"/><polyline points="223,20 223,105" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="3 3"/><polyline points="223,29 258,89" fill="none" stroke="var(--links)" stroke-width="2"/><polyline points="251.32,84.6 253.97,82.09 257.46,81.02 258,89" fill="var(--links)" stroke="none" stroke-width="0"/><text x="265" y="44" fill="var(--links)" text-anchor="middle" font-size="14">30°</text><polyline points="62,234 62,242" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="150,234 150,242" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="62,238 150,238" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><text x="106" y="256" fill="var(--quiet)" text-anchor="middle" font-size="14">λ / 2</text></svg><figcaption><a href="#fig-wavefront">Figure 27.1</a> &ensp;The sloping line joins points with the same phase at one instant. The blue arrow shows the direction of travel. The marks below the array give relative phases under the sign convention used here.</figcaption></figure>
+<p>Choose two neighboring antennas. Follow the direction of travel from a crest at one antenna to the parallel line through the next. The separation that matters is the projection of the antenna spacing onto that direction. At broadside the projection vanishes. For a wave traveling along the array it equals the whole spacing. The sine in the next calculation interpolates between those two limits.</p>
+<h3 id="steering-four-elements-by-hand"><a href="#steering-four-elements-by-hand">Steering four elements by hand</a></h3>
+<p>At half-wavelength spacing and 30° arrival, the projected distance is a quarter wavelength. Take a snapshot with the first antenna’s phase set to zero. Under our convention the four observations of a unit wave are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>j</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">1,j,-1,-j</annotation></semantics></math>. If we simply add them, we get zero. A perfectly strong signal has disappeared in the sum.</p>
+<p>Multiply those same observations by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mi>j</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">1,-j,-1,j</annotation></semantics></math>, respectively. The products are now all one. A signal from broadside, which previously gave four equal observations, now sums to zero under those weights. We selected one direction and rejected another using the same four samples.</p>
+<p>This is the calculation from <a href="day-11.html">the four-sample Fourier transform</a> with antenna position taking the place of time. The analogy extends to aliasing. If two waves produce identical phase progressions, no choice of these weights can tell their directions apart.</p>
 <h2 id="set-the-phase-ramp"><a href="#set-the-phase-ramp">Set the phase ramp</a></h2>
 <p>If adjacent elements are a distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> apart and a plane wave arrives at angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> from broadside, it travels an extra <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\sin\theta</annotation></semantics></math> between neighbors. One wavelength of extra travel is a whole cycle. Measure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> in wavelengths and multiply the extra distance by 360 to get the phase step in degrees. Here we count the incoming step as positive and apply its negative when adding the signals.</p>
 <p>What progression does a half-wavelength array see at 30 degrees?</p>
@@ -109,9 +116,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Phase increment (degrees)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Phase increment (degrees) at reset = 90. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Arrival angle (degrees), y = Spacing (wavelengths)
 def measure(x, y):
@@ -119,7 +126,7 @@ def measure(x, y):
 
 x, y = 30, 0.5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Phase increment (degrees) = <strong>90</strong>. At half a wavelength and 30°, the extra distance is a quarter wavelength. Increase the spacing far enough and two directions can give phase steps a whole turn apart. The list of phases across the antennas (the steering vector) then looks identical. This is the spatial version of <a href="day-08.html">aliasing</a>.</p>
+<p>At half a wavelength and 30°, the extra distance is a quarter wavelength. Increase the spacing far enough and two directions can give phase steps a whole turn apart. The list of phases across the antennas (the steering vector) then looks identical. This is the spatial version of <a href="day-08.html">aliasing</a>.</p>
 <h2 id="miss-the-beam"><a href="#miss-the-beam">Miss the beam</a></h2>
 <p>Aim the array at broadside. All antennas have equal weights and sit half a wavelength apart. Move the source off center and add the arrows representing the signals at each antenna. Divide the length of the sum by the length you’d see at perfect alignment. Each array therefore starts at 0 dB on this plot, even though their peak gains differ.</p>
 <p>Which loses more relative gain at five degrees, four or sixteen elements?</p>
@@ -130,9 +137,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Relative pattern (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Relative pattern (dB) at reset = -8.5703. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Offset (degrees), y = Elements
 def measure(x, y):
@@ -142,7 +149,7 @@ def measure(x, y):
 
 x, y = 5, 16
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Relative pattern (dB) = <strong>-8.5703</strong>. The larger array concentrates more gain near the center. Follow the curve past a deep dip (a null) and it rises again into a smaller peak (a sidelobe). Compare the actual gain toward the target as well as the loss from each array’s own peak.</p>
+<p>The larger array concentrates more gain near the center. Follow the curve past a deep dip (a null) and it rises again into a smaller peak (a sidelobe). Compare the actual gain toward the target as well as the loss from each array’s own peak.</p>
 <h2 id="track-a-moving-target"><a href="#track-a-moving-target">Track a moving target</a></h2>
 <p>A beam steers toward the last reported direction and stays there until the next update. Multiply the target’s angular speed by the age of that report in seconds. How much farther can it move before the received power drops by half?</p>
 <p>Near broadside the angle from the center to the half-power point is approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.886</mn><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">0.886/N</annotation></semantics></math> radians for a large, uniformly weighted array with half-wavelength spacing. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">N=16</annotation></semantics></math>, so the target can move about 3.17° from center. The code converts radians to degrees before subtracting the drift.</p>
@@ -154,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Remaining half-width (degrees)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Remaining half-width (degrees) at reset = -0.027246. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Update age (ms), y = Angular speed (degrees/s)
 def measure(x, y):
@@ -164,7 +171,7 @@ def measure(x, y):
 
 x, y = 80, 40
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Remaining half-width (degrees) = <strong>-0.027246</strong>. A negative value suggests the target has passed the half-power point. Even with reports arriving on schedule, the time spent estimating the angle and applying the steering change eats into the available interval.</p>
+<p>A negative value suggests the target has passed the half-power point. Even with reports arriving on schedule, the time spent estimating the angle and applying the steering change eats into the available interval.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Is a handover failure actually a beam miss?</strong></p>

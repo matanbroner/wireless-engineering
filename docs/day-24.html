@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,8 +98,10 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Motion and channel aging</a></h1>
-<p>How far can a receiver’s phase estimate drift in a millisecond?</p>
+
 <article><p>As a phone moves toward a receiver, each successive wave has a little less distance to travel. The peaks arrive closer together and the receiver measures a higher frequency. This <strong>Doppler shift</strong> is predictable for a single path at constant closing speed. Reflections arrive from other directions, so each can have a different shift. Together they produce a channel that changes with time.</p>
+<p>Consider a continuous tone whose wavelength is 10 cm. Stand still for a second and count the wave crests that pass you. Walk one meter toward the source in that second and you encounter ten extra crests. The received frequency has risen by 10 Hz. If the antenna is also moving, all you need for this calculation is the rate at which the separation is shrinking.</p>
+<p>A shift of 10 Hz sounds small beside a carrier measured in billions of hertz. The receiver has already removed its best estimate of that carrier, though. In the remaining samples the error accumulates as rotation. In 25 ms the extra 10 cycles per second amount to a quarter turn. A point that was on the positive I axis is now on the positive Q axis.</p>
 <h2 id="estimate-a-shift"><a href="#estimate-a-shift">Estimate a shift</a></h2>
 <p>One wavelength of motion toward the receiver adds one cycle. At speeds small compared with the speed of light, divide closing speed by wavelength to get cycles per second (Hz). We take approach as positive. Only the part of the velocity along the line between transmitter and receiver counts. That’s the radial component.</p>
 <p>At 3.5 GHz, how many cycles per second result from 30 m/s toward the receiver?</p>
@@ -109,9 +112,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Doppler (Hz)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Doppler (Hz) at reset = 350. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Closing speed (m/s), y = Carrier (GHz)
 def measure(x, y):
@@ -119,7 +122,7 @@ def measure(x, y):
 
 x, y = 30, 3.5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Doppler (Hz) = <strong>350</strong>. A change in sign reverses phase drift. At closest approach a fast moving object can have nearly zero radial velocity while its angular rate is high.</p>
+<p>A change in sign reverses phase drift. At closest approach a fast moving object can have nearly zero radial velocity while its angular rate is high.</p>
 <h2 id="age-a-phase-estimate"><a href="#age-a-phase-estimate">Age a phase estimate</a></h2>
 <p>A receiver measures the channel using a known signal called a pilot, then uses the result to decode data arriving later. Suppose its frequency correction leaves an error of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> Hz. After <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> seconds the estimate is off by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">ft</annotation></semantics></math> turns, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">2\pi ft</annotation></semantics></math> radians. We plot the angle in degrees and keep counting beyond 360° so you can see whole cycles.</p>
 <p>How long until a 250 Hz error produces a quarter turn?</p>
@@ -130,9 +133,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Phase drift (degrees)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Phase drift (degrees) at reset = 90. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Estimate age (ms), y = Residual (Hz)
 def measure(x, y):
@@ -140,9 +143,12 @@ def measure(x, y):
 
 x, y = 1, 250
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Phase drift (degrees) = <strong>90</strong>. A channel estimate can be accurate when the pilot arrives and wrong by the time the data arrives. To find its age, start the clock when the receiver measured the pilot. Starting when the report arrived leaves out the time it spent in transit.</p>
+<p>A channel estimate can be accurate when the pilot arrives and wrong by the time the data arrives. To find its age, start the clock when the receiver measured the pilot. Starting when the report arrived leaves out the time it spent in transit.</p>
 <h2 id="separate-spread-from-offset"><a href="#separate-spread-from-offset">Separate spread from offset</a></h2>
 <p>Picture two arrows of equal length, one turning clockwise and the other counterclockwise at the same speed. Their vertical components cancel and their horizontal components add. Divide the sum by two and you get a cosine. Square it to see how the power changes even though the average frequency offset is zero.</p>
+<figure class="plate" id="fig-motion"><svg role="img" aria-label="Two paths rotate at opposite 250 Hz offsets. Their sum shrinks to zero in one millisecond as the arrows come into opposition." viewBox="0 0 400 212" stroke-linejoin="round" stroke-linecap="round"><text x="67" y="23" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">0 ms</text><circle cx="67" cy="99" r="48" stroke="var(--table)" stroke-width="1.5" fill="none"/><polyline points="67,101 115,101" fill="none" stroke="var(--links)" stroke-width="2.1"/><polyline points="108.73,104.11 108,101 108.73,97.89 115,101" fill="var(--links)" stroke="none" stroke-width="0"/><polyline points="67,97 115,97" fill="none" stroke="var(--ochre)" stroke-width="2.1"/><polyline points="108.73,100.11 108,97 108.73,93.89 115,97" fill="var(--ochre)" stroke="none" stroke-width="0"/><circle cx="67" cy="99" r="2" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><polyline points="19,173 115,173" fill="none" stroke="currentColor" stroke-width="2.4"/><polyline points="107.83,176.55 107,173 107.83,169.45 115,173" fill="currentColor" stroke="none" stroke-width="0"/><text x="67" y="201" fill="currentColor" text-anchor="middle" font-size="14">P = 1</text><text x="200" y="23" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">0.5 ms</text><circle cx="200" cy="99" r="48" stroke="var(--table)" stroke-width="1.5" fill="none"/><polyline points="200,99 233.94,65.06" fill="none" stroke="var(--links)" stroke-width="2.1"/><polyline points="231.7,71.69 228.99,70.01 227.31,67.3 233.94,65.06" fill="var(--links)" stroke="none" stroke-width="0"/><polyline points="200,99 233.94,132.94" fill="none" stroke="var(--ochre)" stroke-width="2.1"/><polyline points="227.31,130.7 228.99,127.99 231.7,126.31 233.94,132.94" fill="var(--ochre)" stroke="none" stroke-width="0"/><circle cx="200" cy="99" r="2" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><polyline points="152,173 219.88,173" fill="none" stroke="currentColor" stroke-width="2.4"/><polyline points="212.71,176.55 211.88,173 212.71,169.45 219.88,173" fill="currentColor" stroke="none" stroke-width="0"/><text x="200" y="201" fill="currentColor" text-anchor="middle" font-size="14">P = ½</text><text x="333" y="23" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1 ms</text><circle cx="333" cy="99" r="48" stroke="var(--table)" stroke-width="1.5" fill="none"/><polyline points="333,99 333,51" fill="none" stroke="var(--links)" stroke-width="2.1"/><polyline points="336.11,57.27 333,58 329.89,57.27 333,51" fill="var(--links)" stroke="none" stroke-width="0"/><polyline points="333,99 333,147" fill="none" stroke="var(--ochre)" stroke-width="2.1"/><polyline points="329.89,140.73 333,140 336.11,140.73 333,147" fill="var(--ochre)" stroke="none" stroke-width="0"/><circle cx="333" cy="99" r="2" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><circle cx="285" cy="173" r="2" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><text x="333" y="201" fill="currentColor" text-anchor="middle" font-size="14">P = 0</text></svg><figcaption><a href="#fig-motion">Figure 24.1</a> &ensp;Two unit paths start aligned and rotate at +250 and −250 Hz. The horizontal arrow beneath each pair is their sum. Power is measured relative to the fully aligned case.</figcaption></figure>
+<p>At 0.5 ms each path has turned through 45°. The vertical coordinates are equal in magnitude and opposite in sign. Each horizontal coordinate is about 0.707. Divide the sum by its initial length of two, then square the result to get half the initial power. At 1 ms the paths point straight up and down. Their sum vanishes.</p>
+<p>Compare this recording with one in which both paths drift by +250 Hz. The two arrows would stay aligned forever. Rotating every sample backwards at 250 Hz could correct that second recording exactly. In the first recording any common correction leaves the relative angle unchanged. This gives you a practical clue when looking at a capture. A point circling at nearly constant radius suggests a common offset. Repeated approaches to the origin invite a closer look at the different paths.</p>
 <p>If you apply the same backwards rotation to both paths, can you remove those dips in power?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Normalized power">
 <h3>Experiment 3. Normalized power</h3>
@@ -151,9 +157,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Normalized power"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Normalized power at reset = 0. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Time (ms), y = One-sided Doppler (Hz)
 def measure(x, y):
@@ -161,7 +167,7 @@ def measure(x, y):
 
 x, y = 1, 250
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Normalized power = <strong>0</strong>. Rotating the whole sum changes its angle but leaves its length alone. One oscillator correction can’t make both paths stand still. More frequent pilot measurements can help the receiver follow the changing channel.</p>
+<p>Rotating the whole sum changes its angle but leaves its length alone. One oscillator correction can’t make both paths stand still. More frequent pilot measurements can help the receiver follow the changing channel.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Why did delayed reports hurt only mobile UEs?</strong></p>

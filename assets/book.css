@@ -216,3 +216,32 @@ body[data-day="-2"] table { min-width: min(525px, 100%); margin:1em auto }
 .sweep small { color:var(--quiet); font-size:.89em }
 .sweep output { padding-left:8px }
 .sweep .viz-row .btn { flex-grow:1 }
+
+/* Typeset diagrams with the body text, independent of the live lab plots. */
+:root { --ochre:#9b461c }
+:root:is([data-mode=coal],[data-mode=navy],[data-mode=ayu],.night) { --ochre:#ffb581 }
+article { line-height:1.62 }
+article>h2:first-child { margin-top:1.2em }
+article>p { text-wrap:pretty }
+.plate { margin:1.65em auto 1.9em; max-width:605px; break-inside:avoid }
+.plate svg { display:block; margin:auto; width:100%; max-width:520px; height:auto; font-variant-numeric:tabular-nums }
+.plate figcaption { font-size:.92em; margin-top:.7em; line-height:1.52; color:var(--quiet) }
+.plate figcaption a { font-weight:bold; white-space:nowrap }
+.lab+.code { margin:0 0 1.2em; background:var(--code); border-top:1px solid var(--border) }
+.lab+.code summary { padding:11px 16px; color:var(--links) }
+.lab+.code .copy { padding:11px 16px }
+article .question summary { min-height:42px }
+@media(max-width:600px) {
+  .plate svg { width:calc(100% + 16px); margin-inline:-8px }
+  .plate figcaption { font-size:.9em }
+}
+@media print {
+  :root { --ochre:#934014!important; --links:#184f7e!important; --quiet:#444!important; --table:#bbb!important }
+  .plate svg { max-width:415px }
+}
+.geometry { width:100%; max-width:420px; height:auto; display:block; margin:.3em auto .6em; font-size:15px }
+.illustration { border-bottom:1px solid var(--border); break-inside:avoid }
+.illustration summary { padding:11px 0 }
+.illustration[open] summary { color:var(--links) }
+.illustration .plate { margin:1em auto }
+.illustration>a { display:inline-block; padding:8px 0 15px }

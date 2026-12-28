@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,11 +98,14 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Case study — a rising noise floor</a></h1>
-<p>An overnight release raises the idle floor 3 dB. Decide whether to roll it back.</p>
+
 <article><p>After a software release, an idle receiver reports −101 dBm where it used to report −104 dBm. In this simulated incident the hardware team reports no changes, and nobody has found a new transmitter. The release changed how the receiver weights samples before the fast Fourier transform (FFT), how much spectrum it measures and how it reports gain.</p>
 <p>A rise of 3 dB is almost exactly a doubling of power. Before looking for twice as much noise in the air, check whether the new build simply counted twice as much spectrum.</p>
 <h2 id="normalize-to-hertz"><a href="#normalize-to-hertz">Normalize to hertz</a></h2>
 <p>The old build added up noise over 5 MHz. Assume the noise contributes the same average power per hertz across the band. Divide each power in milliwatts by the bandwidth in hertz to compare densities. For readings in dBm, subtract <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}(B)</annotation></semantics></math> from each reading instead. The plot shows the new density minus the old one.</p>
+<figure class="plate" id="fig-noise-band"><svg role="img" aria-label="Two adjacent 5 MHz rectangles of equal height each contain minus 104 dBm. Together they contain minus 100.99 dBm over 10 MHz." viewBox="0 0 400 240" stroke-linejoin="round" stroke-linecap="round"><text x="16" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Noise per hertz</text><rect x="44" y="62" width="154" height="117" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="1"/><rect x="198" y="62" width="154" height="117" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="1"/><text x="121" y="113" fill="var(--links)" text-anchor="middle" font-size="14">Original band</text><text x="121" y="139" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">−104 dBm</text><text x="275" y="113" fill="var(--ochre)" text-anchor="middle" font-size="14">Added band</text><text x="275" y="139" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">−104 dBm</text><polyline points="44,40 44,48" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="352,40 352,48" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="44,44 352,44" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><text x="198" y="36" fill="var(--quiet)" text-anchor="middle" font-size="14"/><polyline points="23,179 377,179" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><text x="44" y="200" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="198" y="200" fill="currentColor" text-anchor="middle" font-size="14">5</text><text x="352" y="200" fill="currentColor" text-anchor="middle" font-size="14">10</text><text x="200" y="227" fill="var(--quiet)" text-anchor="middle" font-size="14">Bandwidth from lower edge (MHz)</text><text x="316" y="23" fill="currentColor" text-anchor="middle" font-size="14">−100.99 dBm total</text></svg><figcaption><a href="#fig-noise-band">Figure 37.1</a> &ensp;Each half of the new measurement contains the same white noise power as the old measurement. The horizontal axis measures frequency from the lower band edge. The area under each rectangle represents power in linear units.</figcaption></figure>
+<p>Write out the two readings with the bandwidths beside them. The old density is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>104</mn><mo>−</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-104-10\log_{10}(5{,}000{,}000)</annotation></semantics></math>, about −170.99 dBm/Hz. The new density is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>101</mn><mo>−</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-101-10\log_{10}(10{,}000{,}000)</annotation></semantics></math>, or −171.00 dBm/Hz. A 0.01 dB difference is well below what we can resolve from levels reported to whole decibels.</p>
+<p>That calculation makes a prediction you can test. Load a single recorded buffer into both builds and force them to integrate exactly the same frequencies. If the two readings still differ by 3 dB, the change in bandwidth cannot be the complete explanation. Since both programs consumed identical samples, there is no need to wait for the next quiet period on the air to perform this test.</p>
 <p>What density shift remains if the new band is 10 MHz?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Density change (dB)">
 <h3>Experiment 1. Density change (dB)</h3>
@@ -110,9 +114,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Density change (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Density change (dB) at reset = -0.0103. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = New band (MHz), y = Reported rise (dB)
 def measure(x, y):
@@ -120,7 +124,7 @@ def measure(x, y):
 
 x, y = 10, 3
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Density change (dB) = <strong>-0.0103</strong>. The default is within rounding of zero. That explains the observation if the only change was integration width. Check at fixed width before closing the incident.</p>
+<p>The default is within rounding of zero. That explains the observation if the only change was integration width. Check at fixed width before closing the incident.</p>
 <h2 id="check-window-normalization"><a href="#check-window-normalization">Check window normalization</a></h2>
 <p>An FFT combines a block of samples into frequency bins. The <em>window</em> gives each sample a weight. Equal weights make a rectangular window. A periodic Hann window gives the ends less weight. A receiver can scale both windows so that a tone centered in a bin gives the same reading. Noise behaves differently because its contributions add as squared weights.</p>
 <p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>, the equivalent noise bandwidth in bins is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∑</mo><msup><mi>w</mi><mn>2</mn></msup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>∑</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">N\sum w^2/(\sum w)^2</annotation></semantics></math>. Square each weight before adding in the numerator. In the denominator add the weights first, then square. The experiment uses 64 weights of the form one minus a scaled cosine. Start with the original bin count, then try summing more bins.</p>
@@ -132,9 +136,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Expected rise (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Expected rise (dB) at reset = 1.7609. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Cosine weight, y = New to old bin count
 def measure(x, y):
@@ -143,7 +147,7 @@ def measure(x, y):
 
 x, y = 1, 1
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Expected rise (dB) = <strong>1.7609</strong>. If both windows give a centered tone the same amplitude, the periodic Hann window adds about 1.76 dB to the noise reading. Check the actual scaling before subtracting it. A receiver calibrated for noise power may have already removed that factor.</p>
+<p>If both windows give a centered tone the same amplitude, the periodic Hann window adds about 1.76 dB to the noise reading. Check the actual scaling before subtracting it. A receiver calibrated for noise power may have already removed that factor.</p>
 <h2 id="reconstruct-input-power"><a href="#reconstruct-input-power">Reconstruct input power</a></h2>
 <p>The analog-to-digital converter (ADC) measures the signal after the receiver has amplified it. If the 3 dB rise came from those raw samples, subtract the gain change and the extra bandwidth in dB to see what remains. Trace the field back to its source first. If it already reports calibrated input power, subtracting the gain again would invent a change.</p>
 <p>Which combinations leave no unexplained rise?</p>
@@ -154,9 +158,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Unexplained change (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Unexplained change (dB) at reset = 0. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Gain increase (dB), y = Bandwidth increase (dB)
 def measure(x, y):
@@ -164,7 +168,41 @@ def measure(x, y):
 
 x, y = 0, 3
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Unexplained change (dB) = <strong>0</strong>. Several combinations give zero. To separate them, run the same digital recording through both builds. Then repeat with a stable load connected in place of the antenna and hold the gain fixed. The first comparison isolates software. The second brings the analog hardware back into the test.</p>
+<p>Several combinations give zero. To separate them, run the same digital recording through both builds. Then repeat with a stable load connected in place of the antenna and hold the gain fixed. The first comparison isolates software. The second brings the analog hardware back into the test.</p>
+<h3 id="a-replay-that-separates-the-causes"><a href="#a-replay-that-separates-the-causes">A replay that separates the causes</a></h3>
+<p>Use a tone exactly at a bin center and a second recording of broadband noise. Keep the converter samples fixed across builds. For each input record the result after windowing, after the transform and after summing the selected bins. A useful set of expected changes, in dB, is</p>
+<div style="overflow-x:auto"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Change made in isolation</th>
+<th style="text-align: right;">Centered tone in its bin</th>
+<th style="text-align: right;">Total white noise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Double the integrated bin count</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+3.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Periodic Hann, same gain for a centered tone</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1.76</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Multiply all input amplitudes by two</td>
+<td style="text-align: right;">+6.02</td>
+<td style="text-align: right;">+6.02</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two rows assume the same bin spacing. In the second row the noise calculation still uses the original normalization. In the last row the input must stay below clipping. If you only save a single final power number, each of these changes can be partly hidden by another change later in the pipeline. The intermediate readings let you find the first point where the builds disagree.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>What conclusion can the incident report defend?</strong></p>

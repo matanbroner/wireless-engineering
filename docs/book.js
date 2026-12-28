@@ -33,6 +33,17 @@ $('#menu').onclick = () => showMenu($('#menu').getAttribute('aria-expanded') !==
 $('#shade').onclick = $('#dismiss').onclick = () => { showMenu(false); $('#menu').focus() }
 all('nav a').forEach(a => a.onclick = () => { if (mobile.matches) showMenu(false) })
 $('#print').onclick = () => window.print()
+let openedForPrint = []
+window.addEventListener('beforeprint', () => {
+  for (const item of all('details.code:not([open]), details.illustration:not([open])')) {
+    item.open = true
+    openedForPrint.push(item)
+  }
+})
+window.addEventListener('afterprint', () => {
+  for (const item of openedForPrint) item.open = false
+  openedForPrint = []
+})
 
 const themeButton = $('#theme'), themes = $('#themes')
 function applyTheme(value) {

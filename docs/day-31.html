@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,7 +98,7 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">CQI, MCS and link adaptation</a></h1>
-<p>Which rate should a scheduler choose when the channel estimate is uncertain?</p>
+
 <article><p>A phone recommends a high data rate for traffic it receives from the base station. Should the scheduler also raise the rate for the phone’s next upload? The <strong>channel quality indicator</strong> (CQI) describes the downlink under specified reference conditions. The uplink can face different interference and power limits, so the base station usually uses its own observations. There’s no universal conversion from CQI to uplink signal-to-interference-plus-noise ratio (SINR).</p>
 <p>To schedule data, the base station chooses a <strong>modulation and coding scheme</strong> (MCS). An index in the active MCS table selects how many coded bits each point carries and the target fraction devoted to information.</p>
 <h2 id="estimate-a-payload"><a href="#estimate-a-payload">Estimate a payload</a></h2>
@@ -110,9 +111,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Payload estimate (bytes)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Payload estimate (bytes) at reset = 360. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Bits per symbol, y = Code rate (%)
 def measure(x, y):
@@ -120,9 +121,13 @@ def measure(x, y):
 
 x, y = 4, 60
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Payload estimate (bytes) = <strong>360</strong>. QPSK at 80% carries about 1.6 information bits per position. At 35%, 16-QAM carries only 1.4 even though it sends four coded bits per point. <a href="day-12.html">Chapter 12</a> explains how those bits map to points. To recover bytes from a trace, find the selected table, allocation and number of layers alongside the index.</p>
+<p>QPSK at 80% carries about 1.6 information bits per position. At 35%, 16-QAM carries only 1.4 even though it sends four coded bits per point. <a href="day-12.html">Chapter 12</a> explains how those bits map to points. To recover bytes from a trace, find the selected table, allocation and number of layers alongside the index.</p>
 <h2 id="trade-bler-for-useful-bytes"><a href="#trade-bler-for-useful-bytes">Trade BLER for useful bytes</a></h2>
 <p>The block error rate (BLER) is the fraction of blocks that fail to decode. Here we count only first attempts. If a 1,000-byte block fails 5% of the time, it delivers 950 bytes per attempt on average. Give a larger block the same resources and time. The plot shows how many more bytes you expect from that first attempt as its failure rate changes.</p>
+<figure class="plate" id="fig-crossover"><svg role="img" aria-label="Expected delivery for a 1,500-byte block falls through the 950 bytes expected from a 1,000-byte block at a 36.7 percent failure rate." viewBox="0 0 400 255" stroke-linejoin="round" stroke-linecap="round"><text x="13" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Expected bytes on the first try</text><polyline points="48,195 372,195" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="200" fill="var(--quiet)" text-anchor="end" font-size="14">0</text><polyline points="48,145 372,145" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="150" fill="var(--quiet)" text-anchor="end" font-size="14">500</text><polyline points="48,100 372,100" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="105" fill="var(--quiet)" text-anchor="end" font-size="14">950</text><polyline points="48,45 372,45" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="50" fill="var(--quiet)" text-anchor="end" font-size="14">1500</text><polyline points="48,100 372,100" fill="none" stroke="var(--links)" stroke-width="2.5"/><polyline points="48,45 372,135" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="246" cy="100" r="4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><polyline points="246,106 246,195" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/><text x="246" y="87" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">36.7%</text><text x="73" y="119" fill="var(--links)" text-anchor="start" font-size="14">1,000 B</text><text x="140" y="51" fill="var(--ochre)" text-anchor="middle" font-size="14">1,500 B</text><text x="48" y="215" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="102" y="215" fill="currentColor" text-anchor="middle" font-size="14">10</text><text x="156" y="215" fill="currentColor" text-anchor="middle" font-size="14">20</text><text x="210" y="215" fill="currentColor" text-anchor="middle" font-size="14">30</text><text x="264" y="215" fill="currentColor" text-anchor="middle" font-size="14">40</text><text x="318" y="215" fill="currentColor" text-anchor="middle" font-size="14">50</text><text x="372" y="215" fill="currentColor" text-anchor="middle" font-size="14">60</text><text x="213" y="243" fill="var(--quiet)" text-anchor="middle" font-size="14">First-attempt BLER of larger block (%)</text></svg><figcaption><a href="#fig-crossover">Figure 31.1</a> &ensp;The smaller block has a fixed 5% failure rate. Read the two curves vertically at any proposed failure rate for the larger block. The gap is the extra payload expected on that attempt.</figcaption></figure>
+<p>At 30% failures, a hundred attempts of the larger format deliver about seventy blocks, or 105,000 bytes. The more reliable format delivers about ninety-five blocks but only 95,000 bytes. At first glance, the larger format seems to earn the scheduler 10,000 extra bytes.</p>
+<p>Now imagine that every failed block gets one more attempt, each retry consumes the same resources as a first attempt, and every retry succeeds. Delivering all 100 large blocks takes about 130 transmissions. The smaller ones need about 105. Divide the total payload by the total number of transmissions to find approximately 1,154 and 952 bytes per opportunity respectively. The larger format still wins on average.</p>
+<p>A deadline changes the calculation again. If the application can use a block only on the first attempt, 30 of the larger blocks arrive too late, compared with five smaller ones. An application that values timely completion of individual messages may prefer the smaller format even as useful byte counts favor the larger one. To interpret a target BLER, ask which of these costs the target was chosen to control.</p>
 <p>At what BLER does a 1,500-byte block lose its advantage?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="First-pass advantage (bytes)">
 <h3>Experiment 2. First-pass advantage (bytes)</h3>
@@ -131,9 +136,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="First-pass advantage (bytes)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>First-pass advantage (bytes) at reset = 100. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Aggressive BLER (%), y = Aggressive payload (bytes)
 def measure(x, y):
@@ -141,9 +146,12 @@ def measure(x, y):
 
 x, y = 30, 1500
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — First-pass advantage (bytes) = <strong>100</strong>. The 1,500-byte block breaks even at about 36.7% failures. You might still choose a lower target if a retry would miss a deadline, if there are few chances to retransmit or if retries take airtime from other users.</p>
+<p>The 1,500-byte block breaks even at about 36.7% failures. You might still choose a lower target if a retry would miss a deadline, if there are few chances to retransmit or if retries take airtime from other users.</p>
 <h2 id="close-an-outer-loop"><a href="#close-an-outer-loop">Close an outer loop</a></h2>
 <p>A scheduler can adjust how much it trusts the predicted link quality by watching the decoder’s results. In this <em>outer loop</em>, each success adds 0.1 dB to the estimate used for rate selection. Each failure subtracts a larger amount. Multiply each update by how often it happens and add the two. If more optimism reliably raises the failure probability, look for the point where those changes balance.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> be the fraction of failed first attempts and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> the size of the downward step. The average update per block is</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>d</mi><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">0.1(1-p)-dp.</annotation></semantics></math></p>
+<p>At equilibrium the failures must remove as many decibels as the successes add. Rearranging gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p=0.1/(0.1+d)</annotation></semantics></math>. Doubling <strong>both</strong> step sizes preserves this target but makes each individual result move the estimate twice as far. That distinction matters when several blocks are already in flight and their results have yet to arrive.</p>
 <p>What failure decrement balances a 10% BLER target?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Mean update (dB/block)">
 <h3>Experiment 3. Mean update (dB/block)</h3>
@@ -152,9 +160,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Mean update (dB/block)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Mean update (dB/block) at reset = 0. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Observed BLER (%), y = Failure decrement (dB)
 def measure(x, y):
@@ -162,7 +170,7 @@ def measure(x, y):
 
 x, y = 10, 0.9
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Mean update (dB/block) = <strong>0</strong>. At the default settings, nine successes add 0.9 dB and one failure removes 0.9 dB. If you count only failures that survive all hybrid automatic repeat request (HARQ) retries, the loop settles at a different rate. Late feedback can make the rate swing back and forth.</p>
+<p>At the default settings, nine successes add 0.9 dB and one failure removes 0.9 dB. If you count only failures that survive all hybrid automatic repeat request (HARQ) retries, the loop settles at a different rate. Late feedback can make the rate swing back and forth.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Is a higher average MCS proof of improvement?</strong></p>

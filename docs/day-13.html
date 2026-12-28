@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,12 +98,17 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Decisions and soft information</a></h1>
-<p>Two detected bits both say one. Should the decoder trust them equally?</p>
+
 <article><p>Send a one as +1 and a zero as −1. The two signals sit opposite each other, a choice called antipodal signaling. If the receiver sees +0.01, it will guess one. It will make the same guess at +0.99. You’d probably trust the second guess more. A <em>soft decision</em> tells the decoder how much more.</p>
 <p>We’ll assume equally likely bits and real noise with a bell-shaped (Gaussian) distribution. Under those assumptions, choosing the nearer point minimizes the squared distance and gives the most likely bit.</p>
+<figure class="plate" id="fig-odds"><svg role="img" aria-label="Two Gaussian likelihood curves for equal variance of one half. At the observed amplitude of 0.5 the +1 curve is about 7.39 times higher." viewBox="0 0 400 220" stroke-linejoin="round" stroke-linecap="round"><text x="138" y="24" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">Sent −1</text><polyline points="14,156.91 17.32,156.42 20.64,155.83 23.96,155.13 27.29,154.3 30.61,153.33 33.93,152.19 37.25,150.87 40.57,149.35 43.89,147.61 47.21,145.64 50.54,143.42 53.86,140.93 57.18,138.16 60.5,135.1 63.82,131.76 67.14,128.12 70.46,124.2 73.79,120 77.11,115.55 80.43,110.87 83.75,105.99 87.07,100.94 90.39,95.78 93.71,90.56 97.04,85.33 100.36,80.15 103.68,75.09 107,70.22 110.32,65.6 113.64,61.3 116.96,57.4 120.29,53.94 123.61,50.98 126.93,48.58 130.25,46.77 133.57,45.58 136.89,45.04 140.21,45.15 143.54,45.91 146.86,47.3 150.18,49.31 153.5,51.91 156.82,55.04 160.14,58.65 163.46,62.7 166.79,67.11 170.11,71.82 173.43,76.76 176.75,81.86 180.07,87.07 183.39,92.3 186.71,97.51 190.04,102.64 193.36,107.63 196.68,112.45 200,117.06 203.32,121.43 206.64,125.54 209.96,129.37 213.29,132.91 216.61,136.15 219.93,139.11 223.25,141.79 226.57,144.19 229.89,146.33 233.21,148.22 236.54,149.88 239.86,151.33 243.18,152.59 246.5,153.67 249.82,154.59 253.14,155.38 256.46,156.04 259.79,156.59 263.11,157.06 266.43,157.44 269.75,157.75 273.07,158.01 276.39,158.22 279.71,158.39 283.04,158.52 286.36,158.63 289.68,158.71 293,158.78 296.32,158.83 299.64,158.87 302.96,158.9 306.29,158.93 309.61,158.95 312.93,158.96 316.25,158.97 319.57,158.98 322.89,158.98 326.21,158.99 329.54,158.99 332.86,158.99 336.18,159 339.5,159 342.82,159 346.14,159 349.46,159 352.79,159 356.11,159 359.43,159 362.75,159 366.07,159 369.39,159 372.71,159 376.04,159 379.36,159 382.68,159 386,159" fill="none" stroke="var(--ochre)" stroke-width="2"/><circle cx="231" cy="146.98" r="3.5" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="262" y="24" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">Sent +1</text><polyline points="14,159 17.32,159 20.64,159 23.96,159 27.29,159 30.61,159 33.93,159 37.25,159 40.57,159 43.89,159 47.21,159 50.54,159 53.86,159 57.18,159 60.5,159 63.82,159 67.14,158.99 70.46,158.99 73.79,158.99 77.11,158.98 80.43,158.98 83.75,158.97 87.07,158.96 90.39,158.95 93.71,158.93 97.04,158.9 100.36,158.87 103.68,158.83 107,158.78 110.32,158.71 113.64,158.63 116.96,158.52 120.29,158.39 123.61,158.22 126.93,158.01 130.25,157.75 133.57,157.44 136.89,157.06 140.21,156.59 143.54,156.04 146.86,155.38 150.18,154.59 153.5,153.67 156.82,152.59 160.14,151.33 163.46,149.88 166.79,148.22 170.11,146.33 173.43,144.19 176.75,141.79 180.07,139.11 183.39,136.15 186.71,132.91 190.04,129.37 193.36,125.54 196.68,121.43 200,117.06 203.32,112.45 206.64,107.63 209.96,102.64 213.29,97.51 216.61,92.3 219.93,87.07 223.25,81.86 226.57,76.76 229.89,71.82 233.21,67.11 236.54,62.7 239.86,58.65 243.18,55.04 246.5,51.91 249.82,49.31 253.14,47.3 256.46,45.91 259.79,45.15 263.11,45.04 266.43,45.58 269.75,46.77 273.07,48.58 276.39,50.98 279.71,53.94 283.04,57.4 286.36,61.3 289.68,65.6 293,70.22 296.32,75.09 299.64,80.15 302.96,85.33 306.29,90.56 309.61,95.78 312.93,100.94 316.25,105.99 319.57,110.87 322.89,115.55 326.21,120 329.54,124.2 332.86,128.12 336.18,131.76 339.5,135.1 342.82,138.16 346.14,140.93 349.46,143.42 352.79,145.64 356.11,147.61 359.43,149.35 362.75,150.87 366.07,152.19 369.39,153.33 372.71,154.3 376.04,155.13 379.36,155.83 382.68,156.42 386,156.91" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="231" cy="70.22" r="3.5" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="14,159 386,159" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="200,37 200,159" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="4 3"/><polyline points="231,39 231,159" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/><text x="76" y="181" fill="currentColor" text-anchor="middle" font-size="14">-2</text><text x="138" y="181" fill="currentColor" text-anchor="middle" font-size="14">-1</text><text x="200" y="181" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="262" y="181" fill="currentColor" text-anchor="middle" font-size="14">1</text><text x="324" y="181" fill="currentColor" text-anchor="middle" font-size="14">2</text><text x="233" y="208" fill="currentColor" text-anchor="middle" font-size="14">Observed amplitude +0.5</text><polyline points="232,192 232,166" fill="none" stroke="var(--quiet)" stroke-width="1.1"/><polyline points="234.66,171.38 232,172 229.34,171.38 232,166" fill="var(--quiet)" stroke="none" stroke-width="0"/></svg><figcaption><a href="#fig-odds">Figure 13.1</a> &ensp;Each curve describes the readings one transmitted value could produce. To compare the two explanations of the observed sample, follow the vertical line at +0.5 and compare the two heights. Both curves use noise variance 0.5.</figcaption></figure>
+<p>The curve on the left has a long tail crossing zero. That tail is the reason we can’t identify the transmitted bit with certainty. A sufficiently large positive noise sample can move a transmitted −1 all the way to +0.5. For a transmitted +1, the required noise is only −0.5.</p>
+<p>The heights are probability <em>densities</em>. If you prefer to think in counts, send each bit a million times and count the readings between 0.495 and 0.505. For this narrow interval, the ratio of counts will be close to the ratio of the two heights. It’s the ratio we care about. Doubling the width of a sufficiently narrow interval would roughly double both counts.</p>
 <h2 id="compute-a-likelihood-ratio"><a href="#compute-a-likelihood-ratio">Compute a likelihood ratio</a></h2>
 <p>Ask how likely the reading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> would be if we sent a one, then ask the same question for a zero. Divide the first likelihood by the second and take the natural logarithm. This gives the log-likelihood ratio (LLR), measured here in nats. Positive values favor one. Check the interface because some decoders use the opposite sign.</p>
 <p>The noise variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> measures the average squared deviation from its mean. For Gaussian noise, the two squared distances appear in the exponents. Taking the log leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>r</mi><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">((r+1)^2-(r-1)^2)/(2v)=2r/v</annotation></semantics></math>. The same reading carries less weight in a noisier channel.</p>
+<p>For the marked reading, the two distances are 0.5 and 1.5. Squaring gives 0.25 and 2.25. Divide their difference by twice the variance to obtain an LLR of 2. An LLR of 2 means that the natural logarithm of the likelihood ratio equals 2. The likelihood ratio itself is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>2</mn></msup><annotation encoding="application/x-tex">e^2</annotation></semantics></math>, about 7.39 to one. Among observations near this point, about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.39</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>7.39</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">7.39/(1+7.39)</annotation></semantics></math>, or 88%, came from a one if we sent the two bits equally often.</p>
+<p>What if the sender actually used a one only a tenth of the time? Now for each opportunity to observe the right-hand curve there are nine opportunities to observe the left. The odds become 7.39 to nine, slightly favoring zero. The receiver can add the log of those prior odds separately. Keeping the channel evidence separate matters when several observations share a single prior.</p>
 <p>Which is stronger evidence, a large sample or a quiet channel?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Log odds (nats)">
 <h3>Experiment 1. Log odds (nats)</h3>
@@ -111,9 +117,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Log odds (nats)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Log odds (nats) at reset = 2. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Observed amplitude, y = Noise variance
 def measure(x, y):
@@ -121,7 +127,7 @@ def measure(x, y):
 
 x, y = 0.5, 0.5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Log odds (nats) = <strong>2</strong>. Doubling the variance halves the magnitude of the log odds. A sign bug is harder to spot. The distribution of confidence magnitudes stays the same while every nonzero decision reverses. Test with symbols whose bits you know.</p>
+<p>Doubling the variance halves the magnitude of the log odds. A sign bug is harder to spot. The distribution of confidence magnitudes stays the same while every nonzero decision reverses. Test with symbols whose bits you know.</p>
 <h2 id="combine-independent-observations"><a href="#combine-independent-observations">Combine independent observations</a></h2>
 <p>Suppose you observe the same bit twice, with fresh, independent noise each time. For a given transmitted bit the likelihoods multiply. Taking logs turns that multiplication into addition. Add the two signed readings, then use the logistic function below to turn that sum into a probability of one. We start with both bits equally likely, so a sum of zero means a 50% chance.</p>
 <p>Can one strong observation override a weak opposite decision?</p>
@@ -132,9 +138,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Probability of one (%)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Probability of one (%) at reset = 26.894. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = New log odds (nats), y = Previous log odds (nats)
 def measure(x, y):
@@ -142,7 +148,7 @@ def measure(x, y):
 
 x, y = -3, 2
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Probability of one (%) = <strong>26.894</strong>. Equal and opposite values leave the odds even. With +2 and −3 the sum is −1, so zero wins. Feeding the same capture in twice would count the same noise twice and make the decoder too confident.</p>
+<p>Equal and opposite values leave the odds even. With +2 and −3 the sum is −1, so zero wins. Feeding the same capture in twice would count the same noise twice and make the decoder too confident.</p>
 <h2 id="quantize-a-decoder-input"><a href="#quantize-a-decoder-input">Quantize a decoder input</a></h2>
 <p>The decoder may accept only integers. A fixed-point format assigns several integer counts to one unit of log odds. Round to the nearest count and stop at ±31. At eight counts per unit, a value of 6 would need 48 counts. Divide the stored count by eight to see how much of that evidence the decoder gets.</p>
 <p>What do you sacrifice when you increase the scale?</p>
@@ -153,9 +159,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Reconstructed log odds"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Reconstructed log odds at reset = 3.875. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Input log odds, y = Counts per unit
 def measure(x, y):
@@ -163,7 +169,7 @@ def measure(x, y):
 
 x, y = 6, 8
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Reconstructed log odds = <strong>3.875</strong>. More counts per unit let you distinguish smaller differences near zero. Large values reach the integer limits sooner. For each modulation order, count how often the output is zero, +31 or −31 and divide by the number of inputs.</p>
+<p>More counts per unit let you distinguish smaller differences near zero. Large values reach the integer limits sooner. For each modulation order, count how often the output is zero, +31 or −31 and divide by the number of inputs.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Why did a decoder replacement regress only at high SNR?</strong></p>

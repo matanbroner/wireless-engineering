@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,8 +98,13 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Scheduling, fairness and queues</a></h1>
-<p>Should the phone with the highest predicted rate get this slot?</p>
+
 <article><p>Two phones have data waiting, and there’s room to serve only one. Serving the fastest phone now can deliver more bytes this slot. But what if the other phone has waited through the last ten slots? The medium access control (MAC) scheduler makes that choice repeatedly. Each decision changes the service history it will use next time.</p>
+<h3 id="two-schedules-with-identical-throughput"><a href="#two-schedules-with-identical-throughput">Two schedules with identical throughput</a></h3>
+<p>Suppose A and B always have data queued and deliver one equal-sized block every time they are scheduled. Over twelve slots each gets six opportunities. The following schedules therefore give the same throughput for each phone and the same total throughput for the cell.</p>
+<figure class="plate" id="fig-service"><svg role="img" aria-label="Two twelve-slot schedules serve each phone six times. In the second schedule B waits through the first six slots." viewBox="0 0 400 238" stroke-linejoin="round" stroke-linecap="round"><text x="20" y="27" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Alternating</text><rect x="20" y="41" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="35" y="61" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="50" y="41" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="65" y="61" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="80" y="41" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="95" y="61" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="110" y="41" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="125" y="61" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="140" y="41" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="155" y="61" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="170" y="41" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="185" y="61" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="200" y="41" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="215" y="61" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="230" y="41" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="245" y="61" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="260" y="41" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="275" y="61" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="290" y="41" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="305" y="61" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="320" y="41" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="335" y="61" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="350" y="41" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="365" y="61" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><text x="20" y="93" fill="var(--quiet)" text-anchor="start" font-size="14">Longest wait for B in this trace</text><text x="380" y="93" fill="currentColor" text-anchor="end" font-size="14">1 slot</text><text x="20" y="118" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Batched</text><rect x="20" y="132" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="35" y="152" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="50" y="132" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="65" y="152" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="80" y="132" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="95" y="152" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="110" y="132" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="125" y="152" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="140" y="132" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="155" y="152" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="170" y="132" width="29" height="30" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="185" y="152" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">A</text><rect x="200" y="132" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="215" y="152" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="230" y="132" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="245" y="152" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="260" y="132" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="275" y="152" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="290" y="132" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="305" y="152" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="320" y="132" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="335" y="152" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="350" y="132" width="29" height="30" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="365" y="152" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">B</text><text x="20" y="184" fill="var(--quiet)" text-anchor="start" font-size="14">Longest wait for B in this trace</text><text x="380" y="184" fill="currentColor" text-anchor="end" font-size="14">6 slots</text><polyline points="20,206 377,206" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="369.83,209.55 369,206 369.83,202.45 377,206" fill="var(--quiet)" stroke="none" stroke-width="0"/><text x="197" y="226" fill="var(--quiet)" text-anchor="middle" font-size="14">Time</text></svg><figcaption><a href="#fig-service">Figure 33.1</a> &ensp;Each letter identifies the phone served in one slot. A message waiting at B just before slot one gets its first opportunity after six full slots in the lower schedule.</figcaption></figure>
+<p>Consider a small message that arrives at the front of B’s queue just before the first slot and needs one grant. If it has a three-slot deadline, its outcome depends entirely on the order of the grants. A plot of per-user rates averaged over all twelve slots hides this difference. Even a perfect score on a fairness index computed from those rates would miss it.</p>
+<p>Once the channel varies in time, the total throughput can also differ. Suppose B can deliver twice as many bytes in the first six slots as in the last six. The batched schedule now gives B every opportunity precisely when its channel is poor. A scheduler that uses a current rate estimate can exploit favorable conditions, but it needs a way to remember which phones it has passed over.</p>
 <h2 id="compare-proportional-fair-weights"><a href="#compare-proportional-fair-weights">Compare proportional-fair weights</a></h2>
 <p>A <em>proportional-fair</em> (PF) scheduler compares what a phone could send now with what it has been getting recently. Divide the predicted rate by its recent average. Phone B, labeled UE B in the trace, can send 4 Mbit/s and has averaged 2 Mbit/s, so its score is 2. The plot subtracts B’s score from A’s. A positive difference favors A.</p>
 <p>Can a slower UE win against a faster one?</p>
@@ -109,9 +115,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Score difference"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Score difference at reset = -0.4. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = A predicted (Mbit/s), y = A average (Mbit/s)
 def measure(x, y):
@@ -119,10 +125,11 @@ def measure(x, y):
 
 x, y = 8, 5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Score difference = <strong>-0.4</strong>. At the starting point A could send 8 Mbit/s, but its score is only 8/5 = 1.6. B wins with 2. Give a new phone a positive starting average or set a lower bound so the scheduler never divides by zero.</p>
+<p>At the starting point A could send 8 Mbit/s, but its score is only 8/5 = 1.6. B wins with 2. Give a new phone a positive starting average or set a lower bound so the scheduler never divides by zero.</p>
 <h2 id="age-an-idle-user"><a href="#age-an-idle-user">Age an idle user</a></h2>
 <p>Suppose a phone has been averaging 10 Mbit/s. Each slot, keep a fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">1-a</annotation></semantics></math> of the old average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> and give weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> to the rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> actually delivered. The update <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mo>+</mo><mi>a</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">(1-a)T+aR</annotation></semantics></math> is an exponentially weighted moving average (EWMA).</p>
 <p>A backlogged phone that loses a slot gets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R=0</annotation></semantics></math>. Its remembered rate shrinks, so its next score rises if the predicted rate stays the same. The experiment repeats that update for a run of missed slots. Decide separately how to treat a phone with an empty queue.</p>
+<p>To see how a waiting phone recovers, let the weight be 5%. After twenty missed slots it remembers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.95</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>20</mn></msup><mo>≃</mo><mn>3.58</mn></mrow><annotation encoding="application/x-tex">10(0.95)^{20}\simeq3.58</annotation></semantics></math> Mbit/s. At a current predicted rate of 8 Mbit/s, its score has climbed from 0.8 to about 2.23 even though its channel hasn’t changed. If the same phone went idle with an empty queue, you may or may not want it to return with that advantage. The treatment of inactive users is part of the policy you are evaluating.</p>
 <p>What changes if you update only winners?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Remembered rate (Mbit/s)">
 <h3>Experiment 2. Remembered rate (Mbit/s)</h3>
@@ -131,9 +138,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Remembered rate (Mbit/s)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Remembered rate (Mbit/s) at reset = 3.5849. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Unserved slots, y = EWMA weight (%)
 def measure(x, y):
@@ -141,7 +148,7 @@ def measure(x, y):
 
 x, y = 20, 5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Remembered rate (Mbit/s) = <strong>3.5849</strong>. If only winners get updates, a waiting phone’s average stays frozen. It loses the gradual boost to its score. For short transfers, whether the scheduler keeps or decays the average while the queue is empty can dominate the result.</p>
+<p>If only winners get updates, a waiting phone’s average stays frozen. It loses the gradual boost to its score. For short transfers, whether the scheduler keeps or decays the average while the queue is empty can dominate the result.</p>
 <h2 id="test-a-fairness-claim"><a href="#test-a-fairness-claim">Test a fairness claim</a></h2>
 <p>Jain’s index measures how evenly users share the delivered rate. For two users, square the sum of their rates, then divide by twice the sum of the squared rates. Try doubling both rates. Then keep the total fixed and transfer some service from one phone to the other. Report total throughput alongside the index.</p>
 <p>Can an inefficient policy score perfectly?</p>
@@ -152,9 +159,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Jain index"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Jain index at reset = 0.73529. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = UE A (Mbit/s), y = UE B (Mbit/s)
 def measure(x, y):
@@ -162,7 +169,7 @@ def measure(x, y):
 
 x, y = 2, 8
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Jain index = <strong>0.73529</strong>. Two equally slow users still score one. Even a healthy average can hide long gaps between grants. Check how long the oldest data waited, how bad the longest delays were and how much space went unused in each grant.</p>
+<p>Two equally slow users still score one. Even a healthy average can hide long gaps between grants. Check how long the oldest data waited, how bad the longest delays were and how much space went unused in each grant.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>The scheduler allocates every RB. Are we efficient?</strong></p>

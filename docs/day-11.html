@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,9 +98,47 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Fourier analysis for trace readers</a></h1>
-<p>A spectral peak widens after an FFT change. Did the oscillator drift?</p>
+
 <article><p>Suppose you want to know whether a recording contains a 15 kHz tone. Imagine rotating each sample backwards by the angle that tone would have covered. If you guessed correctly, the arrows now point in the same direction and add up. A tone that makes a whole extra turn over the recording cancels in the sum.</p>
 <p>Each frequency you test this way is a <strong>bin</strong>. Testing a regularly spaced set of bins gives the discrete Fourier transform (DFT). A fast Fourier transform (FFT) computes the same values efficiently. Multiplying by the conjugate of the test wave is how the code does the backwards rotation.</p>
+<h3 id="a-four-sample-transform-by-hand"><a href="#a-four-sample-transform-by-hand">A four-sample transform by hand</a></h3>
+<p>Take a recording of a single rotating point. In four samples it visits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>j</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">1,j,-1,-j</annotation></semantics></math>. To measure the component at zero frequency, add those values directly. The right and left arrows cancel, as do the up and down arrows. The sum is zero.</p>
+<p>Now test a tone that makes one turn in four samples. Its backward rotations are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mi>j</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">1,-j,-1,j</annotation></semantics></math>. The calculation is short enough to do one column at a time.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sample index</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Recording</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></td>
+<td style="text-align: center;">−1</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">-j</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Backward rotation</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">-j</annotation></semantics></math></td>
+<td style="text-align: center;">−1</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Product</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sum is four. Divide by four and you recover precisely the amplitude of the recorded tone. A different initial angle would turn all four products by that same angle, so the sum would retain the phase as well. This explains why a Fourier bin contains a complex number even when the plot shows only its magnitude.</p>
 <h2 id="determine-the-grid"><a href="#determine-the-grid">Determine the grid</a></h2>
 <p>At a sample rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>s</mi></msub><annotation encoding="application/x-tex">f_s</annotation></semantics></math>, an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-point transform puts bins <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">f_s/N</annotation></semantics></math> hertz apart. The exponent slider sets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> as a power of two, so 11 means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>11</mn></msup><mo>=</mo><mn>2048</mn></mrow><annotation encoding="application/x-tex">2^{11}=2048</annotation></semantics></math>. Recording twice as many samples lets you watch the tones drift apart for twice as long. Appending zeros only gives you more places to evaluate the same recording.</p>
 <p>What spacing do 2,048 samples at 30.72 MS/s produce?</p>
@@ -110,9 +149,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Spacing (kHz)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Spacing (kHz) at reset = 15. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = FFT exponent, y = Rate (MS/s)
 def measure(x, y):
@@ -120,9 +159,11 @@ def measure(x, y):
 
 x, y = 11, 30.72
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Spacing (kHz) = <strong>15</strong>. Each step of the exponent doubles the FFT size and halves the spacing. In the usual unshifted output, bin zero comes first. Bins past half the sample rate (the Nyquist edge) represent negative frequencies. The last bin is one frequency step below zero. <a href="day-08.html">Chapter 8</a> explains why the frequency labels wrap.</p>
+<p>Each step of the exponent doubles the FFT size and halves the spacing. In the usual unshifted output, bin zero comes first. Bins past half the sample rate (the Nyquist edge) represent negative frequencies. The last bin is one frequency step below zero. <a href="day-08.html">Chapter 8</a> explains why the frequency labels wrap.</p>
 <h2 id="project-one-tone"><a href="#project-one-tone">Project one tone</a></h2>
 <p>Record 32 complex samples. If the incoming tone makes five turns over the block and you test bin five, the backwards rotation removes all five turns. Test bin four and one turn remains. The code subtracts the bin number from the incoming cycle count and divides the final sum by 32 so a centered unit tone reads one.</p>
+<figure class="plate" id="fig-bins"><svg role="img" aria-label="Normalized amplitudes for a 32-sample rectangular transform. At five cycles only bin five is nonzero. At five and a half cycles bins five and six tie and other bins have energy too." viewBox="0 0 400 277" stroke-linejoin="round" stroke-linecap="round"><text x="12" y="23" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">5 cycles in the record</text><polyline points="36,108 36,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="36" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="69,108 69,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="69" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="102,108 102,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="102" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="135,108 135,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="135" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="168,108 168,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="168" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="201,108 201,41" fill="none" stroke="var(--links)" stroke-width="2.4"/><circle cx="201" cy="41" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="234,108 234,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="234" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="267,108 267,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="267" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="300,108 300,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="300" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="333,108 333,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="333" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="366,108 366,108" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="366" cy="108" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><polyline points="29,108 378,108" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><text x="15" y="112" fill="var(--quiet)" text-anchor="middle" font-size="14">0</text><text x="15" y="47" fill="var(--quiet)" text-anchor="middle" font-size="14">1</text><text x="12" y="145" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">5.5 cycles in the record</text><polyline points="36,230 36,225.93" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="36" cy="225.93" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="36" y="249" fill="currentColor" text-anchor="middle" font-size="14">0</text><polyline points="69,230 69,225.1" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="69" cy="225.1" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="69" y="249" fill="currentColor" text-anchor="middle" font-size="14">1</text><polyline points="102,230 102,223.79" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="102" cy="223.79" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="102" y="249" fill="currentColor" text-anchor="middle" font-size="14">2</text><polyline points="135,230 135,221.38" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="135" cy="221.38" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="135" y="249" fill="currentColor" text-anchor="middle" font-size="14">3</text><polyline points="168,230 168,215.73" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="168" cy="215.73" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="168" y="249" fill="currentColor" text-anchor="middle" font-size="14">4</text><polyline points="201,230 201,187.33" fill="none" stroke="var(--links)" stroke-width="2.4"/><circle cx="201" cy="187.33" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="201" y="249" fill="currentColor" text-anchor="middle" font-size="14">5</text><polyline points="234,230 234,187.33" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="234" cy="187.33" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="234" y="249" fill="currentColor" text-anchor="middle" font-size="14">6</text><polyline points="267,230 267,215.73" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="267" cy="215.73" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="267" y="249" fill="currentColor" text-anchor="middle" font-size="14">7</text><polyline points="300,230 300,221.38" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="300" cy="221.38" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="300" y="249" fill="currentColor" text-anchor="middle" font-size="14">8</text><polyline points="333,230 333,223.79" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="333" cy="223.79" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="333" y="249" fill="currentColor" text-anchor="middle" font-size="14">9</text><polyline points="366,230 366,225.1" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="366" cy="225.1" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="366" y="249" fill="currentColor" text-anchor="middle" font-size="14">10</text><polyline points="29,230 378,230" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><text x="15" y="234" fill="var(--quiet)" text-anchor="middle" font-size="14">0</text><text x="15" y="169" fill="var(--quiet)" text-anchor="middle" font-size="14">1</text><text x="201" y="269" fill="var(--quiet)" text-anchor="middle" font-size="14">Bin index</text></svg><figcaption><a href="#fig-bins">Figure 11.1</a> &ensp;The same unit-amplitude tone measured at two frequencies with 32 samples. Each stem shows the length of a complex sum divided by 32. At a half-bin offset the two tallest stems are each about 0.637.</figcaption></figure>
+<p>Notice that neither of the two tallest stems in the lower panel reaches one. The source hasn’t lost power. We’re looking at amplitudes, and amplitudes from different bins don’t add like powers. Square the two readings and add them. They account for about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.637</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>0.81</mn></mrow><annotation encoding="application/x-tex">2(0.637)^2=0.81</annotation></semantics></math> of the unit power. The rest lies in the other bins, including those outside the drawing. This is one reason a peak-bin power counter can change after a frequency adjustment even when the transmitter gain is untouched.</p>
 <p>Move the tone from five cycles to five and a half. Which bin wins?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Bin amplitude">
 <h3>Experiment 2. Bin amplitude</h3>
@@ -131,9 +172,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Bin amplitude"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Bin amplitude at reset = 0.63688. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Bin index, y = Tone (cycles/block)
 def measure(x, y):
@@ -142,7 +183,7 @@ def measure(x, y):
 
 x, y = 5, 5.5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Bin amplitude = <strong>0.63688</strong>. At five and a half cycles, bins five and six tie. Check the next few bins and you’ll see some of the tone there too. This spread is called leakage. Simply observing a finite block with equal sample weights can cause it even when the oscillator is perfectly steady.</p>
+<p>At five and a half cycles, bins five and six tie. Check the next few bins and you’ll see some of the tone there too. This spread is called leakage. Simply observing a finite block with equal sample weights can cause it even when the oscillator is perfectly steady.</p>
 <h2 id="choose-a-window"><a href="#choose-a-window">Choose a window</a></h2>
 <p>Giving every sample equal weight cuts the record off abruptly. A periodic Hann window gives less weight to the ends. To compare tone amplitudes fairly, divide by the sum of the weights. The code sets a small minimum before taking the logarithm because the log of zero is undefined. Compare the response one bin away from the tone and 4.5 bins away.</p>
 <p>Where does tapering help a weak neighbor most?</p>
@@ -153,9 +194,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Tone response (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Tone response (dB) at reset = -6.0206. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Offset (bins), y = Hann (0 off, 1 on)
 def measure(x, y):
@@ -166,7 +207,7 @@ def measure(x, y):
 
 x, y = 1, 1
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Tone response (dB) = <strong>-6.0206</strong>. The Hann window spreads the central peak over more bins but lowers the smaller peaks farther away. A weak neighbor several bins away may be easier to see. For noise power, you’ll also need the squared window weights and <a href="day-37.html#check-window-normalization">equivalent noise bandwidth</a>.</p>
+<p>The Hann window spreads the central peak over more bins but lowers the smaller peaks farther away. A weak neighbor several bins away may be easier to see. For noise power, you’ll also need the squared window weights and <a href="day-37.html#check-window-normalization">equivalent noise bandwidth</a>.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Can we improve resolution by appending zeros?</strong></p>

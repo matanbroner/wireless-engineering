@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,10 +98,16 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Receive diversity</a></h1>
-<p>Two radio chains report equal SNR. What does the second one buy?</p>
+
 <article><p>Two antennas hear the same transmission. The second may be weaker most of the time and still be the one that saves the packet when the first signal fades. Receiving the same information over different paths is called <strong>diversity</strong>. How much it buys depends on whether the paths fade together, whether they share the same noise and how accurately we know their phases.</p>
+<figure class="plate" id="fig-rescue"><svg role="img" aria-label="Outages at receivers A and B occur once each in ten slots. In the upper example at least one succeeds in each slot. In the lower one they fail in the same slot." viewBox="0 0 400 224" stroke-linejoin="round" stroke-linecap="round"><text x="16" y="26" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Separate outages</text><text x="25" y="63" fill="currentColor" text-anchor="middle" font-size="14">A</text><rect x="47" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="81" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="115" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="149" y="45" width="33" height="25" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="166" y="62.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">×</text><rect x="183" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="217" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="251" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="285" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="319" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="353" y="45" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="25" y="96" fill="currentColor" text-anchor="middle" font-size="14">B</text><rect x="47" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="81" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="115" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="149" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="183" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="217" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="251" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="285" y="78" width="33" height="25" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="302" y="95.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">×</text><rect x="319" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="353" y="78" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="16" y="136" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Simultaneous outages</text><text x="25" y="173" fill="currentColor" text-anchor="middle" font-size="14">A</text><rect x="47" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="81" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="115" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="149" y="155" width="33" height="25" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="166" y="172.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">×</text><rect x="183" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="217" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="251" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="285" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="319" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="353" y="155" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="25" y="206" fill="currentColor" text-anchor="middle" font-size="14">B</text><rect x="47" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="81" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="115" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="149" y="188" width="33" height="25" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="166" y="205.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">×</text><rect x="183" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="217" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="251" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="285" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="319" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><rect x="353" y="188" width="33" height="25" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/></svg><figcaption><a href="#fig-rescue">Figure 26.1</a> &ensp;Each row records ten blocks at one antenna. A cross means the branch failed to recover that block. Both antennas fail 10% of the time in both examples. Only the lower example loses a block at both receivers.</figcaption></figure>
+<h3 id="what-you-can-learn-from-two-failure-counters"><a href="#what-you-can-learn-from-two-failure-counters">What you can learn from two failure counters</a></h3>
+<p>Suppose you’re reviewing logs from a receiver that can pick either antenna’s decoded output. There are 10,000 blocks. Branch A fails 1,000 and branch B also fails 1,000. How many blocks did the receiver lose? Any count from zero to 1,000 is consistent with those two counters. The missing quantity is the number of <strong>shared failures</strong>.</p>
+<p>If branch B’s failures occur independently of A’s, you expect B to fail on about one tenth of A’s 1,000 failures. That leaves about 100 blocks lost and 900 rescued. If a passing obstruction hides both antennas from the transmitter, you might see almost no rescues. A useful log records a block identity and the success of each branch so you can measure the overlap directly.</p>
+<p>Now suppose neither branch alone can decode a block. Each recording may still contain evidence about it. Adding the samples before deciding can succeed in a case where selecting a branch after decoding must fail. For that we need to know how the wanted signals and the noise add.</p>
 <h2 id="combine-independent-noise"><a href="#combine-independent-noise">Combine independent noise</a></h2>
 <p>Each receive path is a <em>branch</em>. Maximum-ratio combining rotates the branches so their wanted signals line up, then gives more weight to cleaner, stronger observations. If we know the channels and the noises are independent, we can add the signal-to-noise ratios (SNRs) in linear units. For example, a 10 dB branch contributes ten units and a 0 dB branch contributes one.</p>
+<p>For two equally good, aligned branches the wanted amplitude doubles, so its power grows by four. Independent noise powers add to twice the original amount. Dividing four by two gives a factor of two in SNR. If one branch is much noisier, simply adding both sample streams with the same weight could make the result worse. Maximum-ratio combining gives that noisy branch less influence.</p>
 <p>Does a branch 10 dB weaker add a full 3 dB?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Combined SNR (dB)">
 <h3>Experiment 1. Combined SNR (dB)</h3>
@@ -109,9 +116,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Combined SNR (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Combined SNR (dB) at reset = 10.414. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Second SNR (dB), y = First SNR (dB)
 def measure(x, y):
@@ -119,7 +126,7 @@ def measure(x, y):
 
 x, y = 0, 10
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Combined SNR (dB) = <strong>10.414</strong>. Equal branches gain 3.01 dB. A much weaker observation adds little instantaneous power but may be useful when the stronger path fades.</p>
+<p>Equal branches gain 3.01 dB. A much weaker observation adds little instantaneous power but may be useful when the stronger path fades.</p>
 <h2 id="account-for-correlated-noise"><a href="#account-for-correlated-noise">Account for correlated noise</a></h2>
 <p>Now add two equally weighted signals of amplitude one. If they line up, the amplitude doubles and the power quadruples. What happens to the noise? Give each branch the same noise variance. With independent noise the sum has twice the variance. With identical noise it has four times the variance.</p>
 <p>The correlation slider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> moves between those cases. For real correlation between the two complex disturbances, the summed variance grows by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(1+\rho)</annotation></semantics></math>. The second slider lets the wanted signals fall out of alignment.</p>
@@ -131,9 +138,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Gain over one branch (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Gain over one branch (dB) at reset = 1.2494. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Noise correlation, y = Phase mismatch (degrees)
 def measure(x, y):
@@ -141,7 +148,7 @@ def measure(x, y):
 
 x, y = 0.5, 0
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Gain over one branch (dB) = <strong>1.2494</strong>. The gain vanishes for perfectly correlated noise and aligned signals. Bad phase calibration can turn equal-weight summation into a loss.</p>
+<p>The gain vanishes for perfectly correlated noise and aligned signals. Bad phase calibration can turn equal-weight summation into a loss.</p>
 <h2 id="count-joint-outages"><a href="#count-joint-outages">Count joint outages</a></h2>
 <p>A receiver that picks the better branch fails only when both branches are in outage. Suppose each fails with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. When the failures are independent, both fail with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math>. When they always happen together, the probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. The common-share control mixes these two cases.</p>
 <p>Can two 10% outage branches give 1% joint outage?</p>
@@ -152,9 +159,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Joint outage (%)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Joint outage (%) at reset = 1. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Branch outage (%), y = Common share (%)
 def measure(x, y):
@@ -164,7 +171,7 @@ def measure(x, y):
 
 x, y = 10, 0
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Joint outage (%) = <strong>1</strong>. Match failures by timestamp. If each branch fails 10% of the time, you’d expect 1% simultaneous failures under independence. Separate failure counters look the same even if every failure occurs on both branches together.</p>
+<p>Match failures by timestamp. If each branch fails 10% of the time, you’d expect 1% simultaneous failures under independence. Separate failure counters look the same even if every failure occurs on both branches together.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Should we disable a weak branch to save power?</strong></p>

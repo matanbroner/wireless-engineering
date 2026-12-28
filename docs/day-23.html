@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,8 +98,13 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Multipath and fading</a></h1>
-<p>How can a tiny motion erase a large link margin?</p>
+
 <article><p>Step a few centimeters to one side and a strong signal can disappear. The receiver picks up both the direct wave and its reflections. When two copies keep a predictable phase relationship, their electric fields add before the receiver measures power. A peak in one copy can meet a trough in the other. Adding independent powers as in <a href="day-01.html">Chapter 1</a> would miss that cancellation.</p>
+<figure class="plate" id="fig-reflection"><svg role="img" aria-label="A reflected wave takes a longer path. Two amplitude arrows of lengths one and 0.8 can leave a resultant as large as 1.8 or as small as 0.2." viewBox="0 0 400 262" stroke-linejoin="round" stroke-linecap="round"><polyline points="62,25 338,25" fill="none" stroke="var(--quiet)" stroke-width="2"/><text x="200" y="17" fill="var(--quiet)" text-anchor="middle" font-size="14">Reflecting surface</text><polyline points="40,128 177,25 360,128" fill="none" stroke="var(--ochre)" stroke-width="2.2"/><polyline points="40,128 360,128" fill="none" stroke="var(--links)" stroke-width="2.3"/><text x="193" y="115" fill="var(--links)" text-anchor="middle" font-size="14">Direct path</text><text x="295" y="61" fill="var(--ochre)" text-anchor="middle" font-size="14">Echo</text><circle cx="40" cy="128" r="4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><text x="40" y="152" fill="currentColor" text-anchor="middle" font-size="14">Source</text><circle cx="360" cy="128" r="4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><text x="360" y="152" fill="currentColor" text-anchor="middle" font-size="14">Phone</text><polyline points="37,184 114,184" fill="none" stroke="var(--links)" stroke-width="2"/><polyline points="106.83,187.55 106,184 106.83,180.45 114,184" fill="var(--links)" stroke="none" stroke-width="0"/><polyline points="114,193 176,193" fill="none" stroke="var(--ochre)" stroke-width="2"/><polyline points="168.83,196.55 168,193 168.83,189.45 176,193" fill="var(--ochre)" stroke="none" stroke-width="0"/><polyline points="37,218 176,218" fill="none" stroke="currentColor" stroke-width="2.5"/><polyline points="170.62,220.66 170,218 170.62,215.34 176,218" fill="currentColor" stroke="none" stroke-width="0"/><text x="104" y="248" fill="currentColor" text-anchor="middle" font-size="14">In phase</text><polyline points="243,184 320,184" fill="none" stroke="var(--links)" stroke-width="2"/><polyline points="312.83,187.55 312,184 312.83,180.45 320,184" fill="var(--links)" stroke="none" stroke-width="0"/><polyline points="320,193 258,193" fill="none" stroke="var(--ochre)" stroke-width="2"/><polyline points="265.17,189.45 266,193 265.17,196.55 258,193" fill="var(--ochre)" stroke="none" stroke-width="0"/><polyline points="243,218 258,218" fill="none" stroke="currentColor" stroke-width="2.5"/><polyline points="252.62,220.66 252,218 252.62,215.34 258,218" fill="currentColor" stroke="none" stroke-width="0"/><text x="310" y="248" fill="currentColor" text-anchor="middle" font-size="14">Opposite phase</text></svg><figcaption><a href="#fig-reflection">Figure 23.1</a> &ensp;The upper drawing shows two routes from a single source. Below, the first two arrows in each pair add tip to tail. The black arrow is their sum. A strong echo can almost erase the direct signal.</figcaption></figure>
+<h3 id="a-small-motion-and-a-large-change-in-received-power"><a href="#a-small-motion-and-a-large-change-in-received-power">A small motion and a large change in received power</a></h3>
+<p>Suppose the carrier frequency is 2 GHz. A wave travels about 15 cm in one cycle. If the difference between the two route lengths changes by 7.5 cm, the echo shifts half a cycle relative to the direct path. Hold the reflection phase and the strengths of the two paths fixed. A peak can now line up with a trough where two peaks used to coincide.</p>
+<p>The relevant distance is the <strong>difference</strong> in route lengths. A phone moving 7.5 cm needn’t change that difference by 7.5 cm. If both waves arrive from nearly the same direction, walking toward one shortens both paths by nearly the same amount. If they arrive from opposite directions, the same step can shorten one path while lengthening the other.</p>
+<p>With a direct amplitude of one and an echo of 0.8, the two extremes in the drawing give powers of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1.8</mn><mn>2</mn></msup><mo>=</mo><mn>3.24</mn></mrow><annotation encoding="application/x-tex">1.8^2=3.24</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.2</mn><mn>2</mn></msup><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">0.2^2=0.04</annotation></semantics></math>. A position change that takes the receiver from one extreme to the other costs a factor of 81 in power. A link budget based on the phone’s distance to the base station alone would predict almost no change.</p>
 <h2 id="turn-one-echo"><a href="#turn-one-echo">Turn one echo</a></h2>
 <p>Draw the direct path as an arrow of length one. Give the echo length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math> relative to that arrow. The squared length of their sum is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">1+a^2+2a\cos\phi</annotation></semantics></math>. At 180° the cosine is −1, so the last term subtracts power. The code sets a tiny lower limit at exact cancellation to avoid taking the logarithm of zero.</p>
 <p>What is the deepest fade possible with an echo half as large?</p>
@@ -109,9 +115,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Relative power (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Relative power (dB) at reset = -6.0206. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Echo phase (degrees), y = Echo amplitude
 def measure(x, y):
@@ -119,9 +125,10 @@ def measure(x, y):
 
 x, y = 180, 0.5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Relative power (dB) = <strong>-6.0206</strong>. At 180°, subtract the echo length from one. A half-size echo leaves half the amplitude and one quarter of the power. Equal waves can cancel completely. An independent interfering transmitter would add power to the disturbance term in SINR instead.</p>
+<p>At 180°, subtract the echo length from one. A half-size echo leaves half the amplitude and one quarter of the power. Equal waves can cancel completely. An independent interfering transmitter would add power to the disturbance term in SINR instead.</p>
 <h2 id="move-across-the-band"><a href="#move-across-the-band">Move across the band</a></h2>
 <p>Now let the echo have amplitude 0.8 and line up with the direct path at the center of the band. Move away from the center and the same delay covers a different fraction of a cycle. Multiply the frequency offset in MHz by the delay in microseconds to find the extra turns. Half a turn puts the two paths in opposition and creates a dip called a <em>notch</em>.</p>
+<p>The same effect appears even when the phone is stationary. For an echo delayed by one microsecond, two frequencies 500 kHz apart accumulate an extra half cycle of relative phase. A pilot at one frequency could indicate an excellent channel while a data tone 500 kHz away is almost canceled. That observation places a limit on how far one frequency measurement can be trusted.</p>
 <p>Where is the first notch for one microsecond of delay?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Relative gain (dB)">
 <h3>Experiment 2. Relative gain (dB)</h3>
@@ -130,9 +137,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Relative gain (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Relative gain (dB) at reset = -13.979. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Frequency offset (MHz), y = Delay (µs)
 def measure(x, y):
@@ -140,7 +147,7 @@ def measure(x, y):
 
 x, y = 0.5, 1
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Relative gain (dB) = <strong>-13.979</strong>. A 1 µs echo puts the first notch 0.5 MHz from center. Another full turn takes 1 MHz, so the dips repeat every 1 MHz. In general the spacing is one divided by the delay. One average over a wide grant can hide both the strong and the weak regions.</p>
+<p>A 1 µs echo puts the first notch 0.5 MHz from center. Another full turn takes 1 MHz, so the dips repeat every 1 MHz. In general the spacing is one divided by the delay. One average over a wide grant can hide both the strong and the weak regions.</p>
 <h2 id="convert-mean-into-outage"><a href="#convert-mean-into-outage">Convert mean into outage</a></h2>
 <p>Call it an <em>outage</em> whenever the signal-to-noise ratio (SNR) falls below the decoder’s threshold. With many scattered paths of similar strength and no dominant one, a common model gives an exponential distribution of instantaneous power. Convert the mean SNR <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> and the threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> to linear ratios. The fraction of time below threshold is then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><mi>/</mi><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1-e^{-t/m}</annotation></semantics></math>. This tells you how often the link is in trouble, but it leaves the length of each burst open.</p>
 <p>How much outage remains when the mean is 10 dB above threshold?</p>
@@ -151,9 +158,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Outage (%)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Outage (%) at reset = 9.5163. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Mean SNR (dB), y = Threshold (dB)
 def measure(x, y):
@@ -161,7 +168,7 @@ def measure(x, y):
 
 x, y = 10, 0
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Outage (%) = <strong>9.5163</strong>. Even with the mean 10 dB above threshold, about one observation in ten falls below it. A short block can spend its entire transmission in a fade. A longer encoded block that spans independent fades gives the decoder a different mix of good and bad observations.</p>
+<p>Even with the mean 10 dB above threshold, about one observation in ten falls below it. A short block can spend its entire transmission in a fade. A longer encoded block that spans independent fades gives the decoder a different mix of good and bad observations.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Should we blacklist this PRB?</strong></p>

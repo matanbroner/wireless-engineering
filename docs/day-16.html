@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,11 +98,18 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">The power amplifier</a></h1>
-<p>You increased the digital gain by 2 dB. Why did power at the antenna port rise by less?</p>
+
 <article><p>The power amplifier (PA) draws energy from the power supply to produce the radio signal that goes to the antenna. Drive it gently and twice the input power gives twice the output power. Push it close to its voltage or current limits and the output grows more slowly. Engineers call this <strong>compression</strong>.</p>
 <p>When someone quotes a power limit, ask whether they mean the amplifier’s rated output, the average over a transmission or the peak it reaches for an instant. The same waveform can be comfortably below one limit and run into another.</p>
 <h2 id="find-compression"><a href="#find-compression">Find compression</a></h2>
 <p>Imagine the output power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> you’d get if the amplifier kept its usual gain. Our model divides that ideal power by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>P</mi><mi>/</mi><msub><mi>P</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">1+P/P_s</annotation></semantics></math>, using milliwatts for both powers. At low drive the divisor is close to one. At very high drive the output approaches the ceiling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>s</mi></msub><annotation encoding="application/x-tex">P_s</annotation></semantics></math> shown as <em>Asymptote</em> on the slider. The plot shows how many dB of gain you’ve lost.</p>
+<figure class="plate" id="fig-compression"><svg role="img" aria-label="A power amplifier follows the ideal line at low power. With a 30 dBm ceiling, an ideal 30 dBm request produces only 26.99 dBm in this model." viewBox="0 0 400 264" stroke-linejoin="round" stroke-linecap="round"><text x="16" y="20" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Actual output (dBm)</text><text x="32" y="211" fill="var(--quiet)" text-anchor="end" font-size="14">5</text><polyline points="45,206 378,206" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="45" y="225" fill="currentColor" text-anchor="middle" font-size="14">5</text><text x="32" y="161" fill="var(--quiet)" text-anchor="end" font-size="14">15</text><polyline points="45,156 378,156" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="145" y="225" fill="currentColor" text-anchor="middle" font-size="14">15</text><text x="32" y="111" fill="var(--quiet)" text-anchor="end" font-size="14">25</text><polyline points="45,106 378,106" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="245" y="225" fill="currentColor" text-anchor="middle" font-size="14">25</text><text x="32" y="61" fill="var(--quiet)" text-anchor="end" font-size="14">35</text><polyline points="45,56 378,56" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="345" y="225" fill="currentColor" text-anchor="middle" font-size="14">35</text><polyline points="45,81 378,81" fill="none" stroke="var(--ochre)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="102" y="73" fill="var(--ochre)" text-anchor="middle" font-size="14">30 dBm limit</text><polyline points="45,206 375,41" fill="none" stroke="var(--quiet)" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="45,206.07 47.58,204.78 50.16,203.5 52.73,202.21 55.31,200.93 57.89,199.65 60.47,198.36 63.05,197.08 65.62,195.8 68.2,194.52 70.78,193.23 73.36,191.95 75.94,190.67 78.52,189.39 81.09,188.11 83.67,186.83 86.25,185.55 88.83,184.27 91.41,183 93.98,181.72 96.56,180.44 99.14,179.17 101.72,177.89 104.3,176.62 106.88,175.35 109.45,174.07 112.03,172.8 114.61,171.53 117.19,170.27 119.77,169 122.34,167.73 124.92,166.47 127.5,165.2 130.08,163.94 132.66,162.68 135.23,161.42 137.81,160.17 140.39,158.91 142.97,157.66 145.55,156.41 148.12,155.16 150.7,153.92 153.28,152.67 155.86,151.43 158.44,150.2 161.02,148.96 163.59,147.73 166.17,146.5 168.75,145.28 171.33,144.06 173.91,142.84 176.48,141.63 179.06,140.42 181.64,139.22 184.22,138.02 186.8,136.83 189.38,135.64 191.95,134.46 194.53,133.28 197.11,132.11 199.69,130.95 202.27,129.79 204.84,128.64 207.42,127.5 210,126.37 212.58,125.24 215.16,124.13 217.73,123.02 220.31,121.92 222.89,120.83 225.47,119.76 228.05,118.69 230.62,117.63 233.2,116.59 235.78,115.55 238.36,114.53 240.94,113.53 243.52,112.53 246.09,111.55 248.67,110.59 251.25,109.63 253.83,108.7 256.41,107.78 258.98,106.87 261.56,105.98 264.14,105.11 266.72,104.25 269.3,103.41 271.88,102.59 274.45,101.79 277.03,101.01 279.61,100.24 282.19,99.49 284.77,98.76 287.34,98.05 289.92,97.36 292.5,96.69 295.08,96.03 297.66,95.4 300.23,94.78 302.81,94.19 305.39,93.61 307.97,93.05 310.55,92.51 313.12,91.99 315.7,91.49 318.28,91 320.86,90.54 323.44,90.09 326.02,89.65 328.59,89.24 331.17,88.84 333.75,88.46 336.33,88.09 338.91,87.74 341.48,87.4 344.06,87.08 346.64,86.77 349.22,86.48 351.8,86.2 354.38,85.93 356.95,85.67 359.53,85.43 362.11,85.2 364.69,84.98 367.27,84.77 369.84,84.57 372.42,84.38 375,84.19" fill="none" stroke="var(--links)" stroke-width="2.5"/><circle cx="295" cy="96.05" r="3.5" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="295,101.05 324,136" fill="none" stroke="var(--links)" stroke-width="1.2"/><text x="312" y="154" fill="var(--links)" text-anchor="middle" font-size="14">26.99 dBm</text><text x="200" y="252" fill="var(--quiet)" text-anchor="middle" font-size="14">Output with ideal gain (dBm)</text></svg><figcaption><a href="#fig-compression">Figure 16.1</a> &ensp;The diagonal is the output you would measure if the small-signal gain held at every input level. The vertical distance from the diagonal to the curve is the gain shortfall. The horizontal line marks the model’s ceiling.</figcaption></figure>
+<h3 id="two-ways-to-quote-a-compression-point"><a href="#two-ways-to-quote-a-compression-point">Two ways to quote a compression point</a></h3>
+<p>Imagine calibrating this amplifier with a steady tone. At low power you measure 20 dB of gain. You then increase the input a little at a time, keeping the frequency and temperature steady. For each setting, add 20 dB to the input reading and compare that prediction with the output meter. The first time the meter reads 1 dB below the prediction, you’ve located the <strong>1 dB compression point</strong>.</p>
+<p>You can quote the input or the output at that point. Suppose the input reads +4 dBm. The straight line predicts +24 dBm, while the meter reads +23 dBm. An input compression point of +4 dBm and an output compression point of +23 dBm describe the same observation. A third number, +24 dBm, is the <em>ideal</em> output. It’s the one you’d use on the horizontal axis above.</p>
+<p>For the particular model here, the ratio of predicted to measured power is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>P</mi><mi>/</mi><msub><mi>P</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">1+P/P_s</annotation></semantics></math>. One decibel of loss therefore requires</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>P</mi><mi>/</mi><msub><mi>P</mi><mi>s</mi></msub><mo>=</mo><msup><mn>10</mn><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow></msup><mo>≃</mo><mn>1.259</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1+P/P_s=10^{1/10}\simeq1.259.</annotation></semantics></math></p>
+<p>This explains why you can measure compression well before the output looks flat. It also explains why a peak rating taken from a data sheet is insufficient to predict performance with a changing waveform.</p>
 <p>Is the 1 dB compression point at saturation?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Gain shortfall (dB)">
 <h3>Experiment 1. Gain shortfall (dB)</h3>
@@ -110,9 +118,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Gain shortfall (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Gain shortfall (dB) at reset = 0.97323. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Ideal output (dBm), y = Asymptote (dBm)
 def measure(x, y):
@@ -120,9 +128,10 @@ def measure(x, y):
 
 x, y = 24, 30
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Gain shortfall (dB) = <strong>0.97323</strong>. The gain falls by 1 dB when ideal output reaches about 0.259 times the ceiling. Actual output is another dB below that ideal value. For a real device, measure this point at the frequencies and temperatures you expect to use.</p>
+<p>The gain falls by 1 dB when ideal output reaches about 0.259 times the ceiling. Actual output is another dB below that ideal value. For a real device, measure this point at the frequencies and temperatures you expect to use.</p>
 <h2 id="reserve-peaks"><a href="#reserve-peaks">Reserve peaks</a></h2>
 <p>The signal’s amplitude changes from moment to moment. The curve that follows that amplitude is its <em>envelope</em>. A peak-to-average power ratio (PAPR) of 7 dB means the peaks need about five times the average power. If every peak must fit, reserve those 7 dB by subtracting them from the maximum allowed peak in dBm. The slider calls that reserve the crest allowance.</p>
+<p>The gain measurement above used one sinusoid of constant amplitude. In the next experiment a meter averaging over a packet might still show 23 dBm while a short peak reaches 30 dBm. A slowly sampled power trace would miss the very instants at which the amplifier does the most damage. To decide whether those instants matter, we need to examine the samples the amplifier changes.</p>
 <p>How much average power can a 30 dBm peak accommodate?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Average budget (dBm)">
 <h3>Experiment 2. Average budget (dBm)</h3>
@@ -131,9 +140,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Average budget (dBm)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Average budget (dBm) at reset = 23. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Crest allowance (dB), y = Peak limit (dBm)
 def measure(x, y):
@@ -141,7 +150,7 @@ def measure(x, y):
 
 x, y = 7, 30
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Average budget (dBm) = <strong>23</strong>. Reducing average drive by 3 dB roughly halves the RF power available before antenna effects. Whether you should give up that much power depends on how often the peaks occur and how much distortion you can tolerate.</p>
+<p>Reducing average drive by 3 dB roughly halves the RF power available before antenna effects. Whether you should give up that much power depends on how often the peaks occur and how much distortion you can tolerate.</p>
 <h2 id="budget-heat"><a href="#budget-heat">Budget heat</a></h2>
 <p>If a PA turns a quarter of its direct-current (DC) supply power into radio frequency (RF) output, it has 25% <em>drain efficiency</em>. Divide output by efficiency to find supply power. Subtract the RF output to estimate how much power becomes heat. We’re ignoring RF input power and treating efficiency as fixed at this operating point.</p>
 <p>Does 200 mW of RF imply 200 mW of battery draw?</p>
@@ -152,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Dissipation (mW)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Dissipation (mW) at reset = 600. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = RF output (mW), y = Efficiency (%)
 def measure(x, y):
@@ -162,7 +171,7 @@ def measure(x, y):
 
 x, y = 200, 25
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Dissipation (mW) = <strong>600</strong>. At 25% efficiency the amplifier alone draws 800 mW. Of that, 200 mW goes to RF and the other 600 mW becomes heat in this model. Backing off often changes efficiency, so use a measured efficiency curve for a battery estimate.</p>
+<p>At 25% efficiency the amplifier alone draws 800 mW. Of that, 200 mW goes to RF and the other 600 mW becomes heat in this model. Backing off often changes efficiency, so use a measured efficiency curve for a battery estimate.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>A sustained upload slows after a minute. Is that congestion?</strong></p>

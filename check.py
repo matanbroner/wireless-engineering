@@ -18,7 +18,7 @@ examples = questions = 0
 for name, page in pages.items():
     ids = re.findall(r'\sid="([^"]+)"', page)
     assert len(set(ids)) == len(ids), f"duplicate IDs in {name}"
-    assert 'class="math inline"' not in page, f"unconverted math in {name}"
+    assert not re.search(r'<span class="math (?:inline|display)">', page), f"unconverted math in {name}"
     for path in re.findall(r'(?:href|src)="([^"]+)"', page):
         if path.startswith(("https://", "http://")):
             continue
@@ -30,6 +30,12 @@ for name, page in pages.items():
     for js in re.findall(r"<script>(.*?)</script>", page, re.S):
         subprocess.run(["node", "--check"], input=js, text=True, check=True)
     snippets = re.findall(r'<pre class="python"><code>(.*?)</code>', page, re.S)
+    if name.startswith("day-") or name=="index.html":
+        figures = re.findall(r'<figure class="plate" id="(fig-[^"]+)">',page)
+        assert figures, f"missing figure in {name}"
+        for key in figures:
+            assert f'href="{name}#{key}"' in pages['figures.html'], (name,key)
+        assert page.count('<figcaption>') == len(figures)
     if name.startswith("day-"):
         assert len(snippets) == page.count('class="lab"') > 0, name
         assert page.count('class="question"') > 0, name
@@ -52,4 +58,6 @@ for name, page in pages.items():
 for path in docs.glob("*.js"):
     subprocess.run(["node", "--check", str(path)], check=True)
 assert examples == pages["labs.html"].count('class="lablink"')
-print(f"Checked {len(pages)-4} chapters, {examples} experiments and {questions} questions.")
+chapters = sum(name.startswith("day-") for name in pages)
+print(f"Checked {chapters} chapters, {examples} experiments and {questions} questions.")
+subprocess.run(["node", "tests/geometry.cjs"],check=True)

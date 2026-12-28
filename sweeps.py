@@ -44,6 +44,7 @@ def prepare(raw, chapter):
         n = len(labs)+1
         serialized = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<',r'\u003c')
         title = escape(result)
+        default = rows[iy][ix]
         labs[n] = f'''<section class="sweep tabular-nums" aria-label="{title}">
 <h3>{title}</h3>
 <script type="application/json">{serialized}</script>
@@ -51,11 +52,10 @@ def prepare(raw, chapter):
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="{title}"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>{title} at reset = {default:.5g}. Tap a point to update the Python below.</small>
 </section>'''
-        default = rows[iy][ix]
         return (f'@lab {n}\n\n```python\n{code}```\n\n'
-                f'**At reset** — {result} = **{default:.5g}**. {note}')
+                f'{note}')
     raw = re.sub(r'@sweep (.*?)\n\n```python\n(.*?)```\n\n@result ([^\n]+)', sweep, raw, flags=re.S)
     def refs(m):
         return 'Further reading — ' + ' · '.join(

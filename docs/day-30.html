@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,9 +98,16 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Power headroom reports</a></h1>
-<p>A phone reports spare power. How can it run out on the very next grant?</p>
+
 <article><p>A phone reports 3 dB of spare power. Before you give it a wider grant, find out which transmission that number describes and when the phone calculated it.</p>
 <p>A Type 1 <strong>power headroom</strong> (PH) value compares the applicable power limit with the calculated requirement for the physical uplink shared channel (PUSCH). The phone sends a power headroom report (PHR) in a short control message at the medium access control (MAC) layer. The field is quantized, so a code can stand for a range of values.</p>
+<h3 id="what-a-five-decibel-report-promises"><a href="#what-a-five-decibel-report-promises">What a five-decibel report promises</a></h3>
+<p>Suppose a report describes a transmission that needed 18 dBm while the phone could use 23 dBm. For this calculation we know the underlying values exactly. The difference is 5 dB. That tells the scheduler how much more power the phone could have supplied <strong>for the transmission that produced the report</strong>.</p>
+<figure class="plate" id="fig-report"><svg role="img" aria-label="A phone requests 18 dBm under a 23 dBm limit. Doubling the grant costs 3 dB. Reducing the limit by another 2 dB consumes the remaining headroom." viewBox="0 0 400 228" stroke-linejoin="round" stroke-linecap="round"><text x="12" y="44" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">10 RBs</text><rect x="86" y="29" width="216" height="18" fill="var(--links)" fill-opacity="0.18" stroke="var(--links)" stroke-width="1"/><text x="292" y="43" fill="var(--links)" text-anchor="end" font-size="14">18 dBm</text><polyline points="362,20 362,61" fill="none" stroke="currentColor" stroke-width="2"/><rect x="302" y="29" width="60" height="18" fill="var(--ochre)" fill-opacity="0.47" stroke="var(--ochre)" stroke-width="1"/><text x="369" y="77" fill="var(--ochre)" text-anchor="end" font-size="14" font-weight="bold">5 dB spare</text><text x="12" y="113" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">20 RBs</text><rect x="86" y="98" width="252" height="18" fill="var(--links)" fill-opacity="0.18" stroke="var(--links)" stroke-width="1"/><text x="328" y="112" fill="var(--links)" text-anchor="end" font-size="14">21 dBm</text><polyline points="362,89 362,130" fill="none" stroke="currentColor" stroke-width="2"/><rect x="338" y="98" width="24" height="18" fill="var(--ochre)" fill-opacity="0.47" stroke="var(--ochre)" stroke-width="1"/><text x="369" y="146" fill="var(--ochre)" text-anchor="end" font-size="14" font-weight="bold">2 dB spare</text><text x="12" y="182" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">20 RBs</text><rect x="86" y="167" width="252" height="18" fill="var(--links)" fill-opacity="0.18" stroke="var(--links)" stroke-width="1"/><text x="328" y="181" fill="var(--links)" text-anchor="end" font-size="14">21 dBm</text><polyline points="338,158 338,199" fill="none" stroke="currentColor" stroke-width="2"/><text x="369" y="215" fill="var(--ochre)" text-anchor="end" font-size="14" font-weight="bold">0 dB spare</text></svg><figcaption><a href="#fig-report">Figure 30.1</a> &ensp;The end of each blue segment is the requested level on a dBm scale. The vertical mark is the applicable maximum. First the request rises, then the maximum falls. Both changes reduce the gap. Levels are rounded.</figcaption></figure>
+<p>Double the number of blocks with all other settings fixed. The new request is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo>+</mo><mn>3.01</mn><mo>=</mo><mn>21.01</mn></mrow><annotation encoding="application/x-tex">18+3.01=21.01</annotation></semantics></math> dBm. Now suppose the applicable maximum falls by 2 dB before the grant takes effect. The phone can supply 21 dBm, leaving a deficit of 0.01 dB. The old report was entirely accurate.</p>
+<p>There’s a compact way to carry out this calculation for an arbitrary pair of grants. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> denote headroom, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> the power ceiling and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> the required power before limiting. Start with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>C</mi><mo>−</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">H=C-P</annotation></semantics></math> and subtract the old equation from the new one.</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>Δ</mi><mi>C</mi><mo>−</mo><mi>Δ</mi><mi>P</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">H_{\mathrm{new}}=H_{\mathrm{old}}+\Delta C-\Delta P.</annotation></semantics></math></p>
+<p>This form keeps the signs straight. A higher ceiling helps. A higher request hurts. If the report represents a range, apply the adjustment to both ends of that range. A candidate that looks safe at the upper end of the headroom range may exceed the power limit at the lower end.</p>
 <h2 id="preserve-a-negative-difference"><a href="#preserve-a-negative-difference">Preserve a negative difference</a></h2>
 <p>For an actual grant in this simplified model, subtract the requested power from the maximum <em>before</em> applying the limit. A phone can ask for 27 dBm and send only 23 dBm. If the logger replaces the request with the actual output, every shortfall looks like zero. A negative report tells you how much the request exceeded the limit.</p>
 <p>What headroom corresponds to a 27 dBm request at a 23 dBm maximum?</p>
@@ -110,9 +118,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Power headroom (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Power headroom (dB) at reset = -4. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Requested power (dBm), y = Applicable maximum (dBm)
 def measure(x, y):
@@ -120,7 +128,7 @@ def measure(x, y):
 
 x, y = 27, 23
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Power headroom (dB) = <strong>-4</strong>. With a limit of 23 dBm, requests for 24 and 27 dBm both produce 23 dBm at the output. The first grant needs only 1 dB of relief. The second needs 4 dB. The power trace looks identical until you check the headroom.</p>
+<p>With a limit of 23 dBm, requests for 24 and 27 dBm both produce 23 dBm at the output. The first grant needs only 1 dB of relief. The second needs 4 dB. The power trace looks identical until you check the headroom.</p>
 <h2 id="rebase-to-the-next-allocation"><a href="#rebase-to-the-next-allocation">Rebase to the next allocation</a></h2>
 <p>The report describes ten resource blocks (RBs). Assume the tone spacing, maximum power and other control settings stay the same. A grant twice as wide needs about 3 dB more power to keep the same power per RB. For a new grant of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> blocks, subtract <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mi>/</mi><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}(M/10)</annotation></semantics></math> from the report.</p>
 <p>Does 3 dB cover a move to 40 RBs?</p>
@@ -131,9 +139,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Projected PH (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Projected PH (dB) at reset = -3.0206. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Candidate (RB), y = Reported PH (dB)
 def measure(x, y):
@@ -141,7 +149,7 @@ def measure(x, y):
 
 x, y = 40, 3
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Projected PH (dB) = <strong>-3.0206</strong>. With 3 dB spare, ten RBs can grow to roughly twenty. Forty need about 6 dB. Recalculate if the phone’s power limit changes or the new format alters how much power it needs.</p>
+<p>With 3 dB spare, ten RBs can grow to roughly twenty. Forty need about 6 dB. Recalculate if the phone’s power limit changes or the new format alters how much power it needs.</p>
 <h2 id="charge-for-stale-information"><a href="#charge-for-stale-information">Charge for stale information</a></h2>
 <p>Start with 6 dB of headroom on ten RBs. Moving to twenty consumes 3.01 dB before the phone has even moved. Now let the required power rise while the report waits to be used. The slider makes that rise predictable and linear. For a deployed scheduler, measure how much the requirement actually changes across many reports of a given age.</p>
 <p>When does the remaining margin change sign?</p>
@@ -152,9 +160,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Residual headroom (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Residual headroom (dB) at reset = -0.0103. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Report age (ms), y = Drift (dB per 10 ms)
 def measure(x, y):
@@ -162,7 +170,8 @@ def measure(x, y):
 
 x, y = 30, 1
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Residual headroom (dB) = <strong>-0.0103</strong>. Even a stationary phone’s maximum can change when it transmits on another carrier or a different power reduction applies. Log the cell, the reference type, the decoded range and when the measurement was made. A virtual report uses a specified reference transmission, which may differ from the phone’s last actual grant.</p>
+<p>Even a stationary phone’s maximum can change when it transmits on another carrier or a different power reduction applies. Log the cell, the reference type, the decoded range and when the measurement was made. A virtual report uses a specified reference transmission, which may differ from the phone’s last actual grant.</p>
+<p>For a real trace, follow the report across the layer boundary. <a href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.02.00_60/ts_138321v180200p.pdf">TS 38.213, <code>7.7](https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf) defines the physical-layer calculation. [TS 38.321,</code>5.4.6</a> describes the MAC reporting procedure. Record the measurement time as well as the slot that finally carried the control message. Otherwise time spent waiting to send the report disappears from your age calculation.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Can we cap all grants using the raw PH field?</strong></p>

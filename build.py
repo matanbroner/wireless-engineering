@@ -1,5 +1,6 @@
 """Build the textbook and interactive labs for GitHub Pages."""
 from pathlib import Path
+from figures import drawings, figure
 from sweeps import prepare, REFERENCES
 import html
 import json
@@ -42,13 +43,30 @@ def section_links(s):
 
 def code_block(m):
     lang = "C++" if m[1] == "cpp" else "Python"
-    return (f'<details class="code" open><summary>{lang}</summary>'
+    return (f'<details class="code"><summary>View {lang}</summary>'
             f'<button class="copy" aria-label="Copy {lang}">Copy</button>'
             f'{m[0]}</details>')
 
 
 def md(s):
     return subprocess.check_output(['pandoc','-f','markdown-smart-markdown_in_html_blocks','-t','html5','--mathml','--no-highlight','--wrap=none'],input=s.strip().encode()).decode().strip()
+
+
+figure_list = []
+
+
+def illustrated(raw, chapter):
+    figures = []
+    def place(m):
+        number = len(figures)+1
+        figures.append(figure(m[1], chapter, number, m[2]))
+        figure_list.append((chapter, number, m[1], figures[-1]))
+        return f'<div data-plate="{len(figures)}"></div>'
+    raw = re.sub(r'^@figure ([a-z_]+) (.+)$', place, raw, flags=re.M)
+    html = md(raw)
+    assert html.count('data-plate=') == len(figures) and '@figure' not in html
+    return re.sub(r'<div data-plate="(\d+)">\s*</div>',lambda m:figures[int(m[1])-1],html)
+
 def esc(s):return html.escape(s,quote=True)
 def simple(s):return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',s))).strip()
 def path_title(i):return esc(course[i-1][1])
@@ -63,9 +81,12 @@ for i in days:
     raw=re.sub(r'@quiz\n(.*?)\n@end',quiz,raw,flags=re.S)
     raw=re.sub(r'^@lab (\d+)',r'<div data-lab="\1"></div>',raw,flags=re.M)
     raw=re.sub(r'^@check (.*)',lambda m:'<label class="check"><input type="checkbox">'+esc(m[1])+'</label>\n',raw,flags=re.M)
-    content=md(raw).replace("<table",'<div style="overflow-x:auto"><table').replace("</table>", "</table></div>").replace('<p><math display="block"','<p class="math display"><math display="block"')
+    content=illustrated(raw, i).replace("<table",'<div style="overflow-x:auto"><table').replace("</table>", "</table></div>").replace('<p><math display="block"','<p class="math display"><math display="block"')
     toc=re.findall(r'<h2 id="(.*?)">(.*?)</h2>',content)
     search.append([title,link(i),desc,i])
+    intro = content.split('<h2 id="')[0]
+    if intro.strip():
+        search[-1][2] += ' ' + simple(intro)
     for section in re.split(r'<h2 id="',content)[1:]:
         key,heading,body=re.match(r'(.*?)">(.*?)</h2>(.*)',section,re.S).groups()
         search.append([simple(heading),link(i)+'#'+key,simple(re.sub(r'<pre.*?</pre>','',body,flags=re.S)),i])
@@ -101,7 +122,7 @@ for i in days:
     lablist += '</ol>'
 pages[0] = ('Lab index', f'{len(labs)} interactive experiments from {len(days)} chapters. '
             'Each link opens the experiment alongside its Python implementation.', lablist, labtoc)
-contents = md(Path('preface.md').read_text())
+contents = illustrated(Path('preface.md').read_text(), 0)
 last = None
 for j in days:
     group = course[j-1][0]
@@ -121,12 +142,34 @@ search.append(['Field reference','reference.html','Glossary and formulas',-2])
 for section in re.split(r'<h2 id="',ref)[1:]:
     key,heading,body=re.match(r'(.*?)">(.*?)</h2>(.*)',section,re.S).groups()
     search.append([simple(heading),'reference.html#'+key,simple(body),-2])
+
+
+# A reader can open the drawing here or go straight to the argument in the chapter.
+figure_index = ''
+part = None
+for chapter, n, key, markup in sorted(figure_list):
+    group = course[chapter-1][0] if chapter else 'Preface'
+    if group != part:
+        part = group
+        figure_index += f'<h2 id="group-{chapter}">{esc(part)}</h2>'
+    page = link(chapter) if chapter else 'index.html'
+    href = page + '#fig-' + key.replace('_','-')
+    name = drawings[key].title
+    label = f'{chapter}.{n} ' if chapter else ''
+    illustration = markup.replace('href="#fig-', f'href="{page}#fig-')
+    target = f'Chapter {chapter}' if chapter else 'Preface'
+    figure_index += (f'<details class="illustration"><summary>{label}{esc(name)}</summary>'
+                     f'{illustration}<a href="{href}">Read in {target}</a></details>')
+    if chapter:
+        search.append([f'Figure {label}· {name}', href, simple(markup), chapter])
+pages[-3] = ('List of figures', 'Open a drawing to see its caption and follow the link to the explanation.', figure_index, [])
+
 (out/'search.js').write_text('const entries=' + json.dumps(search, ensure_ascii=False))
 
 
 def sidebar(current):
     items = []
-    for number, path, label in [(-1,'index.html','Title and contents'),(0,'labs.html','Lab index'),(-2,'reference.html','Field reference')]:
+    for number, path, label in [(-1,'index.html','Title and contents'),(0,'labs.html','Lab index'),(-3,'figures.html','List of figures'),(-2,'reference.html','Field reference')]:
         active = 'aria-current="page"' if number == current else ''
         items.append(f'<a href="{path}" {active}>{label}</a>')
     last = None
@@ -161,7 +204,7 @@ def arrow(i, step):
 themes = ['Auto', 'Light', 'Rust', 'Coal', 'Navy', 'Ayu']
 choices = ''.join(f'<button data-choice="{theme.lower()}">{theme}</button>' for theme in themes)
 for i, (title, desc, body, toc) in pages.items():
-    outpath = out/(link(i) if i > 0 else {-1:"index.html",0:"labs.html",-2:"reference.html"}[i])
+    outpath = out/(link(i) if i > 0 else {-1:"index.html",0:"labs.html",-3:"figures.html",-2:"reference.html"}[i])
     legacy = ''
     if i == -1:
         fragments = re.findall(r' id="([^"]+)"', pages[1][2])
@@ -211,7 +254,7 @@ try {{
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">{esc(title)}</a></h1>
-<p>{esc(desc)}</p>
+{f'<p>{esc(desc)}</p>' if i <= 0 else ''}
 <article>{section_links(body)}</article>
 <div class="arrows">{arrow(i,-1)}{arrow(i,1)}</div>
 </main>
@@ -225,4 +268,4 @@ latest = link(days[-1])
 <meta http-equiv="refresh" content="0;url={latest}">
 <title>Final chapter · Wireless Engineering</title></head>
 <body><a href="{latest}">Chapter {days[-1]:02} · {path_title(days[-1])}</a></body></html>""")
-print(len(days),'chapters,',len(labs),'labs')
+print(len(days),'chapters,',len(labs),'labs,',len(figure_list),'figures')

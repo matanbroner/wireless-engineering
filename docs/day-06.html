@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,8 +98,10 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">SNR, SINR and interference</a></h1>
-<p>The wanted signal is steady. Why are retransmissions arriving in bursts?</p>
+
 <article><p>A base station receives a phone at −90 dBm against −100 dBm of noise. That gives a signal-to-noise ratio (SNR) of 10 dB. Then a neighboring transmitter starts up and the decoder fails. The phone may still be arriving at exactly −90 dBm. What changed is the power competing with it.</p>
+<p>A receiver input contains a mixture. Some of it comes from the phone whose bits we want, some from other transmitters, and some from random motion in the antenna and electronics. The distinction between noise and interference depends partly on what the receiver knows. A second phone’s signal is useful to the decoder assigned to that phone. To a decoder trying to recover the first transmission, whatever remains of the second phone’s signal acts as interference.</p>
+<p>A power meter sees the whole mixture. If it rises when the neighbor starts up, the power increase can be quite real even as the link gets worse. To predict the result of turning that neighbor off, we have to separate the contributions.</p>
 <h2 id="combine-two-disturbances"><a href="#combine-two-disturbances">Combine two disturbances</a></h2>
 <p>To find the signal-to-interference-plus-noise ratio (SINR), measure the wanted signal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>, interference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> and noise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> on the same frequencies, over the same time and with the same antennas combined. Convert the powers to milliwatts before adding them.</p>
 <p>Divide the top and bottom of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S/(I+N)</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>. Now you have the clean SNR divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>I</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">1+I/N</annotation></semantics></math>. The ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">I/N</annotation></semantics></math> tells you how strong the interference is relative to noise. We’ll call it INR. The penalty in dB is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>I</mi><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}(1+I/N)</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">I/N</annotation></semantics></math> in linear units.</p>
@@ -110,9 +113,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="SINR (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>SINR (dB) at reset = 6.9897. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Interference over noise (dB), y = Clean SNR (dB)
 def measure(x, y):
@@ -120,7 +123,7 @@ def measure(x, y):
 
 x, y = 0, 10
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — SINR (dB) = <strong>6.9897</strong>. At 0 dB INR, interference and noise contribute one unit each. Dividing by two costs 3.01 dB. Follow the curve to the right and each extra dB of interference eventually costs almost a full dB of SINR. On the left, noise dominates.</p>
+<p>At 0 dB INR, interference and noise contribute one unit each. Dividing by two costs 3.01 dB. Follow the curve to the right and each extra dB of interference eventually costs almost a full dB of SINR. On the left, noise dominates.</p>
 <h2 id="price-a-receiver-upgrade"><a href="#price-a-receiver-upgrade">Price a receiver upgrade</a></h2>
 <p>Suppose you’re considering a quieter amplifier. At +10 dB INR, ten units of interference compete with one unit of noise. Even if you could eliminate all noise, the disturbance would only drop from eleven units to ten. Hold the signal and interference steady and divide the old disturbance by the new one to find the gain. This is generous to the amplifier because some noise comes from outside the receiver.</p>
 <p>Would removing 6 dB of noise recover 6 dB of SINR?</p>
@@ -131,9 +134,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="SINR gain (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>SINR gain (dB) at reset = 0.30618. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Noise reduction (dB), y = Original INR (dB)
 def measure(x, y):
@@ -142,9 +145,14 @@ def measure(x, y):
 
 x, y = 6, 10
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — SINR gain (dB) = <strong>0.30618</strong>. Try +10 dB INR, then −20 dB. With the stronger neighbor, even eliminating every bit of noise would leave the signal competing with the neighbor. With the weaker neighbor, most of the 6 dB improvement carries through.</p>
+<p>Try +10 dB INR, then −20 dB. With the stronger neighbor, even eliminating every bit of noise would leave the signal competing with the neighbor. With the weaker neighbor, most of the 6 dB improvement carries through.</p>
 <h2 id="collisions-occupy-time"><a href="#collisions-occupy-time">Collisions occupy time</a></h2>
 <p>A <strong>slot</strong> is a short scheduling interval. Suppose the clean link has 10 dB SNR and the neighbor overlaps our transmission in just one slot out of ten. The logger averages the interference power across all ten slots before it computes the ratio. The decoder has to handle each transmission as it arrives.</p>
+<h3 id="two-recordings-with-the-same-power-budget"><a href="#two-recordings-with-the-same-power-budget">Two recordings with the same power budget</a></h3>
+<p>Give the signal ten units of power and the noise one. Over ten slots let the neighbor spend the equivalent of one unit of power in every slot. With equal slot lengths this fixes its total interference energy. It can use one unit in every slot, or all ten units in a single slot.</p>
+<figure class="plate" id="fig-bursts"><svg role="img" aria-label="Two ten-slot records have the same average disturbance. One has continuous interference and the other a single burst in slot seven." viewBox="0 0 400 256" stroke-linejoin="round" stroke-linecap="round"><text x="12" y="23" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Even interference</text><rect x="14" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="14" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="51" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="51" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="88" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="88" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="125" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="125" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="162" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="162" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="199" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="199" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="236" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="236" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="273" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="273" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="310" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="310" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="347" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="347" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><polyline points="10,83 387,83" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="10,71 387,71" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><text x="14" y="103" fill="currentColor" text-anchor="start" font-size="14">Every slot at 6.99 dB</text><text x="12" y="143" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">One collision in ten slots</text><rect x="14" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="51" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="88" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="125" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="162" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="199" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="236" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="236" y="160" width="33" height="60" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="273" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="310" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="347" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><polyline points="10,226 387,226" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="10,214 387,214" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><text x="14" y="246" fill="currentColor" text-anchor="start" font-size="14">9 slots at 10 dB, one at −0.41 dB</text></svg><figcaption><a href="#fig-bursts">Figure 6.1</a> &ensp;Each column represents a slot. Blue is noise and brown is interference. The dashed line marks the same mean disturbance power in both records. The wanted signal is constant and left out of the bars.</figcaption></figure>
+<p>In the upper record each slot has a ratio of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">10/(1+1)=5</annotation></semantics></math>. In the lower record nine ratios are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">10/1</annotation></semantics></math> and the single affected slot has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">10/11</annotation></semantics></math>. A logger that separately totals signal and disturbance reports <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>/</mi><mn>20</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">100/20=5</annotation></semantics></math> for <strong>both</strong> records.</p>
+<p>Suppose for a moment that the receiver succeeds whenever SINR exceeds 8 dB and fails otherwise. All ten blocks in the first record fail. Nine in the second succeed. Set the threshold to 5 dB and the first record wins. A real decoder has a gradual transition, and one block can span many different conditions. Even this crude example explains why a single average can’t determine which schedule delivers more bytes.</p>
 <p>What does a 10% collision rate do to this summary?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Ratio of means (dB)">
 <h3>Experiment 3. Ratio of means (dB)</h3>
@@ -153,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Ratio of means (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Ratio of means (dB) at reset = 6.9897. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Collision duty (%), y = Collision INR (dB)
 def measure(x, y):
@@ -163,7 +171,7 @@ def measure(x, y):
 
 x, y = 10, 10
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Ratio of means (dB) = <strong>6.9897</strong>. At the default settings, nine slots see 10 dB and the tenth sees about −0.41 dB. None sees the summary value. Match the decoder’s error check (CRC) to the neighbor’s activity in the same slot and physical resource block (PRB) before relating SINR to block error rate (BLER).</p>
+<p>At the default settings, nine slots see 10 dB and the tenth sees about −0.41 dB. None sees the summary value. Match the decoder’s error check (CRC) to the neighbor’s activity in the same slot and physical resource block (PRB) before relating SINR to block error rate (BLER).</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Lower the MCS everywhere?</strong></p>

@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,8 +98,10 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Sensitivity and receiver measurements</a></h1>
-<p>A scanner sees strong reference signals while the modem reports poor quality. Can both be right?</p>
+
 <article><p>A phone reports strong reception, yet its upload keeps failing. Look at what each end measured. The phone may be reporting a known signal from the base station, while the base station is trying to hear the phone in the opposite direction. Even on the same link, two fields labeled dBm can cover very different bandwidths.</p>
+<p>The most useful part of a power reading is often the part missing from the trace. Suppose you read −95 dBm on one screen and −62 dBm on another. If both measured the same signal on the same resources at the same point in the receiver, that 33 dB difference would be alarming. If one measured a reference tone and the other added up a busy band, you might be looking at two perfectly consistent measurements.</p>
+<p>We’ll separate two questions that often get mixed together. How weak a signal could this receiver decode under specified conditions? What did its measurement circuit actually count during this transmission?</p>
 <h2 id="sensitivity-is-conditional"><a href="#sensitivity-is-conditional">Sensitivity is conditional</a></h2>
 <p><strong>Sensitivity</strong> is the weakest signal that meets a stated performance target. At 290 K, a receiver with a noise figure (NF) of 5 dB has an effective input noise density of about −169 dBm/Hz. Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}(B)</annotation></semantics></math> for the bandwidth in hertz, then add the signal-to-noise ratio (SNR) the decoder needs at the target error rate. A formal conformance test also specifies the waveform, the resources assigned and what counts as passing.</p>
 <p>What changes when the decoder tolerates negative SNR?</p>
@@ -109,9 +112,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Sensitivity (dBm)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Sensitivity (dBm) at reset = -96. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Bandwidth (MHz), y = Required SNR (dB)
 def measure(x, y):
@@ -119,10 +122,13 @@ def measure(x, y):
 
 x, y = 10, 3
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Sensitivity (dBm) = <strong>-96</strong>. A negative SNR target means the decoder can work with less signal power than noise power. Lower the required SNR by 3 dB and the receiver can tolerate a signal about half as strong. Doubling the bandwidth raises the noise floor by about the same 3 dB.</p>
+<p>A negative SNR target means the decoder can work with less signal power than noise power. Lower the required SNR by 3 dB and the receiver can tolerate a signal about half as strong. Doubling the bandwidth raises the noise floor by about the same 3 dB.</p>
 <h2 id="read-the-measurement-resource"><a href="#read-the-measurement-resource">Read the measurement resource</a></h2>
 <p>The phone can pick out a known synchronization signal (SS) sent by the base station. Here its reference signal received power (SS-RSRP) is −95 dBm. The received signal strength indicator (RSSI) counts all the power over the specified resources, including traffic, other cells and noise.</p>
 <p>To compute reference signal received quality (SS-RSRQ), multiply the reference power in milliwatts by the number of resource blocks (RBs) measured, then divide by the corresponding NR carrier RSSI in milliwatts. In dB, 20 RBs contribute about 13 dB, so the initial calculation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>95</mn><mo>+</mo><mn>13</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>62</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-95+13-(-62)</annotation></semantics></math>.</p>
+<figure class="plate" id="fig-reference"><svg role="img" aria-label="Two schematic measurements show the same reference contribution and noise. Other signals enlarge the second total." viewBox="0 0 400 223" stroke-linejoin="round" stroke-linecap="round"><text x="18" y="22" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Power in one measurement window</text><rect x="20" y="40" width="70" height="26" fill="var(--links)" fill-opacity="0.68" stroke="var(--links)" stroke-width="1"/><rect x="90" y="40" width="68" height="26" fill="var(--ochre)" fill-opacity="0.54" stroke="var(--ochre)" stroke-width="1"/><rect x="158" y="40" width="32" height="26" fill="var(--quiet)" fill-opacity="0.28" stroke="var(--quiet)" stroke-width="1"/><polyline points="20,71 20,79" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="190,71 190,79" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="20,75 190,75" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="105" y="93" fill="currentColor" text-anchor="middle" font-size="14">Quiet cell</text><rect x="20" y="117" width="70" height="26" fill="var(--links)" fill-opacity="0.68" stroke="var(--links)" stroke-width="1"/><rect x="90" y="117" width="213" height="26" fill="var(--ochre)" fill-opacity="0.54" stroke="var(--ochre)" stroke-width="1"/><rect x="303" y="117" width="32" height="26" fill="var(--quiet)" fill-opacity="0.28" stroke="var(--quiet)" stroke-width="1"/><polyline points="20,148 20,156" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="335,148 335,156" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="20,152 335,152" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="177.5" y="170" fill="currentColor" text-anchor="middle" font-size="14">Busy cell</text><rect x="18" y="197" width="14" height="14" fill="var(--links)" fill-opacity="0.68" stroke="var(--links)" stroke-width="1"/><text x="40" y="209" fill="var(--links)" text-anchor="start" font-size="14">Reference</text><rect x="147" y="197" width="14" height="14" fill="var(--ochre)" fill-opacity="0.54" stroke="var(--ochre)" stroke-width="1"/><text x="169" y="209" fill="var(--ochre)" text-anchor="start" font-size="14">Other signals</text><rect x="308" y="197" width="14" height="14" fill="var(--quiet)" fill-opacity="0.28" stroke="var(--quiet)" stroke-width="1"/><text x="330" y="209" fill="var(--quiet)" text-anchor="start" font-size="14">Noise</text></svg><figcaption><a href="#fig-reference">Figure 7.1</a> &ensp;A schematic power balance in a fixed set of measurement resources. The useful reference contribution stays the same while traffic grows. The full bar represents all the power the receiver counts.</figcaption></figure>
+<p>For the 20-RB example the ratio is about −20 dB. Suppose we switch off some traffic and RSSI falls from −62 to −68 dBm. The reference signal is untouched. Repeating the subtraction gives about −14 dB. The quality reading has improved by 6 dB even though there is no improvement in the path from the base station to the phone.</p>
+<p>There’s a subtle point about the factor of twenty. The numerator uses the defined measurement width to scale the reference reading. You can’t use that factor to reconstruct the transmitted data power from the reference alone. Different positions in the grid can carry different signals and different amounts of power. To interpret a logged ratio, find the particular symbols and bandwidth the receiver used in the denominator.</p>
 <p>Does rising RSSI imply a better connection?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="RSRQ (dB)">
 <h3>Experiment 2. RSRQ (dB)</h3>
@@ -131,9 +137,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="RSRQ (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>RSRQ (dB) at reset = -19.99. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = RSSI (dBm), y = Measurement width (RB)
 def measure(x, y):
@@ -141,7 +147,7 @@ def measure(x, y):
 
 x, y = -62, 20
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — RSRQ (dB) = <strong>-19.99</strong>. Keep the reference signal fixed and turn up RSSI. The quality ratio falls because the extra power goes into its denominator. On a real link, widening the measurement usually increases RSSI too. Neither reading tells you directly how well the base station hears the uplink over interference and noise.</p>
+<p>Keep the reference signal fixed and turn up RSSI. The quality ratio falls because the extra power goes into its denominator. On a real link, widening the measurement usually increases RSSI too. Neither reading tells you directly how well the base station hears the uplink over interference and noise.</p>
 <h2 id="audit-the-average"><a href="#audit-the-average">Audit the average</a></h2>
 <p>Suppose a logger spends half its time at −100 dBm and half at −80 dBm. Averaging those readings gives −90 dBm. This corresponds to the geometric mean of the two powers. An energy meter gives each milliwatt equal weight over equal time intervals. To mimic it, convert the readings to milliwatts before averaging. The plot shows how far apart the two methods land.</p>
 <p>How far apart are they for a 20 dB burst half the time?</p>
@@ -152,9 +158,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Difference (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Difference (dB) at reset = 7.0329. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Burst contrast (dB), y = Burst share (%)
 def measure(x, y):
@@ -163,7 +169,8 @@ def measure(x, y):
 
 x, y = 20, 50
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Difference (dB) = <strong>7.0329</strong>. With equal time at both levels, the dBm average sits halfway between the two readings. But the louder interval contributes a hundred times as much energy. Move the contrast to zero and the two averages agree.</p>
+<p>With equal time at both levels, the dBm average sits halfway between the two readings. But the louder interval contributes a hundred times as much energy. Move the contrast to zero and the two averages agree.</p>
+<p>A quick cross-check is to repeat the calculation on a constant tone. The two averages must agree there. Then let the source alternate between the two levels for unequal times. If a trace averages one number per callback and callbacks cover different lengths of time, even an average in milliwatts can be wrong. Weight each interval by its duration before dividing by the total observed time.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Is this a calibration bug?</strong></p>

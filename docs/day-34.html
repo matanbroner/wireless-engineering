@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,9 +98,15 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Following a low Earth orbit pass</a></h1>
-<p>When the range shrinks fastest, is the satellite also highest in the sky?</p>
+
 <article><p>When a satellite passes overhead, it’s closest to the phone and the signal has the least distance to travel. That sounds like the easiest part of the pass. Now consider how quickly the antenna has to turn to keep pointing at it.</p>
 <p><a href="day-04.html">Chapter 4</a> looked at a few positions along a pass. Here we’ll follow the motion near the middle by pretending the satellite flies in a straight line at constant altitude. Time zero is the closest approach. This local model leaves out Earth’s curvature and rotation, along with orbital acceleration, so we can isolate how quickly the distance and angle change.</p>
+<figure class="plate" id="fig-pass-track"><svg role="img" aria-label="Three positions of a satellite moving at 7.5 km/s on a level track. The ranges sixty seconds either side of closest approach are identical." viewBox="0 0 400 268" stroke-linejoin="round" stroke-linecap="round"><text x="200" y="18" fill="var(--quiet)" text-anchor="middle" font-size="14">Direction of travel</text><polyline points="21,40 379,40" fill="none" stroke="var(--quiet)" stroke-width="1.3"/><polyline points="371.83,43.55 371,40 371.83,36.45 379,40" fill="var(--quiet)" stroke="none" stroke-width="0"/><polyline points="200,232 50,49" fill="none" stroke="var(--links)" stroke-width="1.7"/><circle cx="50" cy="49" r="4" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="35" y="72" fill="currentColor" text-anchor="middle" font-size="14">−60 s</text><polyline points="200,232 200,49" fill="none" stroke="var(--ochre)" stroke-width="1.7"/><circle cx="200" cy="49" r="4" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="221" y="72" fill="currentColor" text-anchor="middle" font-size="14">0 s</text><polyline points="200,232 350,49" fill="none" stroke="var(--links)" stroke-width="1.7"/><circle cx="350" cy="49" r="4" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="371" y="72" fill="currentColor" text-anchor="middle" font-size="14">+60 s</text><polyline points="50,50 50,232" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="350,50 350,232" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><text x="75" y="162" fill="var(--links)" text-anchor="middle" font-size="14">Closing</text><text x="315" y="162" fill="var(--links)" text-anchor="middle" font-size="14">Receding</text><text x="210" y="112" fill="var(--ochre)" text-anchor="start" font-size="14">550 km</text><circle cx="200" cy="232" r="4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><text x="200" y="258" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">Phone</text></svg><figcaption><a href="#fig-pass-track">Figure 34.1</a> &ensp;The satellite moves 450 km along the track in each minute. At equal times before and after the overhead crossing, the two sloping paths have the same length. Their lengths are changing in opposite directions.</figcaption></figure>
+<h3 id="range-and-speed-along-the-line-of-sight"><a href="#range-and-speed-along-the-line-of-sight">Range and speed along the line of sight</a></h3>
+<p>One minute before the satellite is overhead, a phone sees a slant range of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>550</mn><mn>2</mn></msup><mo>+</mo><msup><mn>450</mn><mn>2</mn></msup></mrow></msqrt><mo>≃</mo><mn>711</mn></mrow><annotation encoding="application/x-tex">\sqrt{550^2+450^2}\simeq711</annotation></semantics></math> km. In the following minute that range falls to 550 km. The satellite covers 450 km while the radio path shortens by only about 161 km. Using the full orbital speed in a Doppler calculation would badly overestimate the frequency shift.</p>
+<p>You can get the instantaneous closing speed without calculus. Draw an arrow of length 7.5 km/s along the horizontal track and project it onto the sloping line to the phone. The ratio of the horizontal side of the triangle to its hypotenuse tells you what fraction to keep. At the one-minute mark that gives</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.5</mn><mfrac><mn>450</mn><mn>711</mn></mfrac><mo>≃</mo><mn>4.75</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">7.5\frac{450}{711}\simeq4.75\ \mathrm{km/s}.</annotation></semantics></math></p>
+<p>At 2 GHz the wavelength is about 0.15 m. The predicted shift is therefore about +31.7 kHz on approach and −31.7 kHz on departure. The two positions have equal ideal received power. A loop that applies the same signed correction to both will be badly wrong on one side of the pass.</p>
 <h2 id="track-distance"><a href="#track-distance">Track distance</a></h2>
 <p>Draw a right triangle. The vertical side is altitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>. The horizontal side is the distance the satellite travels at 7.5 km/s in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> seconds. The long side is the direct distance from phone to satellite, or slant range. The Python function <code>hypot</code> computes it from the two shorter sides. Compare equal times before and after closest approach.</p>
 <p>Does the range have a sharp corner at zero?</p>
@@ -110,9 +117,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Slant range (km)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Slant range (km) at reset = 710.63. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Time from closest (s), y = Altitude (km)
 def measure(x, y):
@@ -120,7 +127,7 @@ def measure(x, y):
 
 x, y = 60, 550
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Slant range (km) = <strong>710.63</strong>. The minimum is smooth. Equal ranges imply equal free-space loss at fixed frequency, but antenna pointing, blockage and traffic can differ on the two sides.</p>
+<p>The minimum is smooth. Equal ranges imply equal free-space loss at fixed frequency, but antenna pointing, blockage and traffic can differ on the two sides.</p>
 <h2 id="differentiate-the-path"><a href="#differentiate-the-path">Differentiate the path</a></h2>
 <p>To estimate closing speed from a trace, subtract the new range from the old one and divide by the elapsed time. A shrinking range gives a positive speed. The code uses the instantaneous version of that calculation, the negative derivative of range. For the 2 GHz link between satellite and phone, divide closing speed by wavelength to get the <a href="day-24.html">Doppler shift</a>. Keep the sign so you can tell approach from departure.</p>
 <p>What happens to frequency offset while the signal is strongest in the ideal budget?</p>
@@ -131,9 +138,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Doppler (kHz)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Doppler (kHz) at reset = 31.684. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Time from closest (s), y = Altitude (km)
 def measure(x, y):
@@ -142,9 +149,10 @@ def measure(x, y):
 
 x, y = -60, 550
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Doppler (kHz) = <strong>31.684</strong>. The shift crosses zero at closest approach, exactly where it changes fastest in this model. A receiver might need almost no correction at that instant and still need to update it very soon.</p>
+<p>The shift crosses zero at closest approach, exactly where it changes fastest in this model. A receiver might need almost no correction at that instant and still need to update it very soon.</p>
 <h2 id="track-pointing-rate"><a href="#track-pointing-rate">Track pointing rate</a></h2>
 <p>How fast must the antenna turn? Divide horizontal displacement by altitude and take the arctangent to find the angle from vertical. The code calculates how quickly that angle changes, in degrees per second. Divide the pointing error you can tolerate by this rate to estimate how long you can wait between steering updates.</p>
+<p>Near the overhead crossing, a displacement of 750 m in 100 ms makes an angle of approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.75</mn><mi>/</mi><mn>550</mn></mrow><annotation encoding="application/x-tex">0.75/550</annotation></semantics></math> radians, or 0.078°. This small-angle approximation works because the horizontal displacement is tiny compared with the altitude. Compare the result with the pointing allowance from <a href="day-27.html#track-a-moving-target">Chapter 27</a>. A narrow beam may already have spent some of that allowance on an initial pointing error.</p>
 <p>Where is angular tracking hardest?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Angular rate (degrees/s)">
 <h3>Experiment 3. Angular rate (degrees/s)</h3>
@@ -153,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Angular rate (degrees/s)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Angular rate (degrees/s) at reset = 0.78131. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Time from closest (s), y = Altitude (km)
 def measure(x, y):
@@ -163,7 +171,7 @@ def measure(x, y):
 
 x, y = 0, 550
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Angular rate (degrees/s) = <strong>0.78131</strong>. Directly overhead, the angular rate is highest and the distance is shortest. That’s when a strong link can give the steering system the least time to respond. For an operational estimate, calculate the orbit over time and use the actual coordinate system of the beam.</p>
+<p>Directly overhead, the angular rate is highest and the distance is shortest. That’s when a strong link can give the steering system the least time to respond. For an operational estimate, calculate the orbit over time and use the actual coordinate system of the beam.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Why do failures cluster near the best budget?</strong></p>

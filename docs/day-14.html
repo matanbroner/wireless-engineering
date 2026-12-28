@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,9 +98,13 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Coding, redundancy and rate matching</a></h1>
-<p>How can the same transport block fit into grants of different sizes?</p>
+
 <article><p>If a transmitter sends three copies of each bit, only 000 and 111 are valid. Read 101 and you know something went wrong. You can even guess which bit changed. Spotting an invalid pattern is <em>error detection</em>. Using the extra information to recover the original bit is <em>forward error correction</em>.</p>
 <p>The shared data channels in 5G New Radio (NR) use low-density parity-check (LDPC) codes. They can split a block into smaller pieces (segmentation) and select which encoded bits fit the grant (rate matching). We’ll use a much smaller code so you can count the errors by hand.</p>
+<h3 id="what-a-parity-check-can-tell-you"><a href="#what-a-parity-check-can-tell-you">What a parity check can tell you</a></h3>
+<p>Repetition is easy to analyze, but we can protect several bits with one check. Take three data bits and append a fourth that makes the total number of ones even. For data 101 we send 1010. If the receiver reads 1110, it sees three ones and knows the constraint has failed.</p>
+<p>Which bit should it change? Flipping <strong>any</strong> one position restores even parity. If the second position barely favored one and the other three were nearly certain, the <a href="day-13.html">soft evidence</a> would favor changing the second bit. With only hard decisions and no further checks we have no reason to prefer that correction. Two flipped bits could even pass the check silently.</p>
+<p>An LDPC code arranges many overlapping checks. Each check involves a relatively small subset of the coded bits, which is the sense in which the parity checks are sparse. A decoder can use the other bits in a check to update its confidence about one bit and carry that evidence into other checks. This explains the value of a new parity observation when a retransmission comes in.</p>
 <h2 id="vote-on-three-copies"><a href="#vote-on-three-copies">Vote on three copies</a></h2>
 <p>Each copy has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> of flipping. A majority vote fails if two or three copies flip. If errors are independent, there are three ways to get exactly two flips, each with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p^2(1-p)</annotation></semantics></math>. All three flip with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>3</mn></msup><annotation encoding="application/x-tex">p^3</annotation></semantics></math>. Now suppose the signal occasionally fades for long enough to cover all three transmissions. For that share of groups, a single flip affects every copy.</p>
 <p>What happens if the fades cover every copy?</p>
@@ -110,9 +115,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Decoded error (%)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Decoded error (%) at reset = 2.8. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Bit error (%), y = Common-event share (%)
 def measure(x, y):
@@ -122,7 +127,7 @@ def measure(x, y):
 
 x, y = 10, 0
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Decoded error (%) = <strong>2.8</strong>. With independent errors and small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, halving the error probability cuts voting failures roughly fourfold. When all three copies flip together, the vote can’t help. Remember that the comparison uses three transmissions at the original quality for each bit.</p>
+<p>With independent errors and small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, halving the error probability cuts voting failures roughly fourfold. When all three copies flip together, the vote can’t help. Remember that the comparison uses three transmissions at the original quality for each bit.</p>
 <h2 id="count-the-redundancy"><a href="#count-the-redundancy">Count the redundancy</a></h2>
 <p>Start with 1,000 useful bits. If you send 2,000 coded bits, the payload takes up half the available positions. Now add 24 bits for an error check, such as a cyclic redundancy check (CRC). The encoder has to protect 1,024 bits in the same space. The plot shows that second fraction, the number of input bits per transmitted position.</p>
 <p>Can adding more positions weaken protection at fixed input size?</p>
@@ -133,9 +138,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Input bits per position"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Input bits per position at reset = 0.512. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Coded positions, y = Overhead (bits)
 def measure(x, y):
@@ -143,9 +148,11 @@ def measure(x, y):
 
 x, y = 2000, 24
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Input bits per position = <strong>0.512</strong>. If the ratio exceeds one, there are more independent input bits than places to send them. This simple mapping can’t preserve every possible input. A real radio also has rules for selecting the number of bits in a scheduled block (transport block size, or TBS) and adding a CRC to individual code blocks.</p>
+<p>If the ratio exceeds one, there are more independent input bits than places to send them. This simple mapping can’t preserve every possible input. A real radio also has rules for selecting the number of bits in a scheduled block (transport block size, or TBS) and adding a CRC to individual code blocks.</p>
 <h2 id="trace-a-circular-buffer"><a href="#trace-a-circular-buffer">Trace a circular buffer</a></h2>
 <p>Imagine writing the full output of the encoder (the <em>mother code</em>) around a ring of 100 positions numbered 0 through 99. Send a window starting at zero. For the next transmission, move the start and send the same number of positions, wrapping from 99 back to zero. Count each position once, however often it appeared. Real rate matching defines the starting points and skips unused filler positions.</p>
+<figure class="plate" id="fig-parity"><svg role="img" aria-label="A ten-position code sent six positions at a time. The second window starts at four, repeating positions four and five and filling four new positions." viewBox="0 0 400 242" stroke-linejoin="round" stroke-linecap="round"><text x="16" y="24" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Code positions</text><text x="113" y="51" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="141" y="51" fill="currentColor" text-anchor="middle" font-size="14">1</text><text x="169" y="51" fill="currentColor" text-anchor="middle" font-size="14">2</text><text x="197" y="51" fill="currentColor" text-anchor="middle" font-size="14">3</text><text x="225" y="51" fill="currentColor" text-anchor="middle" font-size="14">4</text><text x="253" y="51" fill="currentColor" text-anchor="middle" font-size="14">5</text><text x="281" y="51" fill="currentColor" text-anchor="middle" font-size="14">6</text><text x="309" y="51" fill="currentColor" text-anchor="middle" font-size="14">7</text><text x="337" y="51" fill="currentColor" text-anchor="middle" font-size="14">8</text><text x="365" y="51" fill="currentColor" text-anchor="middle" font-size="14">9</text><text x="90" y="86" fill="currentColor" text-anchor="end" font-size="14">First send</text><rect x="99" y="65" width="26" height="32" fill="var(--links)" fill-opacity="0.16" stroke="var(--links)" stroke-width="1"/><rect x="127" y="65" width="26" height="32" fill="var(--links)" fill-opacity="0.16" stroke="var(--links)" stroke-width="1"/><rect x="155" y="65" width="26" height="32" fill="var(--links)" fill-opacity="0.16" stroke="var(--links)" stroke-width="1"/><rect x="183" y="65" width="26" height="32" fill="var(--links)" fill-opacity="0.16" stroke="var(--links)" stroke-width="1"/><rect x="211" y="65" width="26" height="32" fill="var(--links)" fill-opacity="0.16" stroke="var(--links)" stroke-width="1"/><rect x="239" y="65" width="26" height="32" fill="var(--links)" fill-opacity="0.16" stroke="var(--links)" stroke-width="1"/><rect x="267" y="65" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><rect x="295" y="65" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><rect x="323" y="65" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><rect x="351" y="65" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><text x="90" y="138" fill="currentColor" text-anchor="end" font-size="14">Retry</text><rect x="99" y="117" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><rect x="127" y="117" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><rect x="155" y="117" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><rect x="183" y="117" width="26" height="32" fill="var(--table)" fill-opacity="0.04" stroke="var(--table)" stroke-width="1"/><rect x="211" y="117" width="26" height="32" fill="var(--ochre)" fill-opacity="0.16" stroke="var(--ochre)" stroke-width="1"/><rect x="239" y="117" width="26" height="32" fill="var(--ochre)" fill-opacity="0.16" stroke="var(--ochre)" stroke-width="1"/><rect x="267" y="117" width="26" height="32" fill="var(--ochre)" fill-opacity="0.16" stroke="var(--ochre)" stroke-width="1"/><rect x="295" y="117" width="26" height="32" fill="var(--ochre)" fill-opacity="0.16" stroke="var(--ochre)" stroke-width="1"/><rect x="323" y="117" width="26" height="32" fill="var(--ochre)" fill-opacity="0.16" stroke="var(--ochre)" stroke-width="1"/><rect x="351" y="117" width="26" height="32" fill="var(--ochre)" fill-opacity="0.16" stroke="var(--ochre)" stroke-width="1"/><text x="90" y="190" fill="currentColor" text-anchor="end" font-size="14">Seen</text><rect x="99" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="112" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="127" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="140" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="155" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="168" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="183" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="196" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="211" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="224" y="190" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">2</text><rect x="239" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="252" y="190" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">2</text><rect x="267" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="280" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="295" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="308" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="323" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="336" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="351" y="169" width="26" height="32" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1"/><text x="364" y="190" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">1</text><polyline points="211,207 211,215" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="265,207 265,215" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="211,211 265,211" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><text x="238" y="231" fill="var(--ochre)" text-anchor="middle" font-size="14">Two repeats</text></svg><figcaption><a href="#fig-parity">Figure 14.1</a> &ensp;A smaller ring unrolled into ten positions. Each send has six positions. The bottom row counts the observations the decoder can use at each position after the retry.</figcaption></figure>
+<p>If both windows began at zero, positions 0 through 5 would each have two readings and the last four would have none. Starting the retry at 4 produces the pattern in the drawing. The two choices consume the same airtime and give the decoder different kinds of evidence. The receiver must map each incoming value back to its original code position before combining. Otherwise a reliable reading of one bit can overwhelm the correct reading of a different bit.</p>
 <p>Will moving the start always uncover more parity?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Distinct positions">
 <h3>Experiment 3. Distinct positions</h3>
@@ -154,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Distinct positions"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Distinct positions at reset = 100. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Second start, y = Positions per send
 def measure(x, y):
@@ -164,7 +171,7 @@ def measure(x, y):
 
 x, y = 40, 60
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Distinct positions = <strong>100</strong>. A second look at a familiar position can improve confidence when the decoder combines both readings. A new parity bit gives it another constraint to check. Both cost a transmitted bit, so the total number of bits sent can hide the difference.</p>
+<p>A second look at a familiar position can improve confidence when the decoder combines both readings. A new parity bit gives it another constraint to check. Both cost a transmitted bit, so the total number of bits sent can hide the difference.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Should a retransmission contain the identical physical bits?</strong></p>

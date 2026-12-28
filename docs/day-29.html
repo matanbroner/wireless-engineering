@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,9 +98,14 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Uplink power control</a></h1>
-<p>Two phones get twice the bandwidth. Why does only one lose 3 dB per resource block?</p>
+
 <article><p>A phone gets twice as much spectrum for an upload. Should its transmit power rise by 3 dB or stay flat? In a trace of the physical uplink shared channel (PUSCH), look for two different numbers. One is the power the calculation calls for. The other is the maximum the phone may use.</p>
 <p>Our simplified 5G New Radio (NR) calculation starts with a baseline. It adjusts for bandwidth, compensates for a fraction of the power lost along the path and accounts for how the data is encoded. The base station can also send commands based on earlier measurements. That last adjustment closes the feedback loop.</p>
+<h3 id="following-one-phone-through-four-grants"><a href="#following-one-phone-through-four-grants">Following one phone through four grants</a></h3>
+<p>Suppose nothing moves during four consecutive grants. The receiver asks for enough power to put 13 dBm on each resource block (RB) at the transmitter. The phone can supply up to 23 dBm in total. Imagine logging both the answer to the power-control calculation and the power the phone actually sends.</p>
+<figure class="plate" id="fig-cap"><svg role="img" aria-label="For five, ten, twenty and forty resource blocks requested power rises by 3 dB per step. Actual total levels off at 23 dBm and per-block power then falls." viewBox="0 0 400 255" stroke-linejoin="round" stroke-linecap="round"><text x="18" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Power (dBm)</text><text x="37" y="196" fill="var(--quiet)" text-anchor="end" font-size="14">7</text><polyline points="47,191 377,191" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="178" fill="var(--quiet)" text-anchor="end" font-size="14">10</text><polyline points="47,173 377,173" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="160" fill="var(--quiet)" text-anchor="end" font-size="14">13</text><polyline points="47,155 377,155" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="136" fill="var(--quiet)" text-anchor="end" font-size="14">17</text><polyline points="47,131 377,131" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="118" fill="var(--quiet)" text-anchor="end" font-size="14">20</text><polyline points="47,113 377,113" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="100" fill="var(--quiet)" text-anchor="end" font-size="14">23</text><polyline points="47,95 377,95" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="82" fill="var(--quiet)" text-anchor="end" font-size="14">26</text><polyline points="47,77 377,77" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="64" fill="var(--quiet)" text-anchor="end" font-size="14">29</text><polyline points="47,59 377,59" fill="none" stroke="var(--table)" stroke-width="0.8"/><polyline points="73,113 167,95 261,77 355,59" fill="none" stroke="var(--quiet)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="73" cy="113" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="167" cy="95" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="261" cy="77" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="355" cy="59" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><polyline points="73,113 167,95 261,95 355,95" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="73" cy="113" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="167" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="261" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="355" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="73,155 167,155 261,173 355,191" fill="none" stroke="var(--ochre)" stroke-width="2"/><circle cx="73" cy="155" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="167" cy="155" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="261" cy="173" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="355" cy="191" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="73" y="220" fill="currentColor" text-anchor="middle" font-size="14">5</text><text x="167" y="220" fill="currentColor" text-anchor="middle" font-size="14">10</text><text x="261" y="220" fill="currentColor" text-anchor="middle" font-size="14">20</text><text x="355" y="220" fill="currentColor" text-anchor="middle" font-size="14">40</text><text x="233" y="49" fill="var(--quiet)" text-anchor="middle" font-size="14">Request</text><text x="303" y="112" fill="var(--links)" text-anchor="middle" font-size="14">Total sent</text><text x="189" y="191" fill="var(--ochre)" text-anchor="middle" font-size="14">Per RB</text><text x="200" y="244" fill="var(--quiet)" text-anchor="middle" font-size="14">Grant width (RBs)</text></svg><figcaption><a href="#fig-cap">Figure 29.1</a> &ensp;Each step doubles the grant width. The dashed line continues the request beyond the power limit. After ten blocks, each additional 3 dB of requested total power shows up as a 3 dB loss per block.</figcaption></figure>
+<p>Read the first two points in milliwatts. At about 20 mW per block, five blocks require 100 mW and ten require 200 mW. Doubling the width has doubled the total power. A receiver looking at one block should see almost no change. On the third grant the phone would need 400 mW. It has only 200, so the receiver now sees half the original power in each block.</p>
+<p>This gives you two independent tests for the same limit. In the transmitter trace look for a bend in the total power curve. In the receiver trace look for the opposite bend in power per block at the <strong>same width</strong>. If the transmitter still raises total power while the receiver loses power per block, check where the new blocks landed in frequency. Some may lie in a <a href="day-23.html#move-across-the-band">channel notch</a>.</p>
 <h2 id="locate-the-knee"><a href="#locate-the-knee">Locate the knee</a></h2>
 <p>At 15 kHz tone spacing, roll everything except bandwidth into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, the power requested for one resource block (RB). Holding power per RB steady across <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> blocks takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> times as many milliwatts, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mi>M</mi></mrow><annotation encoding="application/x-tex">b+10\log_{10}M</annotation></semantics></math> dBm in total. Limit that total to 23 dBm, then divide the available milliwatts evenly among the blocks.</p>
 <p>Where does the per-RB curve start to fall with b=13 dBm?</p>
@@ -110,9 +116,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Actual per RB (dBm)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Actual per RB (dBm) at reset = 9.9897. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Grant (RB), y = One-RB target (dBm)
 def measure(x, y):
@@ -121,7 +127,7 @@ def measure(x, y):
 
 x, y = 20, 13
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Actual per RB (dBm) = <strong>9.9897</strong>. The phone can hold 13 dBm per RB through ten RBs. Beyond that point a wider grant spreads the same 23 dBm more thinly. Change the maximum power and the bend in the curve moves.</p>
+<p>The phone can hold 13 dBm per RB through ten RBs. Beyond that point a wider grant spreads the same 23 dBm more thinly. Change the maximum power and the bend in the curve moves.</p>
 <h2 id="compensate-path-loss"><a href="#compensate-path-loss">Compensate path loss</a></h2>
 <p>Keep the grant fixed and set the request to 10 dBm when the path loses 100 dB. The compensation factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> tells the phone how much of any extra loss to make up. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\alpha=0.8</annotation></semantics></math>, an extra 10 dB of loss adds 8 dB to the request. The path still takes away the full 10 dB. We assume the phone can infer that loss from the reverse direction and both antennas have unity gain.</p>
 <p>Can full compensation preserve received power indefinitely?</p>
@@ -132,9 +138,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Received total (dBm)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Received total (dBm) at reset = -93. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Path loss (dB), y = Compensation factor
 def measure(x, y):
@@ -142,9 +148,11 @@ def measure(x, y):
 
 x, y = 115, 0.8
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Received total (dBm) = <strong>-93</strong>. Before the phone reaches its limit, each extra dB of loss costs the receiver <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math> dB. Once the phone reaches its limit, the receiver loses the full decibel regardless of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>. Letting the phone compensate only part of the loss can reduce interference in neighboring cells.</p>
+<p>Before the phone reaches its limit, each extra dB of loss costs the receiver <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math> dB. Once the phone reaches its limit, the receiver loses the full decibel regardless of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>. Letting the phone compensate only part of the loss can reduce interference in neighboring cells.</p>
 <h2 id="compare-numerologies"><a href="#compare-numerologies">Compare numerologies</a></h2>
 <p>The numerology index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> sets the tone spacing. Each step doubles the spacing and therefore the width of each RB. The NR bandwidth term accounts for that with a factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>μ</mi></msup><annotation encoding="application/x-tex">2^\mu</annotation></semantics></math>. Keep the baseline, corrections and path loss at a combined 10 dBm before adding the bandwidth term. Compare ten RBs at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu=0</annotation></semantics></math> with five at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu=1</annotation></semantics></math>.</p>
+<p>A trace that logs the RB count but drops the spacing can be misleading. Changing from ten blocks at 15 kHz to five at 30 kHz leaves the occupied bandwidth at 1.8 MHz. A width correction based only on the count would falsely remove 3 dB. For a fixed reference density, compare <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><msup><mn>2</mn><mi>μ</mi></msup></mrow><annotation encoding="application/x-tex">M2^\mu</annotation></semantics></math> across the grants.</p>
+<p>For an implementation, <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf">TS 38.213, `7.1</a> is the place to map these terms to the actual PUSCH power procedure. Our one-block baseline folds together quantities that a modem can select separately. A match to this curve checks the width dependence, not the entire procedure.</p>
 <p>Which pair requests equal power before limiting?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Requested total (dBm)">
 <h3>Experiment 3. Requested total (dBm)</h3>
@@ -153,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Requested total (dBm)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Requested total (dBm) at reset = 20. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Grant (RB), y = Numerology index
 def measure(x, y):
@@ -163,7 +171,7 @@ def measure(x, y):
 
 x, y = 10, 0
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Requested total (dBm) = <strong>20</strong>. Equal occupied width gives equal terms in this controlled comparison. Real parameter sets, reference signals and concurrent transmissions can change the result. LTE has its own procedure.</p>
+<p>Equal occupied width gives equal terms in this controlled comparison. Real parameter sets, reference signals and concurrent transmissions can change the result. LTE has its own procedure.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>TPC commands keep asking for more power. Is firmware ignoring them?</strong></p>

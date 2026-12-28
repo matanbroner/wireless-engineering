@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,9 +98,14 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Case study — clean RSSI, bad symbols</a></h1>
-<p>A high-power uplink fails on large bursts while the power counter looks normal.</p>
+
 <article><p>A transmitter works well at low traffic rates. Under load, the received points spread farther from their intended positions on the I/Q plot, and more power appears in the neighboring channel. In this simulated capture, either end could be distorting the signal. The transmitter’s amplifier might be running out of gain on peaks, or the receiver might be clipping them. A drifting phase reference could also spread the points.</p>
 <p>Where would you lower the power first? A change before the transmitter’s amplifier affects both ends. A change after it leaves the transmitted waveform intact and gives you a way to test the receiver separately.</p>
+<figure class="plate" id="fig-bench"><svg role="img" aria-label="A transmitter feeds an attenuator and a fixed-gain receiver. Probe A is before the attenuator and probe B is after it." viewBox="0 0 400 196" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="96" width="106" height="57" fill="var(--links)" fill-opacity="0.07" stroke="var(--links)" stroke-width="1"/><text x="67" y="118" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">Transmitter</text><text x="67" y="139" fill="currentColor" text-anchor="middle" font-size="14">Drive</text><rect x="147" y="96" width="106" height="57" fill="var(--ochre)" fill-opacity="0.07" stroke="var(--ochre)" stroke-width="1"/><text x="200" y="118" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">Attenuator</text><text x="200" y="139" fill="currentColor" text-anchor="middle" font-size="14">Loss</text><rect x="280" y="96" width="106" height="57" fill="var(--links)" fill-opacity="0.07" stroke="var(--links)" stroke-width="1"/><text x="333" y="118" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">Receiver</text><text x="333" y="139" fill="currentColor" text-anchor="middle" font-size="14">Fixed gain</text><polyline points="120,124 146,124" fill="none" stroke="currentColor" stroke-width="1.6"/><polyline points="139.73,127.11 139,124 139.73,120.89 146,124" fill="currentColor" stroke="none" stroke-width="0"/><circle cx="133" cy="124" r="2.4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><polyline points="133,124 133,66" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="135.66,71.38 133,72 130.34,71.38 133,66" fill="currentColor" stroke="none" stroke-width="0"/><text x="133" y="50" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">Probe A</text><polyline points="254,124 280,124" fill="none" stroke="currentColor" stroke-width="1.6"/><polyline points="273.73,127.11 273,124 273.73,120.89 280,124" fill="currentColor" stroke="none" stroke-width="0"/><circle cx="267" cy="124" r="2.4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><polyline points="267,124 267,66" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="269.66,71.38 267,72 264.34,71.38 267,66" fill="currentColor" stroke="none" stroke-width="0"/><text x="267" y="50" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">Probe B</text><text x="200" y="21" fill="var(--quiet)" text-anchor="middle" font-size="14">Measure the same burst at two points</text><text x="200" y="185" fill="var(--quiet)" text-anchor="middle" font-size="14">Power flows from left to right</text></svg><figcaption><a href="#fig-bench">Figure 38.1</a> &ensp;The adjustable loss sits downstream of the transmitter. Probe A records what the amplifier actually sent. Probe B records the waveform presented to the receiver. Keep the same time reference for both captures.</figcaption></figure>
+<h3 id="two-ways-to-get-the-same-reading-at-the-receiver"><a href="#two-ways-to-get-the-same-reading-at-the-receiver">Two ways to get the same reading at the receiver</a></h3>
+<p>Suppose the peak at probe B is −10 dBm. Make two new recordings. In the first, leave the transmitter alone and add 6 dB of loss. In the second, restore the original attenuation and turn the transmitter down until probe B again reads −16 dBm. Measure the result at B each time. Near compression, a 6 dB command at the transmitter can produce a different change at its output.</p>
+<p>In both trials the receiver sees the same peak, so an overload caused solely by that peak should ease in both. In the first trial, any distortion generated inside the transmitter arrives scaled down along with the wanted waveform. Its size relative to that waveform is unchanged. Only the second trial gives the transmitter itself more room to reproduce the peaks.</p>
+<p>Compare the shapes after aligning the captures in time and accounting for the known attenuation. Record mean power too. Two waveforms with equal peaks can have different averages, which can change both the noise contribution to EVM and the state of a gain controller. Keep those effects small enough that the comparison has a clear interpretation.</p>
 <h2 id="replay-a-clipped-envelope"><a href="#replay-a-clipped-envelope">Replay a clipped envelope</a></h2>
 <p>Add two tones of different strengths and take 64 samples. Whenever the length of the I/Q arrow exceeds one, shorten it to one without changing its direction. This models a hard limit on the envelope.</p>
 <p>Compare each output with the original driven sample. Error vector magnitude (EVM) divides the root mean square error by the root mean square reference amplitude. We leave any gain error in the measurement, so the result includes the effect of shortened peaks.</p>
@@ -111,9 +117,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Uncorrected EVM (%)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Uncorrected EVM (%) at reset = 24.493. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Drive (amplitude), y = Second tone ratio
 def measure(x, y):
@@ -123,7 +129,7 @@ def measure(x, y):
 
 x, y = 1, 0.5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Uncorrected EVM (%) = <strong>24.493</strong>. Multiply the drive by the sum of one and the tone ratio to find the peak. At the default ratio the peak is 1.5 times the drive, so clipping starts above a drive of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>. Plot EVM against the room left for that peak. A steady signal with the same average power may barely stress the amplifier.</p>
+<p>Multiply the drive by the sum of one and the tone ratio to find the peak. At the default ratio the peak is 1.5 times the drive, so clipping starts above a drive of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>. Plot EVM against the room left for that peak. A steady signal with the same average power may barely stress the amplifier.</p>
 <h2 id="move-the-attenuator"><a href="#move-the-attenuator">Move the attenuator</a></h2>
 <p>Put an attenuator, a component that reduces signal power, between the transmitter and a receiver with fixed gain. Start with a −10 dBm peak at the receiver input. Subtract the added loss from that peak and compare the result with the largest peak the receiver can handle cleanly. A negative margin means the receiver is overloaded.</p>
 <p>Does adding 6 dB of loss remove a 4 dB receiver overload?</p>
@@ -134,9 +140,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Receiver margin (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Receiver margin (dB) at reset = 2. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Added loss (dB), y = Receiver peak limit (dBm)
 def measure(x, y):
@@ -144,7 +150,7 @@ def measure(x, y):
 
 x, y = 6, -14
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Receiver margin (dB) = <strong>2</strong>. The added loss can stop receiver clipping. Any distortion the transmitter already introduced travels through the attenuator with the signal. Keep the signal well above the noise and make sure automatic gain control (AGC) doesn’t turn the receiver gain back up during the test.</p>
+<p>The added loss can stop receiver clipping. Any distortion the transmitter already introduced travels through the attenuator with the signal. Keep the signal well above the noise and make sure automatic gain control (AGC) doesn’t turn the receiver gain back up during the test.</p>
 <h2 id="test-the-phase-hypothesis"><a href="#test-the-phase-hypothesis">Test the phase hypothesis</a></h2>
 <p>Start with a known symbol (a pilot) that gives the receiver a perfect phase reference. Let each following data point rotate a little farther from its intended angle. For the last symbol, draw the intended and measured points on a circle of radius one. The distance between them gives the size of the error.</p>
 <p>Would a mid-burst reference reduce this error?</p>
@@ -155,9 +161,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Final error (%)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Final error (%) at reset = 34.73. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Symbols since pilot, y = Drift (degrees/symbol)
 def measure(x, y):
@@ -165,7 +171,8 @@ def measure(x, y):
 
 x, y = 10, 2
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Final error (%) = <strong>34.73</strong>. In this range the error from drift grows as the last pilot gets farther away. Compression shows up on the largest peaks. Plot error against amplitude and against time since the last pilot, then repeat at a lower transmitter drive.</p>
+<p>In this range the error from drift grows as the last pilot gets farther away. Compression shows up on the largest peaks. Plot error against amplitude and against time since the last pilot, then repeat at a lower transmitter drive.</p>
+<p>One failure can mask another. If adding loss removes some of the errors but the remaining points rotate progressively through each burst, repeat the test with a fresh phase estimate halfway through the burst. A sudden reduction in error at that precise symbol supports the tracking hypothesis. A change confined to the tallest envelope peaks would instead direct attention back to the amplifier or converter.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Where would you put the next probe?</strong></p>

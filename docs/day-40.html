@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -73,7 +74,7 @@ try {
 <a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
 <a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
 <a data-day="40" href="day-40.html" aria-current="page"><b>40.</b> Capstone — simulate a power-limited uplink</a>
-<div class="sections"><a href="#establish-the-physical-limit"><b>40.1.</b> Establish the physical limit</a><a href="#pick-the-format-with-an-explicit-cost"><b>40.2.</b> Pick the format with an explicit cost</a><a href="#run-a-queue-with-harq"><b>40.3.</b> Run a queue with HARQ</a><a href="#at-the-engineering-review"><b>40.4.</b> At the engineering review</a><a href="#check-your-understanding"><b>40.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>40.6.</b> Explain it aloud</a></div></nav>
+<div class="sections"><a href="#establish-the-physical-limit"><b>40.1.</b> Establish the physical limit</a><a href="#pick-the-format-with-an-explicit-cost"><b>40.2.</b> Pick the format with an explicit cost</a><a href="#run-a-queue-with-harq"><b>40.3.</b> Run a queue with HARQ</a><a href="#auditing-a-simulation-run"><b>40.4.</b> Auditing a simulation run</a><a href="#at-the-engineering-review"><b>40.5.</b> At the engineering review</a><a href="#check-your-understanding"><b>40.6.</b> Check your understanding</a><a href="#explain-it-aloud"><b>40.7.</b> Explain it aloud</a></div></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
 <div class="page">
@@ -97,13 +98,14 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Capstone — simulate a power-limited uplink</a></h1>
-<p>How wide a grant would you give a phone that has reached its power limit?</p>
-<article><p>The scheduler has to pick a grant width before it knows whether the phone’s next block will arrive. In the last case we supplied the error rate. Here you’ll follow the decision from the phone’s power request all the way to the bytes still waiting in its queue.</p>
+
+<article><p>The scheduler has to pick a grant width before it knows whether the phone’s next block will arrive. In the last case we supplied the error rate for each grant. Here you’ll follow the decision from the phone’s power request all the way to the bytes still waiting in its queue.</p>
 <p>You can run the simulator on your phone. The error curves are examples we’ve chosen so you can test a scheduling idea. To predict a particular modem’s performance, you’d need measurements from that modem.</p>
 <h2 id="establish-the-physical-limit"><a href="#establish-the-physical-limit">Establish the physical limit</a></h2>
 <p>The phone requests 13 dBm for each resource block (RB). Ten blocks need 23 dBm in total, exactly the phone’s limit. Once you know what the phone can send, subtract 121 dB for the whole path, including both antennas. Divide the received power evenly among the blocks.</p>
 <p>Each RB contains twelve tones spaced 15 kHz apart. That gives 180,000 Hz of noise bandwidth. At 290 K use the rounded thermal density of −174 dBm/Hz and add a 5 dB receiver noise figure (NF). Subtract that block’s noise power from its signal power in dBm to obtain the signal-to-noise ratio (SNR) in dB.</p>
 <p>The last line of the calculation accounts for independent interference. Set the interference-to-noise ratio (INR) to 0 dB and you have as much interference as noise. The plotted signal-to-interference-plus-noise ratio (SINR) includes both.</p>
+<p>You can reproduce the first bend in the simulation with a pocket calculator. At ten RBs the phone has 13 dBm per block and the receiver gets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>−</mo><mn>121</mn><mo>=</mo><mi>−</mi><mn>108</mn></mrow><annotation encoding="application/x-tex">13-121=-108</annotation></semantics></math> dBm per block. Noise in 180 kHz is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>174</mn><mo>+</mo><mn>52.55</mn><mo>+</mo><mn>5</mn><mo>=</mo><mi>−</mi><mn>116.45</mn></mrow><annotation encoding="application/x-tex">-174+52.55+5=-116.45</annotation></semantics></math> dBm. Before accounting for interference the difference is 8.45 dB. At forty blocks, each block loses 6.02 dB. The link is still usable in the model, but the choice of format is about to matter.</p>
 <p>At which width does the SNR begin to fall, and can removing interference restore the lost density?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Per-RB SINR (dB)">
 <h3>Experiment 1. Per-RB SINR (dB)</h3>
@@ -112,9 +114,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Per-RB SINR (dB)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Per-RB SINR (dB) at reset = 2.4223. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Grant (RB), y = INR (dB)
 def measure(x, y):
@@ -126,7 +128,7 @@ def measure(x, y):
 
 x, y = 40, -30
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Per-RB SINR (dB) = <strong>2.4223</strong>. The phone hits its limit at ten RBs. With very little interference the receiver sees about 8.44 dB up to that point and 2.42 dB at forty RBs. Set INR to 0 dB and the extra interference costs another 3.01 dB. Narrowing the grant can recover lost signal density, but the interference remains.</p>
+<p>The phone hits its limit at ten RBs. With very little interference the receiver sees about 8.44 dB up to that point and 2.42 dB at forty RBs. Set INR to 0 dB and the extra interference costs another 3.01 dB. Narrowing the grant can recover lost signal density, but the interference remains.</p>
 <h2 id="pick-the-format-with-an-explicit-cost"><a href="#pick-the-format-with-an-explicit-cost">Pick the format with an explicit cost</a></h2>
 <p>Leave interference out for now. Each RB gives you 120 data positions, or resource elements (REs), every millisecond. Format A carries one useful bit per RE, or 15 bytes per RB. Format B carries two bits per RE, or 30 bytes per RB. To decide between them, multiply each payload by its chance of success on the first try.</p>
 <p>Both formats use a smooth S-shaped probability curve, the logistic function in the code, with a 1.5 dB transition scale. Format A fails half the time at 0 dB and B fails half the time at 6 dB. A positive planning margin tells the scheduler to subtract a few dB from its estimate when it picks a format. The simulated receiver still gets the original signal.</p>
@@ -138,9 +140,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Expected first pass (bytes)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Expected first pass (bytes) at reset = 344.43. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Grant (RB), y = Planning margin (dB)
 def measure(x, y):
@@ -151,7 +153,7 @@ def measure(x, y):
 
 x, y = 24, 0
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Expected first pass (bytes) = <strong>344.43</strong>. The margin can change which format the scheduler picks. The receiver still sees the same physical SINR, so the actual delivery calculation uses that value. If other phones can use any RBs left over, divide the delivered bytes by the grant width to compare efficiency.</p>
+<p>The margin can change which format the scheduler picks. The receiver still sees the same physical SINR, so the actual delivery calculation uses that value. If other phones can use any RBs left over, divide the delivered bytes by the grant width to compare efficiency.</p>
 <h2 id="run-a-queue-with-harq"><a href="#run-a-queue-with-harq">Run a queue with HARQ</a></h2>
 <p>Keep the clean link and set the planning margin to zero. Each millisecond a new batch of bytes joins the queue. A block that fails gets one more try in the very next slot. The receiver combines both observations using hybrid automatic repeat request (HARQ), with an ideal gain of 3.01 dB. A second failure discards the block.</p>
 <p>Every attempt takes the full grant, even when the queue is nearly empty. Once bytes go into a block, move them out of the waiting queue. A failed first attempt leaves those bytes in flight. Only a successful decode adds them to delivered bytes. The same random seed lets you replay all 1,000 slots and check that every byte ends up in exactly one place.</p>
@@ -163,9 +165,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Unique goodput (Mbit/s)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Unique goodput (Mbit/s) at reset = 2.3304. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 from random import Random
 
 def simulate(rb, arrivals, seed=42):
@@ -209,7 +211,58 @@ def measure(x, y):
 x, y = 20, 450
 print(measure(x, y))
 print(simulate(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Unique goodput (Mbit/s) = <strong>2.3304</strong>. Two widths can deliver almost everything that arrives and still leave very different waiting times. Open the Python and find the assertion that accounts for every byte. A different random seed can reverse small differences between widths. For a deployment study, repeat with independent seeds, add realistic feedback delays and use measured success curves for each block size and channel.</p>
+<p>Two widths can deliver almost everything that arrives and still leave very different waiting times. Open the Python and find the assertion that accounts for every byte. A different random seed can reverse small differences between widths. For a deployment study, repeat with independent seeds, add realistic feedback delays and use measured success curves for each block size and channel.</p>
+<h2 id="auditing-a-simulation-run"><a href="#auditing-a-simulation-run">Auditing a simulation run</a></h2>
+<p>Return the last experiment to 20 RBs and 450 bytes per millisecond. It chooses format A. At 120 data positions and one bit per position, each RB carries 15 bytes, so even a perfect link could send at most 300 bytes each millisecond. We can predict a backlog before drawing the first random number.</p>
+<figure class="plate" id="fig-ledger"><svg role="img" aria-label="Seed 42 with twenty blocks and 450 arriving bytes per slot. The receiver delivers 291,300 bytes and 158,700 remain queued." viewBox="0 0 400 194" stroke-linejoin="round" stroke-linecap="round"><text x="18" y="19" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Arrivals over 1,000 slots</text><polyline points="18,56 18,64" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="382,56 382,64" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="18,60 382,60" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="200" y="52" fill="currentColor" text-anchor="middle" font-size="14">450,000 bytes</text><rect x="18" y="74" width="235.63" height="49" fill="var(--links)" fill-opacity="0.18" stroke="var(--links)" stroke-width="1"/><rect x="253.63" y="74" width="128.37" height="49" fill="var(--ochre)" fill-opacity="0.18" stroke="var(--ochre)" stroke-width="1"/><text x="135.81" y="103" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">291,300</text><text x="317.81" y="103" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">158,700</text><text x="135.81" y="146" fill="var(--links)" text-anchor="middle" font-size="14">Delivered</text><text x="317.81" y="146" fill="var(--ochre)" text-anchor="middle" font-size="14">Still queued</text><text x="200" y="182" fill="var(--quiet)" text-anchor="middle" font-size="14">Discarded 0     ·     In flight 0</text></svg><figcaption><a href="#fig-ledger">Figure 40.1</a> &ensp;The byte accounting after one second with seed 42. Every admitted byte is in exactly one place. A retry uses airtime but introduces no new bytes.</figcaption></figure>
+<p>There are 1,000 transmission opportunities. The trace records 29 repeats. In this run every repeat succeeds and all blocks are full. Subtracting the repeats leaves 971 opportunities for new blocks. Multiply by 300 and you get 291,300 bytes. The remaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>450</mn><mo>,</mo><mn>000</mn><mo>−</mo><mn>291</mn><mo>,</mo><mn>300</mn><mo>=</mo><mn>158</mn><mo>,</mo><mn>700</mn></mrow><annotation encoding="application/x-tex">450{,}000-291{,}300=158{,}700</annotation></semantics></math> bytes are still waiting. Of that backlog, 150,000 bytes were inevitable at this format and width. The 29 retries account for the remaining 8,700.</p>
+<h3 id="why-a-wider-grant-can-produce-fewer-bytes"><a href="#why-a-wider-grant-can-produce-fewer-bytes">Why a wider grant can produce fewer bytes</a></h3>
+<p>Compare two neighboring points on the same plot, keeping the arrival rate and seed fixed.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measurement over 1,000 slots</th>
+<th style="text-align: right;">16 RBs</th>
+<th style="text-align: right;">18 RBs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Format</td>
+<td style="text-align: right;">B</td>
+<td style="text-align: right;">A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bytes per full block</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;">270</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Retransmissions</td>
+<td style="text-align: right;">303</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Delivered bytes</td>
+<td style="text-align: right;">323,010</td>
+<td style="text-align: right;">263,790</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Discarded bytes</td>
+<td style="text-align: right;">11,520</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Waiting at the end</td>
+<td style="text-align: right;">115,470</td>
+<td style="text-align: right;">186,210</td>
+</tr>
+</tbody>
+</table></div>
+<p>At sixteen blocks the first-attempt calculation still favors two bits per position. At eighteen the lower power density makes it choose one. Increasing the width by one eighth while halving the information per position cuts the full-block payload to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">18/32</annotation></semantics></math> of its previous value. Avoiding most retries cannot make up the lost capacity. In fact, even 1,000 <em>perfect</em> transmissions at the new width could deliver only 270,000 bytes, fewer than the old run actually delivered.</p>
+<p>This is a property of the decision rule in this simulator. The chosen format maximizes expected delivery on the <strong>first attempt</strong>. The queue cares about service over many attempts. To test a different rule, let a full block carry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> bytes. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> for first-attempt failure probability and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> for the conditional failure probability on the repeat. Each new block costs one slot plus another with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. It delivers its payload unless both attempts fail. For a continuously backlogged transmitter the long-run prediction in bytes per slot is</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>+</mo><mi>p</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{L(1-pq)}{1+p}.</annotation></semantics></math></p>
+<p>Compare that quantity for both formats before choosing one. The expression assumes one immediate repeat, a fixed grant and stable success probabilities. A short queue, a deadline or another phone waiting for the same resources changes the objective again. The data needed to choose between those policies are now explicit.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Which change would you ship?</strong></p>

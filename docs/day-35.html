@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,10 +98,14 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Timing advance and long delays</a></h1>
-<p>How can phones hundreds of kilometers apart get their signals to arrive together?</p>
+
 <article><p>A base station needs signals from different phones to arrive in the same receive window. A distant phone can start sending a little earlier to make that happen. The adjustment is called <strong>timing advance</strong>. To work out how early, first ask where the phone got its clock. If it used a signal from the base station, the clock already includes one trip through the air.</p>
 <h2 id="build-a-two-way-timeline"><a href="#build-a-two-way-timeline">Build a two-way timeline</a></h2>
 <p>Mark the instant the base station sends a timing signal as zero. The phone sees it after the distance divided by the speed of light <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Send a reply immediately and it takes another trip to get back. If the paths are equal, the reply arrives about two one-way delays after the original marker. The slider lets you add processing time separately.</p>
+<figure class="plate" id="fig-timing"><svg role="img" aria-label="On symmetric thousand-kilometer paths the phone receives a marker after 3.34 milliseconds. An immediate reply reaches the station after 6.67 milliseconds in total." viewBox="0 0 400 256" stroke-linejoin="round" stroke-linecap="round"><text x="77" y="21" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">Station</text><polyline points="77,36 77,234" fill="none" stroke="var(--quiet)" stroke-width="1.1"/><polyline points="73.45,226.83 77,226 80.55,226.83 77,234" fill="var(--quiet)" stroke="none" stroke-width="0"/><text x="323" y="21" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">Phone</text><polyline points="323,36 323,234" fill="none" stroke="var(--quiet)" stroke-width="1.1"/><polyline points="319.45,226.83 323,226 326.55,226.83 323,234" fill="var(--quiet)" stroke="none" stroke-width="0"/><polyline points="77,53 323,131" fill="none" stroke="var(--links)" stroke-width="2"/><polyline points="315.09,132.22 315.37,128.58 317.24,125.45 323,131" fill="var(--links)" stroke="none" stroke-width="0"/><polyline points="323,131 77,209" fill="none" stroke="var(--ochre)" stroke-width="2"/><polyline points="82.76,203.45 84.63,206.58 84.91,210.22 77,209" fill="var(--ochre)" stroke="none" stroke-width="0"/><text x="12" y="58" fill="currentColor" text-anchor="start" font-size="14">0 ms</text><text x="395" y="136" fill="currentColor" text-anchor="end" font-size="14">3.34 ms</text><text x="8" y="214" fill="currentColor" text-anchor="start" font-size="14">6.67 ms</text><text x="212" y="72" fill="var(--links)" text-anchor="middle" font-size="14">Downlink</text><text x="210" y="202" fill="var(--ochre)" text-anchor="middle" font-size="14">Uplink</text><text x="200" y="244" fill="var(--quiet)" text-anchor="middle" font-size="14">Time runs downward</text></svg><figcaption><a href="#fig-timing">Figure 35.1</a> &ensp;Both vertical lines use the station’s clock. The arrows cross the same 1,000 km path in opposite directions. The phone replies immediately in this example. Each timestamp is rounded separately.</figcaption></figure>
+<p>The return arrow starts at the moment the phone <strong>receives</strong> the marker. If the phone then counts out a fixed number of local clock ticks before sending its data, those ticks add to the two travel times. Synchronizing its local frame counter to the downlink has given it a consistent clock, but the origin of that clock is already late.</p>
+<p>Suppose a second phone is 30 km farther away. The marker reaches it about 100 µs later and its reply takes about 100 µs longer on the way back. If both phones use the same local offset after the marker, their data reaches the station roughly 200 µs apart. Asking the farther phone to start 200 µs earlier relative to its local schedule cancels the difference. In practice the grant must arrive early enough for the phone to prepare the transmission.</p>
+<p>A different timing design could give both transmitters a shared external clock and specify an absolute departure time. In that case only the return path contributes to the arrival difference for simultaneous departures. The factor of two belongs to the timing reference in the drawing. It is worth establishing which clock a timestamp uses before applying it.</p>
 <p>How many milliseconds does a 1,000 km service path contribute before processing?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Return time (ms)">
 <h3>Experiment 1. Return time (ms)</h3>
@@ -109,9 +114,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Return time (ms)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Return time (ms) at reset = 6.6713. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Slant range (km), y = Extra processing (ms)
 def measure(x, y):
@@ -119,9 +124,10 @@ def measure(x, y):
 
 x, y = 1000, 0
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Return time (ms) = <strong>6.6713</strong>. A transparent satellite relays the signal to a ground station. That extra path, the feeder link, can add propagation time too. This calculation covers the geometry alone. A timing command has its own encoding, and a full HARQ retry cycle also involves processing and scheduling.</p>
+<p>A transparent satellite relays the signal to a ground station. That extra path, the feeder link, can add propagation time too. This calculation covers the geometry alone. A timing command has its own encoding, and a full HARQ retry cycle also involves processing and scheduling.</p>
 <h2 id="remove-the-common-term"><a href="#remove-the-common-term">Remove the common term</a></h2>
 <p>Suppose two phones use the same satellite, but one is a kilometer farther away. Subtracting a shared delay from both clocks still leaves that kilometer on each leg. In our symmetric model, divide twice the range difference by the speed of light, then multiply by the sample rate to count how many samples of individual timing adjustment remain.</p>
+<p>At 30.72 million samples per second, one microsecond spans 30.72 sample intervals. A one-kilometer difference in the one-way range changes the round trip by two kilometers, or about 6.67 µs. That is over 200 samples. A log storing range to the nearest kilometer can look steady while the corresponding sample offset moves considerably.</p>
 <p>Is a one-kilometer error negligible at a 30.72 MS/s receiver?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Differential (samples)">
 <h3>Experiment 2. Differential (samples)</h3>
@@ -130,9 +136,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Differential (samples)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Differential (samples) at reset = 204.94. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Range mismatch (km), y = Sample rate (MS/s)
 def measure(x, y):
@@ -140,7 +146,7 @@ def measure(x, y):
 
 x, y = 1, 30.72
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Differential (samples) = <strong>204.94</strong>. Correcting the shared delay leaves both the individual range error and the spread of echoes. Convert the remaining samples to time and compare with the space left in the cyclic prefix (CP), the guard described in <a href="day-20.html">Chapter 20</a>.</p>
+<p>Correcting the shared delay leaves both the individual range error and the spread of echoes. Convert the remaining samples to time and compare with the space left in the cyclic prefix (CP), the guard described in <a href="day-20.html">Chapter 20</a>.</p>
 <h2 id="quantize-a-correction"><a href="#quantize-a-correction">Quantize a correction</a></h2>
 <p>Suppose the phone can shift its transmit time only in fixed steps. The controller asks for a correction in microseconds, which can be positive or negative. Round to the nearest step and subtract what the phone actually applies. The remainder is the timing error from rounding, also called quantization error. This example lets you pick the step independently of any NR command format.</p>
 <p>What bound holds if there is no saturation?</p>
@@ -151,9 +157,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Residual (µs)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Residual (µs) at reset = -0.125. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Desired correction (µs), y = Step (µs)
 def measure(x, y):
@@ -161,7 +167,7 @@ def measure(x, y):
 
 x, y = 1.375, 0.5
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Residual (µs) = <strong>-0.125</strong>. Without saturation, rounding misses by at most half a step. Exactly halfway between two settings, the tie rule determines the sign. An incorrect reference time or movement while a command travels can add further error.</p>
+<p>Without saturation, rounding misses by at most half a step. Exactly halfway between two settings, the tie rule determines the sign. An incorrect reference time or movement while a command travels can add further error.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Can we simply make the CP longer?</strong></p>

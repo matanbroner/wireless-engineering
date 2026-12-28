@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,9 +98,13 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">Clipping in complex samples</a></h1>
-<p>A saturating conversion passes a sine-wave test but corrupts multi-tone traffic.</p>
+
 <article><p>If a sample can’t exceed 1, the values 1.1 and 2 both come out as 1. That loss of information is <strong>clipping</strong>. For a radio sample with two coordinates, I and Q, you have a choice about what to limit.</p>
 <p>Limit each coordinate separately and the allowed points fill a square. Limit the length of the arrow from the origin and they fill a circle. The two limits agree along the axes and differ between them. Both are simplified models of what can happen in a physical amplifier.</p>
+<figure class="plate" id="fig-clip"><svg role="img" aria-label="A point at (1.5,0.75) is clipped to (1,0.75) by separate rails and to approximately (0.894,0.447) by a unit radius limit." viewBox="0 0 400 255" stroke-linejoin="round" stroke-linecap="round"><text x="96" y="18" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">Separate rails</text><polyline points="11,132 181,132" fill="none" stroke="var(--quiet)" stroke-width="1"/><polyline points="175.62,134.66 175,132 175.62,129.34 181,132" fill="var(--quiet)" stroke="none" stroke-width="0"/><polyline points="96,217 96,47" fill="none" stroke="var(--quiet)" stroke-width="1"/><polyline points="98.66,52.38 96,53 93.34,52.38 96,47" fill="var(--quiet)" stroke="none" stroke-width="0"/><text x="177" y="148" fill="var(--quiet)" text-anchor="middle" font-size="14">I</text><text x="85" y="57" fill="var(--quiet)" text-anchor="middle" font-size="14">Q</text><rect x="43" y="79" width="106" height="106" fill="var(--ochre)" fill-opacity="0.055" stroke="var(--ochre)" stroke-width="1.6"/><polyline points="96,132 175.5,92.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="175.5" cy="92.25" r="3.5" stroke="currentColor" stroke-width="1.5" fill="var(--bg)"/><polyline points="96,132 149,92.25" fill="none" stroke="var(--ochre)" stroke-width="2.7"/><polyline points="145.4,99.39 142.6,97.05 141.13,93.71 149,92.25" fill="var(--ochre)" stroke="none" stroke-width="0"/><circle cx="149" cy="92.25" r="3.2" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="96" y="243" fill="var(--ochre)" text-anchor="middle" font-size="14">(1, 0.75)</text><text x="300" y="18" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">Radial limit</text><polyline points="215,132 385,132" fill="none" stroke="var(--quiet)" stroke-width="1"/><polyline points="379.62,134.66 379,132 379.62,129.34 385,132" fill="var(--quiet)" stroke="none" stroke-width="0"/><polyline points="300,217 300,47" fill="none" stroke="var(--quiet)" stroke-width="1"/><polyline points="302.66,52.38 300,53 297.34,52.38 300,47" fill="var(--quiet)" stroke="none" stroke-width="0"/><text x="381" y="148" fill="var(--quiet)" text-anchor="middle" font-size="14">I</text><text x="289" y="57" fill="var(--quiet)" text-anchor="middle" font-size="14">Q</text><circle cx="300" cy="132" r="53" stroke="var(--links)" stroke-width="1.5" fill="none"/><polyline points="300,132 379.5,92.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="379.5" cy="92.25" r="3.5" stroke="currentColor" stroke-width="1.5" fill="var(--bg)"/><polyline points="300,132 347.4,108.3" fill="none" stroke="var(--links)" stroke-width="2.7"/><polyline points="342.58,114.68 340.24,111.88 339.4,108.33 347.4,108.3" fill="var(--links)" stroke="none" stroke-width="0"/><circle cx="347.4" cy="108.3" r="3.2" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><text x="300" y="243" fill="var(--links)" text-anchor="middle" font-size="14">(0.894, 0.447)</text></svg><figcaption><a href="#fig-clip">Figure 17.1</a> &ensp;The open dot is the requested sample (1.5, 0.75). The filled dot is what survives. The dashed line follows the original angle. The two drawings use the same scale.</figcaption></figure>
+<p>Work through the left panel first. The horizontal coordinate exceeds the maximum by 0.5. The vertical coordinate is legal, so the limiter leaves it alone. The resulting arrow has slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.75</mn><mi>/</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">0.75/1</annotation></semantics></math> instead of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.75</mn><mi>/</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">0.75/1.5</annotation></semantics></math>. Its angle has changed from about 26.6° to 36.9°. Its length is 1.25, even though neither stored coordinate exceeds one.</p>
+<p>On the right, the input has length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>1.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.75</mn><mn>2</mn></msup></mrow></msqrt><mo>≃</mo><mn>1.677</mn></mrow><annotation encoding="application/x-tex">\sqrt{1.5^2+0.75^2}\simeq1.677</annotation></semantics></math>. Divide <strong>both</strong> coordinates by this length. The ratio between them remains one half, so the original angle survives. The output lies on the circle of radius one. A componentwise saturation counter would report an event on I only in the first implementation. A measurement of envelope magnitude would tell a different story.</p>
+<p>This difference matters when choosing a test waveform. A value moving along the horizontal axis always has Q equal to zero, so both operations produce the same output for every legal or overloaded input. A test using only that axis can pass even if the wrong limiter is installed.</p>
 <h2 id="clip-a-real-sinusoid"><a href="#clip-a-real-sinusoid">Clip a real sinusoid</a></h2>
 <p>Take 32 samples around one cycle of a cosine. Multiply the samples by the selected amplitude and then clamp them between −1 and +1. These limits are called rails. Look for the flat top where several different inputs produce the same reading. A later gain change can’t tell you which peak was originally there.</p>
 <p>At what phase does a gain of two first leave the positive rail?</p>
@@ -110,9 +115,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Output amplitude"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Output amplitude at reset = 1. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Sample index, y = Peak amplitude
 def measure(x, y):
@@ -121,7 +126,7 @@ def measure(x, y):
 
 x, y = 4, 2
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Output amplitude = <strong>1</strong>. Compare a peak of one with two. With a peak of two, the cosine leaves the rail as it passes 60°. On this grid, sample 6 is the first one below the rail. Flattening the peaks introduces harmonics, frequencies at multiples of the original tone, even with no added noise.</p>
+<p>Compare a peak of one with two. With a peak of two, the cosine leaves the rail as it passes 60°. On this grid, sample 6 is the first one below the rail. Flattening the peaks introduces harmonics, frequencies at multiples of the original tone, even with no added noise.</p>
 <h2 id="compare-phase-errors"><a href="#compare-phase-errors">Compare phase errors</a></h2>
 <p>Draw an arrow of fixed length in the upper right quadrant of the I/Q plane. Clip I and Q separately at ±1 and compare the new angle with the original one. A radial limiter would shorten the arrow by multiplying both coordinates by the same positive factor, so its angle would stay the same.</p>
 <p>Where is angular error largest, on an axis or between symmetry lines?</p>
@@ -132,9 +137,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Angle error (degrees)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Angle error (degrees) at reset = 15. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Input angle (degrees), y = Input radius
 def measure(x, y):
@@ -145,10 +150,11 @@ def measure(x, y):
 
 x, y = 30, 2
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Angle error (degrees) = <strong>15</strong>. At 45° both coordinates shrink equally, so the angle stays correct. A test that checks phase alone could pass a badly clipped sample.</p>
+<p>At 45° both coordinates shrink equally, so the angle stays correct. A test that checks phase alone could pass a badly clipped sample.</p>
 <h2 id="count-overload-events"><a href="#count-overload-events">Count overload events</a></h2>
 <p>When many independent tones add together, the horizontal and vertical coordinates of the result often look like bell-shaped random variables with equal spread. This circular Gaussian model gives a simple rule for peaks. Divide each instantaneous power by the mean. The result has an exponential distribution with mean one.</p>
 <p>For a threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> times the mean power, the chance that a single sample crosses it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi></mrow></msup><annotation encoding="application/x-tex">e^{-a}</annotation></semantics></math>. The code converts the allowance from dB to that multiplier and multiplies the probability by the number of samples.</p>
+<p>There are two reasonable counters a firmware engineer might call a clipping rate. One increments for every sample that crosses the threshold. The other increments at most once per block. If ten overloads all occur in one block, the counters advance by ten and one. If they occur in ten different blocks, both advance by ten. Keeping the sample count and the affected block count lets you distinguish those failure patterns without storing a full capture.</p>
 <p>Even at a small per-sample probability, how many hits occur per block on average?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Expected overload count">
 <h3>Experiment 3. Expected overload count</h3>
@@ -157,9 +163,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Expected overload count"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Expected overload count at reset = 3.7249. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Power allowance (dB), y = Samples per block
 def measure(x, y):
@@ -167,7 +173,7 @@ def measure(x, y):
 
 x, y = 8, 2048
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Expected overload count = <strong>3.7249</strong>. To get the average count, you can add the individual chances of overload even if nearby samples tend to clip together. To predict how many blocks have at least one hit, you need to know how those hits cluster. Sampling more often can also reveal peaks between the original sample instants.</p>
+<p>To get the average count, you can add the individual chances of overload even if nearby samples tend to clip together. To predict how many blocks have at least one hit, you need to know how those hits cluster. Sampling more often can also reveal peaks between the original sample instants.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>Which saturations should firmware count?</strong></p>

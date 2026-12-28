@@ -21,6 +21,7 @@ try {
 <button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <nav aria-label="Chapters"><a href="index.html" >Title and contents</a>
 <a href="labs.html" >Lab index</a>
+<a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
 <h2>I. RF fundamentals</h2>
 <a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
@@ -97,11 +98,18 @@ try {
 <div id="results"></div>
 </div>
 <h1 id="title"><a href="#title">NTN frequency compensation</a></h1>
-<p>How far off frequency will a satellite transmission be if a correction arrives late?</p>
+
 <article><p>In a non-terrestrial network (NTN), a satellite link can predict much of its delay and frequency shift from the orbit and the phone’s location. Every prediction has a time it describes, called its <em>epoch</em>. The phone may transmit well after that time. Even an accurate prediction can leave a large error if the radio applies it at the wrong instant, on the wrong beam or at a different frequency.</p>
 <h2 id="propagate-an-old-correction"><a href="#propagate-an-old-correction">Propagate an old correction</a></h2>
 <p>Near the middle of the <a href="day-34.html">straight-line pass</a>, the Doppler shift changes most rapidly. Its rate of change has magnitude about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f_cv^2/(ch)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>c</mi></msub><annotation encoding="application/x-tex">f_c</annotation></semantics></math> is carrier frequency, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> is speed, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> is the speed of light and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> is altitude. At 7.5 km/s, 2 GHz and 550 km, that’s roughly 680 Hz/s.</p>
 <p>For the next experiment, imagine the receiver keeps using the last correction it got. Multiply the rate by the elapsed time in seconds to find the remaining frequency error, called the residual.</p>
+<figure class="plate" id="fig-stale"><svg role="img" aria-label="Error grows at 680 Hz per second between 100 ms updates. In each interval it spends about 26 ms above 50 Hz before resetting." viewBox="0 0 400 242" stroke-linejoin="round" stroke-linecap="round"><text x="15" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Frequency error (Hz)</text><polyline points="45,182 372,182" fill="none" stroke="var(--table)" stroke-width="1"/><text x="37" y="186" fill="var(--quiet)" text-anchor="end" font-size="14">0</text><polyline points="45,133.25 372,133.25" fill="none" stroke="var(--table)" stroke-width="1"/><text x="37" y="137.25" fill="var(--quiet)" text-anchor="end" font-size="14">25</text><polyline points="45,84.5 372,84.5" fill="none" stroke="var(--ochre)" stroke-width="1" stroke-dasharray="4 3"/><text x="37" y="88.5" fill="var(--ochre)" text-anchor="end" font-size="14">50</text><polyline points="45,49.4 372,49.4" fill="none" stroke="var(--table)" stroke-width="1"/><text x="37" y="53.4" fill="var(--quiet)" text-anchor="end" font-size="14">68</text><polyline points="45,182 153,49.4 153,182" fill="none" stroke="var(--links)" stroke-width="2.2"/><rect x="124.41" y="49" width="28.59" height="133" fill="var(--ochre)" fill-opacity="0.13" stroke="var(--ochre)" stroke-width="0"/><polyline points="153,182 261,49.4 261,182" fill="none" stroke="var(--links)" stroke-width="2.2"/><rect x="232.41" y="49" width="28.59" height="133" fill="var(--ochre)" fill-opacity="0.13" stroke="var(--ochre)" stroke-width="0"/><polyline points="261,182 369,49.4 369,182" fill="none" stroke="var(--links)" stroke-width="2.2"/><rect x="340.41" y="49" width="28.59" height="133" fill="var(--ochre)" fill-opacity="0.13" stroke="var(--ochre)" stroke-width="0"/><text x="45" y="202" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="153" y="202" fill="currentColor" text-anchor="middle" font-size="14">100</text><text x="261" y="202" fill="currentColor" text-anchor="middle" font-size="14">200</text><text x="369" y="202" fill="currentColor" text-anchor="middle" font-size="14">300</text><text x="210" y="230" fill="var(--quiet)" text-anchor="middle" font-size="14">Time (ms)</text></svg><figcaption><a href="#fig-stale">Figure 36.1</a> &ensp;The model resets the residual to zero every 100 ms. Shading marks the time beyond a 50 Hz error allowance. An instrument polling just after each update could report zero throughout the pass.</figcaption></figure>
+<p>The error crosses the limit after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>/</mi><mn>680</mn></mrow><annotation encoding="application/x-tex">50/680</annotation></semantics></math> seconds, or about 73.5 ms. So a correction that is perfect every time it is applied can leave the receiver outside tolerance for more than a quarter of every update interval. A steady polling period can hide this defect if the measurement and update loops share a clock.</p>
+<h3 id="predicting-to-the-instant-of-use"><a href="#predicting-to-the-instant-of-use">Predicting to the instant of use</a></h3>
+<p>Store a frequency estimate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>0</mn></msub><annotation encoding="application/x-tex">f_0</annotation></semantics></math>, the time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math> it describes and an estimate of the slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> in hertz per second. When the transmitter will actually use it at time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, estimate</p>
+<p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≃</mo><msub><mi>f</mi><mn>0</mn></msub><mo>+</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f(t)\simeq f_0+s(t-t_0).</annotation></semantics></math></p>
+<p>Suppose the real slope is 680 Hz/s and the estimate is 650 Hz/s. After 100 ms the remaining error from that slope mismatch is only 3 Hz. But an error of 10 ms in the time used for extrapolation contributes another 6.5 Hz at the estimated slope. Improving the orbit prediction alone would leave the clock error intact.</p>
+<p>The calculation assumes the slope changes little over the prediction interval. A longer interval requires us to follow the changing geometry. A useful test is to plot residual frequency against the age of each prediction separately on approach and departure. A slope error grows with age. A sign error tends to be largest where the predicted shift itself is large.</p>
 <p>Is a 100 ms old value good enough for a 50 Hz budget?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Residual (Hz)">
 <h3>Experiment 1. Residual (Hz)</h3>
@@ -110,9 +118,9 @@ try {
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Residual (Hz)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Residual (Hz) at reset = 68. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Age (ms), y = Doppler rate (Hz/s)
 def measure(x, y):
@@ -120,7 +128,7 @@ def measure(x, y):
 
 x, y = 100, 680
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Residual (Hz) = <strong>68</strong>. At 680 Hz/s, a tenth of a second leaves 68 Hz of error. Keep the time the prediction describes alongside the packet arrival time. Projecting the estimate forward to the actual transmission can remove most of the error from a steady drift.</p>
+<p>At 680 Hz/s, a tenth of a second leaves 68 Hz of error. Keep the time the prediction describes alongside the packet arrival time. Projecting the estimate forward to the actual transmission can remove most of the error from a steady drift.</p>
 <h2 id="scale-by-carrier"><a href="#scale-by-carrier">Scale by carrier</a></h2>
 <p>For motion alone, the shift divided by carrier frequency is the same on links with the same closing speed to first order. A 30 kHz shift on a 2 GHz downlink (DL) therefore predicts a smaller shift on a 1.6 GHz uplink (UL). Multiply by the carrier ratio to predict the uplink shift. The correction you apply must have the opposite sign to cancel it.</p>
 <p>What error comes from reusing a downlink number in hertz?</p>
@@ -131,9 +139,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="UL minus DL shift (kHz)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>UL minus DL shift (kHz) at reset = -6. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Uplink carrier (GHz), y = Downlink shift (kHz)
 def measure(x, y):
@@ -141,7 +149,7 @@ def measure(x, y):
 
 x, y = 1.6, 30
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — UL minus DL shift (kHz) = <strong>-6</strong>. A 30 kHz downlink shift scales to 24 kHz at 1.6 GHz. Before using that conversion on a trace, separate oscillator error and any correction applied on the feeder link. The reported residual may already exclude part of the shift due to motion.</p>
+<p>A 30 kHz downlink shift scales to 24 kHz at 1.6 GHz. Before using that conversion on a trace, separate oscillator error and any correction applied on the feeder link. The reported residual may already exclude part of the shift due to motion.</p>
 <h2 id="measure-bin-leakage"><a href="#measure-bin-leakage">Measure bin leakage</a></h2>
 <p>An FFT bin measures one frequency. Divide the remaining error in hertz by the spacing between bins to find how far the tone has moved from its intended bin. Take 64 samples with equal weights, then measure how much of the unit tone still lands in that bin. If you account for all the bins, the missing power has spread into the others.</p>
 <p>How does doubling spacing affect leakage at fixed residual hertz?</p>
@@ -152,9 +160,9 @@ print(measure(x, y))</code></pre></details>
 <div aria-live="polite" class="readout"></div>
 <svg class="graph" role="img" aria-label="Power outside desired bin (%)"></svg>
 <div class="ledger"></div>
-<small>Each dot is a Python result. The selected point updates the code below.</small>
+<small>Power outside desired bin (%) at reset = 1.4533. Tap a point to update the Python below.</small>
 </section></div>
-<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
+<details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import *
 
 # x = Residual (Hz), y = Spacing (kHz)
 def measure(x, y):
@@ -164,7 +172,7 @@ def measure(x, y):
 
 x, y = 1000, 15
 print(measure(x, y))</code></pre></details>
-<p><strong>At reset</strong> — Power outside desired bin (%) = <strong>1.4533</strong>. Near zero, halving the error as a fraction of a bin cuts leakage to roughly one quarter. The 45 kHz slider value is just for comparison. In a real system the choice of tone spacing also affects guard time, processing and scheduling.</p>
+<p>Near zero, halving the error as a fraction of a bin cuts leakage to roughly one quarter. The 45 kHz slider value is just for comparison. In a real system the choice of tone spacing also affects guard time, processing and scheduling.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">At the engineering review</a></h2>
 <blockquote>
 <p><strong>What belongs in the compensation trace?</strong></p>
