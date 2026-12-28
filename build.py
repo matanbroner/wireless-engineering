@@ -1,15 +1,52 @@
+"""Build the textbook and interactive labs for GitHub Pages."""
 from pathlib import Path
-import json,html,re,subprocess,datetime
-out=Path('docs')
+import datetime
+import html
+import json
+import re
+import shutil
+import subprocess
+
+out = Path('docs')
 out.mkdir(exist_ok=True)
-for asset in Path("assets").glob("book.*"):
-    (out/asset.name).write_bytes(asset.read_bytes())
-course=json.loads(Path('course.json').read_text())
-days=[i for i,row in enumerate(course,1) if len(row)>=4]
-def link(i):return 'index.html' if i==1 else f'day-{i:02}.html'
+shutil.copytree("assets", out, dirs_exist_ok=True)
+course = json.loads(Path('course.json').read_text())
+days = [i for i, row in enumerate(course, 1) if len(row) >= 4]
+repo = 'https://github.com/matanbroner/wireless-engineering'
+
+
+def link(i):
+    return 'index.html' if i == 1 else f'day-{i:02}.html'
+
+
 def icon(k):
-    paths={'wave':'M2 12h3m2-5v10m4-14v18m4-15v12m4-9v6m3-3h1','search':'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6','labs':'M9 3h6M10 3v7L4 19q-.9 2 1.5 2h13q2.4 0 1.5-2l-6-9V3M7 15h10','theme':'M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z','menu':'M3 6h18M3 12h18M3 18h18','clock':'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2','book':'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','list':'M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2','close':'m6 6 12 12M6 18 18 6'}
-    return f'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{paths[k]}"/></svg>'
+    paths = {
+        'menu': 'M3 5h18M3 12h18M3 19h18',
+        'brush': 'M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3',
+        'search': 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+        'print': 'M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1',
+        'source': 'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
+        'prev': 'M16 4l-8 8 8 8',
+        'next': 'M8 4l8 8-8 8',
+        'close': 'M5 5l14 14M5 19L19 5',
+    }
+    return (f'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" '
+            f'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
+            f'stroke-linejoin="round"><path d="{paths[k]}"/></svg>')
+
+
+def section_links(s):
+    return re.sub(r'<(h[23]) id="([^"]+)">(.*?)</\1>',
+                  r'<\1 id="\2"><a href="#\2">\3</a></\1>', s)
+
+
+def code_block(m):
+    lang = "C++" if m[1] == "cpp" else "Python"
+    return (f'<details class="code" open><summary>{lang}</summary>'
+            f'<button class="copy" aria-label="Copy {lang}">Copy</button>'
+            f'{m[0]}</details>')
+
+
 def md(s):
     return subprocess.check_output(['pandoc','-f','markdown-smart-markdown_in_html_blocks','-t','html5','--mathml','--no-highlight','--wrap=none'],input=s.strip().encode()).decode().strip()
 def esc(s):return html.escape(s,quote=True)
@@ -34,50 +71,123 @@ for i in days:
     def insert(m):
         n=int(m[1]);lab=Path(f'labs/{i:02}-{n}.html').read_text()
         label=re.search(r'<h3>([^<]+)</h3>',lab)[1]
-        labs.append([i,n,label]);return f'<div class="lab" id="lab-{n}"><div class="tag">{icon("labs")} Experiment {n}</div>{lab}</div>'
+        labs.append([i,n,label]);return f'<div class="lab" id="lab-{n}">{lab.replace("<h3>", "<h3>Experiment " + str(n) + ". ", 1)}</div>'
     content=re.sub(r'<div data-lab="(\d+)">\s*</div>',insert,content)
     assert '@lab' not in content and 'data-lab=' not in content and len(toc)>2
-    content=re.sub(r'<pre class="(\w+)">.*?</pre>',lambda m:f'<details class="code"><summary>{"C++" if m[1]=="cpp" else "Python"} code</summary><button class="copy">Copy</button>'+m[0]+'</details>',content,flags=re.S)
-    meta=f'<div class="meta">{icon("clock")} 15–20 min <b>·</b> {icon("labs")} {len([l for l in labs if l[0]==i])} labs <b>·</b> {datetime.date.fromisoformat(date):%b %d, %Y}</div>'
-    end=f'<button class="complete" aria-pressed="false">Mark lesson complete</button><div class="footnav">'
-    if i>1:end+=f'<a href="{link(i-1)}"><small>Previous · Day {i-1:02}</small>{path_title(i-1)}</a>'
-    if i+1 in days:end+=f'<a href="{link(i+1)}"><small>Next · Day {i+1:02}</small>{path_title(i+1)}</a>'
-    elif i<len(course):end+=f'<div><small>Coming next</small>{path_title(i+1)}</div>'
-    pages[i]=(title,desc,esc(group)+'<span>/</span> Day '+f'{i:02}',meta,content+end+'</div>',toc)
-lablist='';labtoc=[]
+    content = re.sub(r'<pre class="(\w+)">.*?</pre>', code_block, content, flags=re.S)
+    stamp = datetime.date.fromisoformat(date).strftime('%B %d, %Y')
+    content += f'''<div class="end">
+<label><input type="checkbox" class="complete"> Mark lesson complete</label>
+<small>Day {i} · {stamp} · 15–20 min</small></div>'''
+    if i == days[-1] and i < len(course):
+        content += f'<p>Coming next — {path_title(i+1)}</p>'
+    pages[i] = (title, desc, content, toc)
+
+lablist = ''
+labtoc = []
 for i in days:
-    lablist+=f'<h2 id="day-{i}">{path_title(i)}</h2>';labtoc.append((f'day-{i}',f'Day {i:02}'))
-    for d,n,l in labs:
-        if d==i:
-            lablist+=f'<a class="lablink" href="{link(i)}#lab-{n}">{icon("labs")}{esc(l)}</a>'
-            search.append([l,link(i)+f'#lab-{n}','Interactive lab · '+course[i-1][1],i])
-pages[0]=('All labs',f'{len(labs)} interactive experiments from {len(days)} lessons. Open any experiment in its chapter to run it or inspect the Python.','Wireless Engineering <span>/</span> Lab index','',lablist,labtoc)
-(out/'search.js').write_text('const entries='+json.dumps(search,ensure_ascii=False))
-for i,(title,desc,crumbs,meta,body,toc) in pages.items():
-    nav='';last=''
-    for j,row in enumerate(course,1):
-        if row[0]!=last:
-            if j==len(days)+1:nav+='<div class="group">Coming up</div>'
-            elif j in days:nav+=f'<div class="group">{esc(row[0])}</div>'
-            last=row[0]
-        elif j==len(days)+1:nav+='<div class="group">Coming up</div>'
-        inner=f'<span>{j:02}</span>{path_title(j)}'
-        if j in days:
-            active='aria-current="page"' if i==j else ''
-            nav+=f'<a data-day="{j}" href="{link(j)}" {active}>{inner}</a>'
-        else:nav+=f'<div class="soon">{inner}</div>'
-    toc_html=''.join(f'<a href="#{key}">{val}</a>' for key,val in toc)
-    outpath=out/(link(i) if i else 'labs.html')
+    lablist += f'<h2 id="day-{i}">{i}. {path_title(i)}</h2><ol>'
+    labtoc.append((f'day-{i}', f'Day {i}'))
+    for d, n, label in labs:
+        if d == i:
+            url = link(i) + f'#lab-{n}'
+            lablist += f'<li><a class="lablink" href="{url}">{esc(label)}</a></li>'
+            search.append([label, url, 'Interactive lab · ' + course[i-1][1], i])
+    lablist += '</ol>'
+pages[0] = ('Lab index', f'{len(labs)} interactive experiments from {len(days)} lessons. '
+            'Each link opens the experiment alongside its Python implementation.', lablist, labtoc)
+(out/'search.js').write_text('const entries=' + json.dumps(search, ensure_ascii=False))
+
+
+def sidebar(current):
+    active = 'aria-current="page"' if current == 0 else ''
+    items = [f'<a href="latest.html">Latest lesson</a><a href="labs.html" {active}>Lab index</a>']
+    last = None
+    for j, row in enumerate(course, 1):
+        if row[0] != last:
+            items.append(f'<h2>{esc(row[0])}</h2>')
+            last = row[0]
+        title = f'<b>{j}.</b> {path_title(j)}'
+        if j not in days:
+            items.append(f'<span class="soon" title="Upcoming lesson">{title}</span>')
+            continue
+        active = 'aria-current="page"' if j == current else ''
+        items.append(f'<a data-day="{j}" href="{link(j)}" {active}>{title}</a>')
+        if current == j:
+            children = ''.join(f'<a href="#{key}"><b>{j}.{n}.</b> {label}</a>'
+                               for n, (key, label) in enumerate(pages[j][3], 1))
+            items.append(f'<div class="sections">{children}</div>')
+    return '\n'.join(items)
+
+
+def arrow(i, step):
+    j = i + step
+    if j not in days or i == 0:
+        return ''
+    direction = 'prev' if step < 0 else 'next'
+    label = 'Previous' if step < 0 else 'Next'
+    return (f'<a class="arrow {direction}" rel="{direction}" href="{link(j)}" '
+            f'aria-label="{label} chapter, {path_title(j)}" title="{path_title(j)}">'
+            f'{icon(direction)}<span>{path_title(j)}</span></a>')
+
+
+themes = ['Auto', 'Light', 'Rust', 'Coal', 'Navy', 'Ayu']
+choices = ''.join(f'<button data-choice="{theme.lower()}">{theme}</button>' for theme in themes)
+for i, (title, desc, body, toc) in pages.items():
+    outpath = out/(link(i) if i else 'labs.html')
     outpath.write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc)}"><title>{esc(title)} · Wireless Engineering</title><link rel="stylesheet" href="book.css"><script>try{{document.documentElement.dataset.mode=localStorage.getItem("rf-mode")||"light"}}catch{{}}</script></head>
-<body data-day="{i}" data-count="{len(course)}"><header><div class="bar"><button class="mobile" id="menu" aria-label="Course contents">{icon("menu")}</button><a class="brand" href="index.html">{icon("wave")}Wireless Engineering</a><button id="search" aria-label="Search textbook">{icon("search")}<span>Search textbook</span><kbd>/</kbd></button><a class="labindex" href="labs.html" aria-label="All labs">{icon("labs")}<span>All labs</span></a><button id="theme" aria-label="Toggle day and night theme">{icon("theme")}</button></div></header>
-<div class="shell"><div id="shade"></div><aside><div class="progress"><strong>Course progress</strong><span id="done"></span><progress value="0" max="{len(course)}"></progress><small style="grid-column:1/-1">Saved on this device</small></div><a class="latest" href="latest.html">Latest · Day {days[-1]:02} {icon("book")}</a><nav aria-label="Chapters">{nav}</nav></aside>
-<main><div class="crumbs">{crumbs}</div><h1>{esc(title)}</h1><p class="lead">{esc(desc)}</p>{meta}
-<details class="local"><summary>{icon('list')} On this page</summary>{toc_html}</details>
-<article>{body}</article></main>
-<div class="toc"><strong>{icon('list')} On this page</strong>{toc_html}</div></div>
-<dialog><div class="find">{icon('search')}<input type="search" placeholder="Search lessons and labs" aria-label="Search lessons and labs"><button aria-label="Close">{icon('close')}</button></div><div id="results"></div></dialog>
-<script src="search.js"></script><script src="book.js"></script></body></html>''')
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{esc(desc)}">
+<title>{esc(title)} - Wireless Engineering</title>
+<script>
+try {{
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+}} catch {{}}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="{i}" data-count="{len(course)}">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list">{icon('close')}</button>
+<nav aria-label="Chapters">{sidebar(i)}</nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar">{icon('menu')}</button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme">{icon('brush')}</button>
+<div id="themes" hidden>{choices}</div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find">{icon('search')}</button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter">{icon('print')}</button>
+<a href="{repo}" title="View on GitHub" aria-label="View source on GitHub">{icon('source')}</a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search">{icon('close')}</button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">{esc(title)}</a></h1>
+<p>{esc(desc)}</p>
+<article>{section_links(body)}</article>
+<div class="arrows">{arrow(i,-1)}{arrow(i,1)}</div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script>
+</body></html>''')
+
 latest = link(days[-1])
 (out/"latest.html").write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

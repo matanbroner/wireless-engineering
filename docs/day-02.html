@@ -1,26 +1,87 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Follow a fixed power budget across subcarriers, resource blocks and bandwidth."><title>Power spectral density · Wireless Engineering</title><link rel="stylesheet" href="book.css"><script>try{document.documentElement.dataset.mode=localStorage.getItem("rf-mode")||"light"}catch{}</script></head>
-<body data-day="2" data-count="16"><header><div class="bar"><button class="mobile" id="menu" aria-label="Course contents"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="brand" href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3m2-5v10m4-14v18m4-15v12m4-9v6m3-3h1"/></svg>Wireless Engineering</a><button id="search" aria-label="Search textbook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"/></svg><span>Search textbook</span><kbd>/</kbd></button><a class="labindex" href="labs.html" aria-label="All labs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 19q-.9 2 1.5 2h13q2.4 0 1.5-2l-6-9V3M7 15h10"/></svg><span>All labs</span></a><button id="theme" aria-label="Toggle day and night theme"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
-<div class="shell"><div id="shade"></div><aside><div class="progress"><strong>Course progress</strong><span id="done"></span><progress value="0" max="16"></progress><small style="grid-column:1/-1">Saved on this device</small></div><a class="latest" href="latest.html">Latest · Day 05 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></a><nav aria-label="Chapters"><div class="group">RF fundamentals</div><a data-day="1" href="index.html" ><span>01</span>Thinking in dB and dBm</a><a data-day="2" href="day-02.html" aria-current="page"><span>02</span>Power spectral density</a><a data-day="3" href="day-03.html" ><span>03</span>Antenna gain and EIRP</a><a data-day="4" href="day-04.html" ><span>04</span>Path loss and link budgets</a><div class="group">Receiver &amp; interference</div><a data-day="5" href="day-05.html" ><span>05</span>Thermal noise and noise figure</a><div class="group">Coming up</div><div class="soon"><span>06</span>SNR, SINR and interference</div><div class="soon"><span>07</span>Uplink power control and PHR</div><div class="soon"><span>08</span>Complex signals and I/Q</div><div class="soon"><span>09</span>Modulation and constellations</div><div class="soon"><span>10</span>Amplifiers, clipping and EVM</div><div class="soon"><span>11</span>Fourier transforms</div><div class="soon"><span>12</span>OFDM and cyclic prefixes</div><div class="soon"><span>13</span>PAPR and DFT-s-OFDM</div><div class="soon"><span>14</span>Fading, multipath and Doppler</div><div class="soon"><span>15</span>Link adaptation, MCS and BLER</div><div class="soon"><span>16</span>Capstone · Uplink scheduling</div></nav></aside>
-<main><div class="crumbs">RF fundamentals<span>/</span> Day 02</div><h1>Power spectral density</h1><p class="lead">Follow a fixed power budget across subcarriers, resource blocks and bandwidth.</p><div class="meta"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2"/></svg> 15–20 min <b>·</b> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 19q-.9 2 1.5 2h13q2.4 0 1.5-2l-6-9V3M7 15h10"/></svg> 3 labs <b>·</b> Dec 25, 2026</div>
-<details class="local"><summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg> On this page</summary><a href="#same-power-different-bandwidth">Same power, different bandwidth</a><a href="#power-spectral-density">Power spectral density</a><a href="#the-nr-resource-grid">The NR resource grid</a><a href="#power-versus-energy">Power versus energy</a><a href="#what-the-receiver-collects">What the receiver collects</a><a href="#count-the-loss-once">Count the loss once</a><a href="#check-your-understanding">Check your understanding</a><a href="#explain-it-aloud">Explain it aloud</a></details>
-<article><h2 id="same-power-different-bandwidth">Same power, different bandwidth</h2>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Follow a fixed power budget across subcarriers, resource blocks and bandwidth.">
+<title>Power spectral density - Wireless Engineering</title>
+<script>
+try {
+  const pref = localStorage.getItem('rf-mode') || 'light'
+  document.documentElement.dataset.mode = pref === 'dark' ? 'coal' : pref
+  if (localStorage.getItem('rf-sidebar') === 'hidden') document.documentElement.classList.add('collapsed')
+} catch {}
+</script>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-day="2" data-count="16">
+<a class="skip" href="#main">Skip to content</a>
+<div id="shade"></div>
+<aside id="sidebar" aria-label="Table of contents">
+<button id="dismiss" aria-label="Close chapter list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav aria-label="Chapters"><a href="latest.html">Latest lesson</a><a href="labs.html" >Lab index</a>
+<h2>RF fundamentals</h2>
+<a data-day="1" href="index.html" ><b>1.</b> Thinking in dB and dBm</a>
+<a data-day="2" href="day-02.html" aria-current="page"><b>2.</b> Power spectral density</a>
+<div class="sections"><a href="#same-power-different-bandwidth"><b>2.1.</b> Same power, different bandwidth</a><a href="#power-spectral-density"><b>2.2.</b> Power spectral density</a><a href="#the-nr-resource-grid"><b>2.3.</b> The NR resource grid</a><a href="#power-versus-energy"><b>2.4.</b> Power versus energy</a><a href="#what-the-receiver-collects"><b>2.5.</b> What the receiver collects</a><a href="#count-the-loss-once"><b>2.6.</b> Count the loss once</a><a href="#check-your-understanding"><b>2.7.</b> Check your understanding</a><a href="#explain-it-aloud"><b>2.8.</b> Explain it aloud</a></div>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
+<h2>Receiver &amp; interference</h2>
+<a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
+<span class="soon" title="Upcoming lesson"><b>6.</b> SNR, SINR and interference</span>
+<span class="soon" title="Upcoming lesson"><b>7.</b> Uplink power control and PHR</span>
+<h2>Waveforms</h2>
+<span class="soon" title="Upcoming lesson"><b>8.</b> Complex signals and I/Q</span>
+<span class="soon" title="Upcoming lesson"><b>9.</b> Modulation and constellations</span>
+<span class="soon" title="Upcoming lesson"><b>10.</b> Amplifiers, clipping and EVM</span>
+<span class="soon" title="Upcoming lesson"><b>11.</b> Fourier transforms</span>
+<span class="soon" title="Upcoming lesson"><b>12.</b> OFDM and cyclic prefixes</span>
+<span class="soon" title="Upcoming lesson"><b>13.</b> PAPR and DFT-s-OFDM</span>
+<h2>Cellular systems</h2>
+<span class="soon" title="Upcoming lesson"><b>14.</b> Fading, multipath and Doppler</span>
+<span class="soon" title="Upcoming lesson"><b>15.</b> Link adaptation, MCS and BLER</span>
+<span class="soon" title="Upcoming lesson"><b>16.</b> Capstone · Uplink scheduling</span></nav>
+<p class="progress"><span id="done"></span> completed on this device</p>
+</aside>
+<div class="page">
+<header>
+<div class="tools">
+<button id="menu" title="Toggle table of contents" aria-label="Toggle table of contents" aria-controls="sidebar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="theme" title="Change theme" aria-expanded="false" aria-controls="themes" aria-label="Change theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14c1.5-3.5 9-11 11-11s-2 7-8 13zM8 15c-5-1-2 4-6 5 5 2 10 0 9-3"/></svg></button>
+<div id="themes" hidden><button data-choice="auto">Auto</button><button data-choice="light">Light</button><button data-choice="rust">Rust</button><button data-choice="coal">Coal</button><button data-choice="navy">Navy</button><button data-choice="ayu">Ayu</button></div>
+<button id="search" title="Search (S or /)" aria-label="Search this book" aria-expanded="false" aria-controls="find"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+</div>
+<a class="book-title" href="index.html">Wireless Engineering</a>
+<div class="tools">
+<button id="print" title="Print this chapter" aria-label="Print this chapter"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg></button>
+<a href="https://github.com/matanbroner/wireless-engineering" title="View on GitHub" aria-label="View source on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></a>
+</div>
+</header>
+<main id="main">
+<div id="find" hidden role="search">
+<input type="search" placeholder="Search this book…" aria-label="Search this book">
+<button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div id="results"></div>
+</div>
+<h1 id="title"><a href="#title">Power spectral density</a></h1>
+<p>Follow a fixed power budget across subcarriers, resource blocks and bandwidth.</p>
+<article><h2 id="same-power-different-bandwidth"><a href="#same-power-different-bandwidth">Same power, different bandwidth</a></h2>
 <p>Two phones transmit 23 dBm over identical channels. One occupies 5 MHz, the other 20 MHz. Assume a flat channel and the same noise density, with each receiver measuring the occupied bandwidth.</p>
 <p><strong>The narrower allocation has 6.02 dB more SNR.</strong> The two phones deliver the same total signal power to the receiver. The wider measurement collects four times as much noise.</p>
-<h2 id="power-spectral-density">Power spectral density</h2>
+<h2 id="power-spectral-density"><a href="#power-spectral-density">Power spectral density</a></h2>
 <p>Spread 200 mW uniformly across 5 MHz and each MHz carries 40 mW. Spread it across 20 MHz and each MHz carries 10 mW. Power per unit bandwidth is <strong>power spectral density</strong> (PSD).</p>
 <p>For a flat spectrum, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">S=P/B</annotation></semantics></math> in watts per hertz. Expressing the ratio in logarithmic units gives</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>−</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>B</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">S_{\mathrm{dBm/Hz}}=P_{\mathrm{dBm}}-10\log_{10}(B_{\mathrm{Hz}}).</annotation></semantics></math></p>
 <p>To recover total power, add the bandwidth term back. Enter bandwidth in Hz. Substituting 5 for 5,000,000 introduces a 60 dB error.</p>
 <p><strong>Predict</strong> what happens to the height and area of the shaded spectrum as you go from 5 to 20 MHz at 23 dBm. Then compare 17 dBm over 5 MHz to 23 dBm over 20 MHz.</p>
-<div class="lab" id="lab-1"><div class="tag"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 19q-.9 2 1.5 2h13q2.4 0 1.5-2l-6-9V3M7 15h10"/></svg> Experiment 1</div><section id="uplink-density" class="tabular-nums" aria-label="Power spectral density of a flat transmit spectrum">
+<div class="lab" id="lab-1"><section id="uplink-density" class="tabular-nums" aria-label="Power spectral density of a flat transmit spectrum">
 <style>
 #uplink-density .area{height:140px;display:flex;align-items:end;justify-content:center;background:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 25%),var(--muted)}
 #uplink-density .ink{background:var(--viz-series-1)}
 #uplink-density .scale{display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:no-preference){#uplink-density .ink{transition:width .14s,height .14s}}
 </style>
-<h3>Transmit spectrum</h3>
+<h3>Experiment 1. Transmit spectrum</h3>
 <label class="form-label">UE power · <output>23 dBm</output><input class="form-range" type="range" min="17" max="23" value="23"></label>
 <label class="form-label">Occupied width · <output>5 MHz</output><input class="form-range" type="range" min="5" max="20" step="0.5" value="5"></label>
 <div class="viz-row"><button class="btn" type="button">5 MHz</button><button class="btn" type="button">10 MHz</button><button class="btn" type="button">20 MHz</button><button class="btn" type="button">Reset</button></div>
@@ -46,17 +107,17 @@ r.querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{if(i===3)p.value=23;b
 draw()
 })()
 </script></div>
-<details class="code"><summary>Python code</summary><button class="copy">Copy</button><pre class="python"><code>from math import log10
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import log10
 
 for mhz in (5, 10, 20):
     density = 23 - 10 * log10(mhz * 1e6)
     print(mhz, round(density, 2))</code></pre></details>
 <p>At fixed power the results are −43.99, −47.00 and −50.01 dBm/Hz. Each bandwidth doubling halves the rectangle’s height. The area stays at 199.53 mW. Raising power by 6 dB while quadrupling bandwidth keeps density almost constant.</p>
 <p>For a real spectrum, filtering, sidelobes and unequal allocations complicate the shape. The general rule is to integrate <strong>linear</strong> density over frequency. A software implementation can sum the area of frequency bins.</p>
-<details class="code"><summary>C++ code</summary><button class="copy">Copy</button><pre class="cpp"><code>double power_watts = 0;
+<details class="code" open><summary>C++</summary><button class="copy" aria-label="Copy C++">Copy</button><pre class="cpp"><code>double power_watts = 0;
 for (const auto&amp; bin : spectrum)
     power_watts += bin.watts_per_hz * bin.width_hz;</code></pre></details>
-<h2 id="the-nr-resource-grid">The NR resource grid</h2>
+<h2 id="the-nr-resource-grid"><a href="#the-nr-resource-grid">The NR resource grid</a></h2>
 <p>OFDM divides spectrum into subcarriers. Each active subcarrier can carry a complex modulation symbol during one OFDM symbol interval. One such time-frequency position is a <strong>resource element</strong> (RE).</p>
 <p>In NR, one RB spans 12 consecutive subcarriers. Its width depends on the spacing between them. See <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/17.10.00_60/ts_138211v171000p.pdf#page=16">3GPP TS 38.211, section 4.4</a>.</p>
 <div style="overflow-x:auto"><table>
@@ -92,13 +153,13 @@ for (const auto&amp; bin : spectrum)
 </table></div>
 <p>A rectangular allocation has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><msub><mi>N</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">B</mi></mrow></msub><msub><mi>N</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">12N_{\mathrm{RB}}N_{\mathrm{symbols}}</annotation></semantics></math> REs before pilot signals, reserved resources and other overhead.</p>
 <p><strong>Predict</strong> whether power per tone changes if you double the spacing and keep 10 RBs. Switch to 30 kHz. Then increase the duration from 7 to 14 symbols. Every colored cell represents one RB during one symbol.</p>
-<div class="lab" id="lab-2"><div class="tag"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 19q-.9 2 1.5 2h13q2.4 0 1.5-2l-6-9V3M7 15h10"/></svg> Experiment 2</div><section id="uplink-grid" class="tabular-nums" aria-label="NR allocation in time and frequency">
+<div class="lab" id="lab-2"><section id="uplink-grid" class="tabular-nums" aria-label="NR allocation in time and frequency">
 <style>
 #uplink-grid .map{display:flex;align-items:flex-start;height:136px;background:var(--muted)}
 #uplink-grid .cells{background:linear-gradient(to right,var(--background) 1px,transparent 1px),linear-gradient(to bottom,var(--background) 1px,transparent 1px),var(--viz-series-1)}
 #uplink-grid .axis{display:flex;justify-content:space-between}
 </style>
-<h3>One NR allocation · 23 dBm</h3>
+<h3>Experiment 2. One NR allocation · 23 dBm</h3>
 <label class="form-label">Grant · <output>10 RBs</output><input class="form-range" type="range" min="1" max="20" value="10"></label>
 <label class="form-label">Duration · <output>7 symbols</output><input class="form-range" type="range" min="1" max="14" value="7"></label>
 <div class="viz-row"><button class="btn" type="button" aria-pressed="true">15 kHz</button><button class="btn" type="button" aria-pressed="false">30 kHz</button><button type="button" class="btn">Reset</button></div>
@@ -126,7 +187,7 @@ btn.forEach((e,i)=>e.onclick=()=>{f=i===1?30:15;if(i===2){n.value=10;t.value=7}d
 draw()
 })()
 </script></div>
-<details class="code"><summary>Python code</summary><button class="copy">Copy</button><pre class="python"><code>from math import log10
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import log10
 
 for scs, symbols in [(15, 7), (30, 7), (30, 14)]:
     tones = 10 * 12
@@ -136,7 +197,7 @@ for scs, symbols in [(15, 7), (30, 7), (30, 14)]:
     print(bw/1e6, tones*symbols,
           round(psd, 2), round(per_tone, 2))</code></pre></details>
 <p>The spacing change takes bandwidth from 1.8 to 3.6 MHz and density from −39.55 to −42.56 dBm/Hz. All three cases have 120 simultaneous tones carrying 2.21 dBm each under our uniform allocation model.</p>
-<h2 id="power-versus-energy">Power versus energy</h2>
+<h2 id="power-versus-energy"><a href="#power-versus-energy">Power versus energy</a></h2>
 <p>A transmitter operating at 200 mW for 1 ms transfers 200 µJ of energy. For 2 ms it transfers 400 µJ. The RF output power stays at 200 mW.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>P</mi><mspace width="0.167em"></mspace><mi>t</mi></mrow><annotation encoding="application/x-tex">E=P\,t</annotation></semantics></math></p>
 <p>At fixed spacing, doubling the symbol count approximately doubles transmission time and energy. At a different spacing, the same symbol count can correspond to a different duration. Doubling spacing halves the useful OFDM symbol time.</p>
@@ -144,15 +205,15 @@ for scs, symbols in [(15, 7), (30, 7), (30, 14)]:
 <p><strong>Simulator check</strong><br />
 Divide instantaneous total power among concurrent subcarriers. Dividing by the number of consecutive symbols as well would incorrectly predict a 3 dB power loss every time you double transmission duration.</p>
 </blockquote>
-<details class="code"><summary>C++ code</summary><button class="copy">Copy</button><pre class="cpp"><code>double per_tone_dbm =
+<details class="code" open><summary>C++</summary><button class="copy" aria-label="Copy C++">Copy</button><pre class="cpp"><code>double per_tone_dbm =
     tx_power_dbm - 10 * std::log10(num_rbs * 12.0);</code></pre></details>
 <p>For energy in an RE, also account for the appropriate symbol interval and waveform normalization.</p>
-<h2 id="what-the-receiver-collects">What the receiver collects</h2>
+<h2 id="what-the-receiver-collects"><a href="#what-the-receiver-collects">What the receiver collects</a></h2>
 <p>Suppose the receiver sees white noise with equivalent density −169 dBm/Hz. Day 5 derives that value. A 23 dBm signal through 110 dB of loss arrives at −87 dBm.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>169</mn><mo>+</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>B</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N_{\mathrm{dBm}}=-169+10\log_{10}(B_{\mathrm{Hz}})</annotation></semantics></math></p>
 <p>Subtract the integrated noise power from received signal power to obtain SNR in dB.</p>
 <p><strong>Predict</strong> the effect of quadrupling bandwidth with zero, three and seven dB of headroom. Start at 23 dBm. Try the 3 dB headroom preset. Then set the starting power to 16 dBm with density control enabled.</p>
-<div class="lab" id="lab-3"><div class="tag"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 19q-.9 2 1.5 2h13q2.4 0 1.5-2l-6-9V3M7 15h10"/></svg> Experiment 3</div><section id="uplink-noise" class="tabular-nums" aria-label="Compare integrated signal and noise powers with a 23 dBm UE limit">
+<div class="lab" id="lab-3"><section id="uplink-noise" class="tabular-nums" aria-label="Compare integrated signal and noise powers with a 23 dBm UE limit">
 <style>
 #uplink-noise .rail{height:16px;background:var(--muted);margin-block:5px 10px}
 #uplink-noise .rail div{height:100%;background:var(--viz-series-1)}
@@ -160,7 +221,7 @@ Divide instantaneous total power among concurrent subcarriers. Dividing by the n
 #uplink-noise .axis{display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:no-preference){#uplink-noise .rail div{transition:width .12s}}
 </style>
-<h3>Received power and noise</h3>
+<h3>Experiment 3. Received power and noise</h3>
 <label class="form-label">Power at 5 MHz · <output>23 dBm</output><input class="form-range" type="range" min="16" max="23" value="23"></label>
 <label class="form-label">Bandwidth · <output>5 MHz</output><input class="form-range" type="range" min="5" max="20" step="0.5" value="5"></label>
 <label class="form-check form-switch"><input class="form-check-input" type="checkbox"><span class="form-check-label">Maintain density up to 23 dBm</span></label>
@@ -192,7 +253,7 @@ r.querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{if(i===0)b.value=20;e
 draw()
 })()
 </script></div>
-<details class="code"><summary>Python code</summary><button class="copy">Copy</button><pre class="python"><code>from math import log10
+<details class="code" open><summary>Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import log10
 
 for start in (23, 20, 16):
     for b in (5, 20):
@@ -201,13 +262,13 @@ for start in (23, 20, 16):
         snr = tx - 110 - noise
         print(start, b, round(snr, 2))</code></pre></details>
 <p>The capped UE falls from 15.01 to 8.99 dB SNR. Starting at 20 dBm buys 3 dB of compensation, giving 12.01 then 8.99 dB. Starting at 16 dBm leaves enough room to maintain 8.01 dB.</p>
-<h2 id="count-the-loss-once">Count the loss once</h2>
+<h2 id="count-the-loss-once"><a href="#count-the-loss-once">Count the loss once</a></h2>
 <p>A wider grant reduces signal density by 6 dB and increases integrated noise by 6 dB. Is the SNR penalty 12 dB? Compare these two calculations.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>P</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">x</mi></mrow></msub><mrow><msub><mi>N</mi><mn>0</mn></msub><mi>B</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">x</mi></mrow></msub><mi>/</mi><mi>B</mi></mrow><msub><mi>N</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{P_{\mathrm{rx}}}{N_0 B}=\frac{P_{\mathrm{rx}}/B}{N_0}</annotation></semantics></math></p>
 <p>The left side compares total powers. The right compares densities. Either gives the same 6 dB loss. Mixing a signal density with total noise counts bandwidth twice.</p>
-<h3 id="use-it-in-a-grant-decision">Use it in a grant decision</h3>
+<h3 id="use-it-in-a-grant-decision"><a href="#use-it-in-a-grant-decision">Use it in a grant decision</a></h3>
 <p>Your scheduler sees 12 dB SINR at 10 RBs and estimates 3 dB available headroom. Moving to 40 RBs needs 6.02 dB more power to hold PSD. The predicted shortfall is 3.02 dB, leaving about <strong>9 dB SINR</strong> under unchanged per-RB channel and interference conditions.</p>
-<details class="code"><summary>C++ code</summary><button class="copy">Copy</button><pre class="cpp"><code>double predict_sinr(double sinr, double headroom,
+<details class="code" open><summary>C++</summary><button class="copy" aria-label="Copy C++">Copy</button><pre class="cpp"><code>double predict_sinr(double sinr, double headroom,
                     unsigned old_rbs, unsigned new_rbs) {
     double required = 10.0 * std::log10(
         double(new_rbs) / old_rbs);
@@ -215,19 +276,23 @@ for start in (23, 20, 16):
                           - std::max(0.0, headroom));
 }</code></pre></details>
 <p>This first-order model assumes positive RB counts and predicts only degradation from expanding a grant. In production, consider PHR age, actual power limits, MCS-dependent adjustments, frequency-selective fading and receiver combining.</p>
-<h2 id="check-your-understanding">Check your understanding</h2>
+<h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. What is the density of 20 dBm spread across 10 MHz?</summary><p>10 MHz is 10⁷ Hz. Subtract 70 dB to obtain −50 dBm/Hz.</p></details>
 <details class="question"><summary>2. How much power preserves the PSD of 17 dBm over 5 MHz at 20 MHz?</summary><p>Quadrupling width needs 6.02 dB, taking you to 23.02 dBm.</p></details>
 <details class="question"><summary>3. At equal power and 20 RBs, does 15 or 30 kHz spacing give higher PSD?</summary><p>15 kHz uses 3.6 MHz instead of 7.2 MHz. Its PSD is 3.01 dB higher.</p></details>
 <details class="question"><summary>4. Double 7 symbols to 14 at fixed power, spacing and RB count. What changes?</summary><p>Power per tone and occupied bandwidth stay constant. Gross RE count doubles and transmitted energy approximately doubles.</p></details>
 <details class="question"><summary>5. How much more white noise lies in 100 MHz than in 1 MHz?</summary><p>The bandwidth ratio is 100, so integrated noise increases by 20 dB.</p></details>
 <details class="question"><summary>6. Why is signal_psd − integrated_noise wrong in a simulator?</summary><p>The terms have different units. Compare two densities or two powers in the same bandwidth. Without interference this estimates SNR.</p></details>
-<h2 id="explain-it-aloud">Explain it aloud</h2>
+<h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
 <p>Explain how the same number of transmitted milliwatts can produce worse SNR on a wider grant. Give both the density and total-power descriptions without adding their penalties.</p>
 <p><label class="check"><input type="checkbox">I can convert power to PSD and map RBs to bandwidth.</label></p>
 <p><label class="check"><input type="checkbox">I distinguish simultaneous tones from consecutive symbols.</label></p>
 <p><label class="check"><input type="checkbox">I can estimate the SNR cost of extending a power-limited grant.</label></p>
-<p>Next, apply the idea of power density to space and see how a passive antenna can provide gain.</p><button class="complete" aria-pressed="false">Mark lesson complete</button><div class="footnav"><a href="index.html"><small>Previous · Day 01</small>Thinking in dB and dBm</a><a href="day-03.html"><small>Next · Day 03</small>Antenna gain and EIRP</a></div></article></main>
-<div class="toc"><strong><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg> On this page</strong><a href="#same-power-different-bandwidth">Same power, different bandwidth</a><a href="#power-spectral-density">Power spectral density</a><a href="#the-nr-resource-grid">The NR resource grid</a><a href="#power-versus-energy">Power versus energy</a><a href="#what-the-receiver-collects">What the receiver collects</a><a href="#count-the-loss-once">Count the loss once</a><a href="#check-your-understanding">Check your understanding</a><a href="#explain-it-aloud">Explain it aloud</a></div></div>
-<dialog><div class="find"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"/></svg><input type="search" placeholder="Search lessons and labs" aria-label="Search lessons and labs"><button aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="results"></div></dialog>
-<script src="search.js"></script><script src="book.js"></script></body></html>
+<p>Next, apply the idea of power density to space and see how a passive antenna can provide gain.</p><div class="end">
+<label><input type="checkbox" class="complete"> Mark lesson complete</label>
+<small>Day 2 · December 25, 2026 · 15–20 min</small></div></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="index.html" aria-label="Previous chapter, Thinking in dB and dBm" title="Thinking in dB and dBm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Thinking in dB and dBm</span></a><a class="arrow next" rel="next" href="day-03.html" aria-label="Next chapter, Antenna gain and EIRP" title="Antenna gain and EIRP"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Antenna gain and EIRP</span></a></div>
+</main>
+</div>
+<script src="search.js"></script><script src="book.js"></script>
+</body></html>

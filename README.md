@@ -22,3 +22,9 @@ python3 -m http.server --directory docs 8000
 ```
 
 Visit [localhost](http://localhost:8000/). The build generates the HTML, navigation, lab index and search data in `docs/`. Edit `assets/book.css` and `assets/book.js` for shared styling and behavior. Regenerate the pages after each change.
+
+## Reading and themes
+
+The layout takes its cues from the Rust Book. The menu opens the numbered contents. Use the brush to select Auto, Light, Rust, Coal, Navy or Ayu. Press S or / to search, Escape to close, and the left and right arrow keys to change chapters. When a slider has focus the arrows adjust it.
+
+The custom Python generator renders the chapters and keeps stable links for individual labs. Open Sans is bundled locally under the [Apache 2.0 license](assets/fonts/LICENSE.txt). Keep the font files in both the source assets and generated site.

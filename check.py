@@ -9,6 +9,11 @@ import sys
 docs = Path("docs")
 pages = {p.name: p.read_text() for p in docs.glob("*.html")}
 assert "index.html" in pages and "labs.html" in pages
+for asset in Path("assets").rglob("*"):
+    if asset.is_file():
+        assert (docs / asset.relative_to("assets")).read_bytes() == asset.read_bytes(), asset
+for url in re.findall(r'url\("([^"]+)"\)', (docs/"book.css").read_text()):
+    assert (docs / url).is_file(), url
 examples = questions = 0
 for name, page in pages.items():
     ids = re.findall(r'\sid="([^"]+)"', page)
