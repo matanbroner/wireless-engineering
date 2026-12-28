@@ -1,0 +1,36 @@
+<section id="day-one-interference" class="tabular-nums" aria-label="Combined power from two independent interferers">
+<style>
+#day-one-interference .parts{background:var(--viz-series-2);height:22px;margin-block:8px}
+#day-one-interference .parts div{background:var(--viz-series-1);height:100%}
+@media(prefers-reduced-motion:no-preference){#day-one-interference .parts div{transition:width .16s}}
+</style>
+<h3>Interference at the gNB</h3>
+<label class="form-label">Source A · <output>−90 dBm</output>
+<input class="form-range" type="range" min="-120" max="-75" value="-90"></label>
+<label class="form-label">Source B · <output>−110 dBm</output>
+<input class="form-range" type="range" min="-120" max="-75" value="-110"></label>
+<div class="viz-row"><button class="btn">Equal</button><button class="btn">10 dB apart</button><button class="btn">Reset</button></div>
+<hr>
+<div aria-live="polite">
+<h3></h3>
+<div class="parts"><div></div></div>
+<div style="display:flex;justify-content:space-between"><span class="reading"></span><span class="reading"></span></div>
+<div class="text-muted"></div>
+</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('day-one-interference'),[a,b]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),[u,v]=r.querySelectorAll('.reading')
+function draw(){
+const p=10**(a.value/10),q=10**(b.value/10),t=10*Math.log10(p+q),f=100*p/(p+q)
+x.value=a.value+' dBm';y.value=b.value+' dBm'
+r.querySelector('[aria-live] h3').textContent=t.toFixed(3)+' dBm combined'
+r.querySelector('.parts div').style.width=f+'%'
+u.textContent='A · '+f.toFixed(2)+'%';v.textContent='B · '+(100-f).toFixed(2)+'%'
+r.querySelector('.text-muted').textContent='+'+(t-Math.max(+a.value,+b.value)).toFixed(3)+' dB above the stronger source'
+}
+a.oninput=b.oninput=draw
+r.querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{if(i===2)a.value=-90;b.value=+a.value+(+a.value < -110?10:-10)*i;draw()})
+draw()
+})()
+</script>

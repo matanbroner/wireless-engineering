@@ -1,0 +1,33 @@
+<section id="uplink-density" class="tabular-nums" aria-label="Power spectral density of a flat transmit spectrum">
+<style>
+#uplink-density .area{height:140px;display:flex;align-items:end;justify-content:center;background:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 25%),var(--muted)}
+#uplink-density .ink{background:var(--viz-series-1)}
+#uplink-density .scale{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){#uplink-density .ink{transition:width .14s,height .14s}}
+</style>
+<h3>Transmit spectrum</h3>
+<label class="form-label">UE power · <output>23 dBm</output><input class="form-range" type="range" min="17" max="23" value="23"></label>
+<label class="form-label">Occupied width · <output>5 MHz</output><input class="form-range" type="range" min="5" max="20" step="0.5" value="5"></label>
+<div class="viz-row"><button class="btn" type="button">5 MHz</button><button class="btn" type="button">10 MHz</button><button class="btn" type="button">20 MHz</button><button class="btn" type="button">Reset</button></div>
+<hr>
+<div aria-live="polite"><h3></h3><div class="read"></div></div>
+<div class="text-small text-muted">40 mW/MHz</div>
+<div class="area" role="img" aria-label="Flat spectrum, with area proportional to total milliwatts"><div class="ink"></div></div>
+<div class="scale text-small"><span>−10</span><span>0</span><span>+10</span></div>
+<div class="text-center text-small">Frequency offset (MHz)</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('uplink-density'),[p,b]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),bar=r.querySelector('.ink')
+function draw(){
+let w=+b.value,m=10**(p.value/10),s=m/w
+x.value=p.value+' dBm';y.value=w+' MHz'
+bar.style.width=w*5+'%';bar.style.height=s*2.5+'%'
+r.querySelector('[aria-live] h3').textContent=(10*Math.log10(s)-60).toFixed(2)+' dBm/Hz'
+r.querySelector('.read').textContent=s.toFixed(2)+' mW/MHz · '+m.toFixed(2)+' mW total'
+}
+p.oninput=b.oninput=draw
+r.querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{if(i===3)p.value=23;b.value=[5,10,20,5][i];draw()})
+draw()
+})()
+</script>

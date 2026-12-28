@@ -1,0 +1,37 @@
+<section id="day-one-power" class="tabular-nums" aria-label="Power change and transmitter backoff">
+<style>
+#day-one-power .meter{height:18px;background:var(--muted);margin-block:6px 12px}
+#day-one-power .meter div{height:100%;background:var(--viz-series-1)}
+#day-one-power .meter:first-of-type div{opacity:.5}
+@media(prefers-reduced-motion:no-preference){#day-one-power .meter div{transition:width .16s}}
+</style>
+<h3>UE output power</h3>
+<label class="form-label">Starting power · <output>23 dBm</output>
+<input class="form-range" type="range" min="0" max="23" value="23"></label>
+<label class="form-label">Power change · <output>0 dB</output>
+<input class="form-range" type="range" min="-23" max="10" value="0"></label>
+<div class="viz-row"><button class="btn">−3 dB</button><button class="btn">−6 dB</button><button class="btn">+9 dB</button><button class="btn">Reset</button></div>
+<hr>
+<div aria-live="polite">
+<span class="reading"></span><div class="meter"><div></div></div>
+<span class="reading"></span><div class="meter"><div></div></div>
+<h3></h3>
+</div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('day-one-power')
+const [start,change]=root.querySelectorAll('input'),[x,y]=root.querySelectorAll('output'),[a,b]=root.querySelectorAll('.reading'),[m,n]=root.querySelectorAll('.meter div')
+function render(){
+const p=+start.value,d=+change.value,v=10**(p/10),w=10**((p+d)/10),max=Math.max(v,w)
+x.value=p+' dBm'; y.value=(d>0?'+':'')+d+' dB'
+a.textContent='Before · '+p+' dBm · '+v.toFixed(3)+' mW'
+b.textContent='After · '+(p+d)+' dBm · '+w.toFixed(3)+' mW'
+m.style.width=100*v/max+'%';n.style.width=100*w/max+'%'
+root.querySelector('[aria-live] h3').textContent=(w/v).toFixed(3)+'× · '+(100*w/v).toFixed(1)+'% of starting power'
+}
+start.oninput=change.oninput=render
+root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===3)start.value=23;change.value=[-3,-6,9,0][i];render()})
+render()
+})()
+</script>

@@ -1,0 +1,41 @@
+<section id="antpower" class="tabular-nums" aria-label="Transmitter power accounting">
+<style>
+#antpower .track{background:var(--muted);height:13px;margin:4px 0 10px}
+#antpower .track div{height:100%;background:var(--viz-series-1)}
+#antpower .track .equiv{background:var(--viz-series-2)}
+#antpower .ends{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){#antpower .track div{transition:width .14s}}
+</style>
+<h3>RF power and EIRP</h3>
+<label class="form-label">Transmit power · <output>23 dBm</output><input class="form-range" type="range" min="10" max="23" value="23"></label>
+<label class="form-label">Feed loss · <output>1 dB</output><input class="form-range" type="range" min="0" max="5" step=".5" value="1"></label>
+<label class="form-label">Peak directivity · <output>2 dBi</output><input class="form-range" type="range" min="0" max="20" value="2"></label>
+<label class="form-label">Radiation efficiency · <output>100%</output><input class="form-range" type="range" min="10" max="100" step="5" value="100"></label>
+<div class="viz-row"><button type="button" class="btn">20 dBi ideal</button><button type="button" class="btn">50% efficient</button><button type="button" class="btn">Reset</button></div>
+<hr>
+<div aria-live="polite">
+<h3 class="gain"></h3>
+<div class="rad"></div><div class="track"><div class="actual"></div></div>
+<div class="eirp"></div><div class="track"><div class="equiv"></div></div>
+</div>
+<div class="ends text-small"><span>−10</span><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+<div class="text-small text-center">Power (dBm)</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('antpower'),q=s=>r.querySelector(s),a=r.querySelectorAll('input'),o=r.querySelectorAll('output')
+function draw(){
+ const [p,l,d,e]=Array.from(a,x=>+x.value),loss=10*Math.log10(e/100),rad=p-l+loss,eq=rad+d
+ o.forEach((v,i)=>v.value=a[i].value+[' dBm',' dB',' dBi','%'][i])
+ const fmt=z=>z.toFixed(2)+' dBm · '+(10**(z/10)).toFixed(1)+' mW'
+ q('.gain').textContent='Peak gain · '+(d+loss).toFixed(2)+' dBi'
+ q('.rad').textContent='Radiated · '+fmt(rad)
+ q('.eirp').textContent='Peak EIRP · '+fmt(eq)
+ q('.actual').style.width=(rad+10)/60*100+'%'
+ q('.equiv').style.width=(eq+10)/60*100+'%'
+}
+a.forEach(x=>x.oninput=draw)
+r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{a.forEach((x,j)=>x.value=[[23,0,20,100],[23,0,20,50],[23,1,2,100]][i][j]);draw()})
+draw()
+})()
+</script>

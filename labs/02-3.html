@@ -1,0 +1,40 @@
+<section id="uplink-noise" class="tabular-nums" aria-label="Compare integrated signal and noise powers with a 23 dBm UE limit">
+<style>
+#uplink-noise .rail{height:16px;background:var(--muted);margin-block:5px 10px}
+#uplink-noise .rail div{height:100%;background:var(--viz-series-1)}
+#uplink-noise .rail .noise{background:var(--viz-series-2)}
+#uplink-noise .axis{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){#uplink-noise .rail div{transition:width .12s}}
+</style>
+<h3>Received power and noise</h3>
+<label class="form-label">Power at 5 MHz · <output>23 dBm</output><input class="form-range" type="range" min="16" max="23" value="23"></label>
+<label class="form-label">Bandwidth · <output>5 MHz</output><input class="form-range" type="range" min="5" max="20" step="0.5" value="5"></label>
+<label class="form-check form-switch"><input class="form-check-input" type="checkbox"><span class="form-check-label">Maintain density up to 23 dBm</span></label>
+<div class="viz-row"><button type="button" class="btn">20 MHz</button><button type="button" class="btn">3 dB headroom</button><button type="button" class="btn">Reset</button></div>
+<hr>
+<div aria-live="polite"><h3></h3><div class="tx"></div></div>
+<div class="rx"></div>
+<div class="rail"><div class="signal"></div></div>
+<div class="floor"></div>
+<div class="rail"><div class="noise"></div></div>
+<div class="axis text-small"><span>−110</span><span>−100</span><span>−90</span><span>−80</span></div>
+<div class="text-center text-small">Integrated power (dBm)</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('uplink-noise'),[p,b,h]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output')
+function draw(){
+const extra=10*Math.log10(b.value/5),tx=Math.min(23,+p.value+(h.checked?extra:0)),rx=tx-110,noise=-169+10*Math.log10(b.value*1e6)
+x.value=p.value+' dBm';y.value=b.value+' MHz'
+r.querySelector('[aria-live] h3').textContent=(rx-noise).toFixed(2)+' dB SNR'
+r.querySelector('.tx').textContent=tx.toFixed(2)+' dBm transmitted · '+Math.max(0,extra-tx+Number(p.value)).toFixed(2)+' dB SNR loss vs. 5 MHz'
+r.querySelector('.rx').textContent='Signal · '+rx.toFixed(2)+' dBm'
+r.querySelector('.floor').textContent='Noise · '+noise.toFixed(2)+' dBm'
+r.querySelector('.signal').style.width=(rx+110)/30*100+'%'
+r.querySelector('.noise').style.width=(noise+110)/30*100+'%'
+}
+p.oninput=b.oninput=h.onchange=draw
+r.querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{if(i===0)b.value=20;else{p.value=i===1?20:23;b.value=i===1?20:5;h.checked=i===1}draw()})
+draw()
+})()
+</script>

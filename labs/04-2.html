@@ -1,0 +1,39 @@
+<section id="leofreq" class="tabular-nums" aria-label="Received powers at fixed gain and fixed effective aperture">
+<style>
+#leofreq .rail{background:var(--muted);height:15px;margin:5px 0 10px}
+#leofreq .rail div{height:100%;background:var(--viz-series-1)}
+#leofreq .rail .aperture{background:var(--viz-series-2)}
+#leofreq .axis{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){#leofreq .rail div{transition:width .14s}}
+</style>
+<h3>Same UE · 24 dBm EIRP</h3>
+<label class="form-label">Carrier · <output>2 GHz</output><input class="form-range" type="range" min="1" max="4" step=".1" value="2"></label>
+<label class="form-label">Slant range · <output>550 km</output><input class="form-range" type="range" min="400" max="2500" step="10" value="550"></label>
+<div class="viz-row"><button class="btn" type="button">2 GHz</button><button class="btn" type="button">4 GHz</button><button class="btn" type="button">Reset</button></div>
+<hr>
+<div aria-live="polite">
+<h3 class="loss"></h3>
+<div class="fixed"></div><div class="rail"><div class="gain"></div></div>
+<div class="area"></div><div class="rail"><div class="aperture"></div></div>
+</div>
+<div class="axis text-small"><span>−125</span><span>−115</span><span>−105</span><span>−95</span><span>−85</span></div>
+<div class="text-small text-center">Received power (dBm)</div>
+<div class="detail text-muted"></div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('leofreq'),q=s=>r.querySelector(s),[f,d]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output')
+function draw(){
+const hz=f.value*1e9,m=d.value*1e3,loss=20*Math.log10(4*Math.PI*m*hz/299792458),g=30+20*Math.log10(f.value/2),a=54-loss,b=24+g-loss
+x.value=f.value+' GHz';y.value=d.value+' km'
+q('.loss').textContent=loss.toFixed(2)+' dB free-space loss'
+q('.fixed').textContent='Fixed 30 dBi · '+a.toFixed(2)+' dBm'
+q('.area').textContent='Fixed 1.788 m² · '+b.toFixed(2)+' dBm'
+q('.gain').style.width=(a+125)*2.5+'%';q('.aperture').style.width=(b+125)*2.5+'%'
+q('.detail').textContent='Gain at fixed effective aperture · '+g.toFixed(2)+' dBi'
+}
+f.oninput=d.oninput=draw
+r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)d.value=550;f.value=i===1?4:2;draw()})
+draw()
+})()
+</script>

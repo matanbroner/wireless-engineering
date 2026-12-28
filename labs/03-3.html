@@ -1,0 +1,41 @@
+<section id="antsep" class="tabular-nums" aria-label="Receive array signal and interference power">
+<style>
+#antsep .rail{background:var(--muted);height:13px;margin:4px 0 10px}
+#antsep .rail div{height:100%;background:var(--viz-series-1)}
+#antsep .rail .other{background:var(--viz-series-2)}
+#antsep .rail .floor{background:var(--muted-foreground);width:48%}
+#antsep .axis{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){#antsep .rail div{transition:width .14s}}
+</style>
+<h3>Two UEs on the same resources</h3>
+<label class="form-label">Receive elements · <output>4</output><input class="form-range" type="range" min="1" max="32" value="4"></label>
+<label class="form-label">Interferer offset · <output>0°</output><input class="form-range" type="range" min="0" max="45" step=".5" value="0"></label>
+<div class="viz-row"><button class="btn" type="button">Same angle</button><button class="btn" type="button">10° apart</button><button class="btn" type="button">Reset</button></div>
+<hr>
+<div aria-live="polite">
+<h3 class="ratio"></h3>
+<div class="want"></div><div class="rail"><div class="signal"></div></div>
+<div class="intr"></div><div class="rail"><div class="other"></div></div>
+<div>Noise · −116 dBm</div><div class="rail"><div class="floor"></div></div>
+</div>
+<div class="axis text-small"><span>−140</span><span>−130</span><span>−120</span><span>−110</span><span>−100</span><span>−90</span></div>
+<div class="text-center text-small">Combined output power (dBm)</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('antsep'),q=s=>r.querySelector(s),[n,a]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output')
+function draw(){
+ const k=+n.value,t=+a.value,u=Math.PI/2*Math.sin(t*Math.PI/180),f=t?(Math.sin(k*u)/(k*Math.sin(u)))**2:1
+ x.value=k;y.value=t+'°'
+ const wanted=-106+10*Math.log10(k),inter=wanted+10*Math.log10(Math.max(1e-20,f))
+ q('.ratio').textContent=(10*Math.log10(k/(k*f+0.1))).toFixed(2)+' dB SINR'
+ q('.want').textContent='Desired UE · '+wanted.toFixed(2)+' dBm'
+ q('.intr').textContent='Interferer · '+(f<1e-12?'ideal null':inter.toFixed(2)+' dBm')
+ q('.signal').style.width=(wanted+140)*2+'%'
+ q('.other').style.width=Math.max(0,(inter+140)*2)+'%'
+}
+n.oninput=a.oninput=draw
+r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)n.value=4;a.value=i===1?10:0;draw()})
+draw()
+})()
+</script>

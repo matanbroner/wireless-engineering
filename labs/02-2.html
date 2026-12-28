@@ -1,0 +1,34 @@
+<section id="uplink-grid" class="tabular-nums" aria-label="NR allocation in time and frequency">
+<style>
+#uplink-grid .map{display:flex;align-items:flex-start;height:136px;background:var(--muted)}
+#uplink-grid .cells{background:linear-gradient(to right,var(--background) 1px,transparent 1px),linear-gradient(to bottom,var(--background) 1px,transparent 1px),var(--viz-series-1)}
+#uplink-grid .axis{display:flex;justify-content:space-between}
+</style>
+<h3>One NR allocation · 23 dBm</h3>
+<label class="form-label">Grant · <output>10 RBs</output><input class="form-range" type="range" min="1" max="20" value="10"></label>
+<label class="form-label">Duration · <output>7 symbols</output><input class="form-range" type="range" min="1" max="14" value="7"></label>
+<div class="viz-row"><button class="btn" type="button" aria-pressed="true">15 kHz</button><button class="btn" type="button" aria-pressed="false">30 kHz</button><button type="button" class="btn">Reset</button></div>
+<hr>
+<div aria-live="polite"><h3></h3><div class="read"></div><div class="count"></div></div>
+<div class="text-small text-muted">Frequency → 7.2 MHz full scale</div>
+<div class="map" role="img" aria-label="Each colored cell spans one RB and one OFDM symbol, with one row per symbol"><div class="cells"></div></div>
+<div class="text-small text-muted">14 symbol rows · 12 REs per colored cell</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('uplink-grid'),[n,t]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),btn=r.querySelectorAll('button'),c=r.querySelector('.cells')
+let f=15
+function draw(){
+const k=12*n.value,b=k*f/1000
+x.value=n.value+(+n.value===1?' RB':' RBs');y.value=t.value+(+t.value===1?' symbol':' symbols')
+c.style.width=b/7.2*100+'%';c.style.height=t.value/14*100+'%';c.style.backgroundSize=(100/n.value)+'% 100%,100% '+(100/t.value)+'%'
+r.querySelector('[aria-live] h3').textContent=b.toFixed(2)+' MHz · '+(23-10*Math.log10(b*1e6)).toFixed(2)+' dBm/Hz'
+r.querySelector('.read').textContent=k+' tones · '+(23-10*Math.log10(k)).toFixed(2)+' dBm per tone'
+r.querySelector('.count').textContent=k*t.value+' REs before overhead'
+btn[0].setAttribute('aria-pressed',String(f===15));btn[1].setAttribute('aria-pressed',String(f===30))
+}
+n.oninput=t.oninput=draw
+btn.forEach((e,i)=>e.onclick=()=>{f=i===1?30:15;if(i===2){n.value=10;t.value=7}draw()})
+draw()
+})()
+</script>

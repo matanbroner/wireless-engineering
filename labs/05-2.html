@@ -1,0 +1,45 @@
+<section id="thermalsamples" class="tabular-nums" aria-label="Sampled tone with additive Gaussian noise and ideal gain">
+<style>
+#thermalsamples .wave{display:block;width:100%;height:204px}
+#thermalsamples .wave text{fill:var(--foreground);font-size:12px}
+</style>
+<h3>Signal plus noise · 1.8 MHz</h3>
+<label class="form-label">Signal at input · <output>−110 dBm</output><input class="form-range" type="range" min="-120" max="-90" value="-110"></label>
+<label class="form-label">Ideal gain · <output>0 dB</output><input class="form-range" type="range" min="0" max="100" step="5" value="0"></label>
+<div class="viz-row"><button type="button" class="btn">+100 dB</button><button type="button" class="btn">New noise</button><button type="button" class="btn">Reset</button></div>
+<hr>
+<div aria-live="polite"><h3 class="ratio"></h3><div class="power"></div></div>
+<svg class="wave" role="img" aria-label="One hundred and twenty-eight noisy samples normalized to the RMS amplitude of the clean tone. The dashed trace is the original tone."></svg>
+<div class="text-small text-muted">Solid · received samples　 Dashed · clean tone</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('thermalsamples'),q=s=>r.querySelector(s),[p,g]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),svg=q('.wave')
+let seed=7
+function draw(){
+let state=seed
+function rand(){state=(Math.imul(1664525,state)+1013904223)>>>0;return (state+.5)/4294967296}
+const noise=10*Math.log10(1.380649e-23*290*1.8e6*1000)+5,G=+g.value,P=+p.value,snr=P-noise
+x.value=P+' dBm';y.value=G+' dB'
+const a=[],b=[],sigma=10**(-snr/20)
+let energy=0
+for(let i=0;i<128;i++){
+ const v=Math.sqrt(2)*Math.sin(2*Math.PI*i/32),z=sigma*Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand())
+ energy+=z*z;a.push(v);b.push(v+z)
+}
+q('.ratio').textContent=snr.toFixed(2)+' dB expected · '+(-10*Math.log10(energy/128)).toFixed(2)+' dB sampled'
+q('.power').textContent='Output signal '+(P+G)+' dBm · noise '+(noise+G).toFixed(2)+' dBm'
+const w=Math.floor(svg.getBoundingClientRect().width)||320,l=64,t=8,rt=w-16,bt=152,lim=Math.ceil(Math.max(...b.map(Math.abs),1.5)),X=i=>l+6+i*(rt-l-12)/127,Y=v=>80-v*66/lim
+svg.setAttribute('viewBox','0 0 '+w+' 204')
+let h='<rect data-chart-frame="" x="64" y="8" width="'+(rt-l)+'" height="144" fill="none" stroke="var(--border)"/><path d="M64 80 H'+rt+'" stroke="var(--border)"/>'
+for(let j of [-lim,0,lim])h+='<text x="54" text-anchor="end" y="'+(Y(j)+4)+'">'+j+'</text>'
+for(let i of [0,42,84,127])h+='<text x="'+X(i)+'" text-anchor="middle" y="170">'+i+'</text>'
+h+='<text class="axis-title" data-axis="x" x="'+((l+rt)/2)+'" y="192" text-anchor="middle">Sample index</text><text class="axis-title" data-axis="y" text-anchor="middle" transform="translate(14 80) rotate(-90)">Amplitude / tone RMS</text>'
+function path(arr){return arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(2)+' '+Y(v).toFixed(2)).join('')}
+svg.innerHTML=h+'<path fill="none" stroke="var(--viz-series-1)" stroke-width="1.7" d="'+path(b)+'"/><path fill="none" stroke="var(--foreground)" stroke-width="1.6" stroke-dasharray="4 3" d="'+path(a)+'"/>'
+}
+p.oninput=g.oninput=draw
+r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===0)g.value=100;if(i===1)seed++;if(i===2){seed=7;g.value=0;p.value=-110}draw()})
+draw();if(typeof ResizeObserver!=='undefined')new ResizeObserver(draw).observe(svg)
+})()
+</script>

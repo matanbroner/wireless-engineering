@@ -1,0 +1,37 @@
+<section id="thermalchain" class="tabular-nums" aria-label="Cascaded receiver noise figure by component order">
+<style>
+#thermalchain .track{height:16px;background:var(--muted);margin:4px 0 10px}
+#thermalchain .track div{height:100%;background:var(--viz-series-1)}
+#thermalchain .track .second{background:var(--viz-series-2)}
+#thermalchain .axis{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){#thermalchain .track div{transition:width .14s}}
+</style>
+<h3>Receiver stage order</h3>
+<label class="form-label">Filter insertion loss · <output>3 dB</output><input class="form-range" type="range" min="0" max="6" value="3" step=".5"></label>
+<label class="form-label">LNA gain · <output>20 dB</output><input class="form-range" type="range" min="0" max="35" value="20"></label>
+<div class="viz-row"><button class="btn" type="button">0 dB loss</button><button class="btn" type="button">30 dB gain</button><button class="btn" type="button">Reset</button></div>
+<hr>
+<div aria-live="polite"><h3 class="diff"></h3>
+<div class="a"></div><div class="track"><div class="first"></div></div>
+<div class="b"></div><div class="track"><div class="second"></div></div>
+</div>
+<div class="axis text-small"><span>0</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20</span></div>
+<div class="text-center text-small">Cascaded noise figure (dB)</div>
+<div class="text-small text-muted">LNA NF 1 dB · Downstream NF 10 dB · Filter 290 K</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('thermalchain'),q=s=>r.querySelector(s),[l,g]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output')
+function draw(){
+const L=10**(l.value/10),G=10**(g.value/10),F=10**.1,A=10*Math.log10(L*(F+9/G)),B=10*Math.log10(F+(L-1)/G+9*L/G)
+x.value=l.value+' dB';y.value=g.value+' dB'
+q('.diff').textContent=Math.max(0,A-B).toFixed(2)+' dB SNR advantage with LNA first'
+q('.a').textContent='Filter → LNA → backend · '+A.toFixed(2)+' dB'
+q('.b').textContent='LNA → filter → backend · '+B.toFixed(2)+' dB'
+q('.first').style.width=A*5+'%';q('.second').style.width=B*5+'%'
+}
+g.oninput=l.oninput=draw
+r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===0)l.value=0;if(i===1)g.value=30;if(i===2){g.value=20;l.value=3}draw()})
+draw()
+})()
+</script>

@@ -1,0 +1,39 @@
+<section id="thermalgrant" class="tabular-nums" aria-label="Thermal noise and uplink margin for a fixed received signal">
+<style>
+#thermalgrant .rail{height:14px;background:var(--muted);margin:4px 0 10px}
+#thermalgrant .rail div{height:100%;background:var(--viz-series-1)}
+#thermalgrant .rail .noise{background:var(--viz-series-2)}
+#thermalgrant .ticks{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){#thermalgrant .rail div{transition:width .14s}}
+</style>
+<h3>30° uplink · 290 K</h3>
+<label class="form-label">Grant · <output>10 RBs</output><input class="form-range" type="range" min="1" max="50" value="10"></label>
+<label class="form-label">Receiver NF · <output>5 dB</output><input class="form-range" type="range" min="0" max="10" step="0.5" value="5"></label>
+<div class="viz-row"><button class="btn" type="button">7 RBs</button><button class="btn" type="button">8 RBs</button><button class="btn" type="button">Reset</button></div>
+<label class="form-check form-switch"><input type="checkbox" class="form-check-input"><span class="form-check-label">Round thermal density to −174 dBm/Hz</span></label>
+<hr>
+<div aria-live="polite">
+<h3 class="snr"></h3><div class="density"></div>
+<div class="text-small text-muted">Target 3 dB · Fixed signal −104.405 dBm</div>
+<div class="rail"><div style="width:63.9875%"></div></div>
+<div class="total"></div><div class="rail"><div class="noise"></div></div>
+</div>
+<div class="ticks text-small"><span>−130</span><span>−120</span><span>−110</span><span>−100</span><span>−90</span></div>
+<div class="text-center text-small">Input-referred power (dBm)</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('thermalgrant'),q=s=>r.querySelector(s),[n,f,c]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output')
+function draw(){
+const d=(c.checked?-174:10*Math.log10(1.380649e-23*290*1000))+(+f.value),hz=n.value*180000,N=d+10*Math.log10(hz),snr=-104.40542938269431-N,m=snr-3
+x.value=n.value+(+n.value===1?' RB':' RBs');y.value=f.value+' dB'
+q('.snr').textContent=snr.toFixed(3)+' dB SNR · '+(m>=0?'+':'')+m.toFixed(3)+' dB margin'
+q('.density').textContent=(hz/1e6).toFixed(2)+' MHz · '+d.toFixed(3)+' dBm/Hz'
+q('.total').textContent='Total noise · '+N.toFixed(3)+' dBm'
+q('.noise').style.width=(N+130)*2.5+'%'
+}
+n.oninput=f.oninput=c.onchange=draw
+r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{n.value=[7,8,10][i];if(i===2){f.value=5;c.checked=false}draw()})
+draw()
+})()
+</script>

@@ -1,0 +1,40 @@
+<section id="day-one-grant" class="tabular-nums" aria-label="Effect of grant size on power per resource block">
+<style>
+#day-one-grant .strip{height:30px;display:flex;gap:0;background:var(--muted);margin-block:6px 12px}
+#day-one-grant .strip div{flex:1;background:var(--viz-series-1)}
+#day-one-grant .strip div:nth-child(n+2){opacity:.28} #day-one-grant .strip div:nth-child(even){opacity:.5}
+</style>
+<h3>Power per RB</h3>
+<label class="form-label">Total UE power · <output>23 dBm</output>
+<input class="form-range" type="range" min="10" max="23" value="23"></label>
+<label class="form-label">Uplink grant · <output>10 RBs</output>
+<input class="form-range" type="range" min="1" max="100" value="10"></label>
+<div class="viz-row"><button class="btn">20 RBs</button><button class="btn">40 RBs</button><button class="btn">Reset</button></div>
+<hr>
+<div aria-live="polite">
+<span class="reading"></span><div class="strip" aria-hidden="true"></div>
+<span class="reading"></span><div class="strip" aria-hidden="true"></div>
+<h3></h3><div class="text-muted"></div>
+</div>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('day-one-grant'),[p,n]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),[a,b]=r.querySelectorAll('.reading'),[s,t]=r.querySelectorAll('.strip')
+function blocks(node,count){
+node.replaceChildren(...Array.from({length:count},()=>document.createElement('div')))
+}
+blocks(s,10)
+function draw(){
+const k=+n.value,v=+p.value,base=10**(v/10),delta=10*Math.log10(10/k)
+x.value=v+' dBm';y.value=k+' RB'+(k===1?'':'s')
+a.textContent='10 RBs · '+(base/10).toFixed(2)+' mW per RB'
+b.textContent=y.value+' · '+(base/k).toFixed(2)+' mW per RB'
+blocks(t,k)
+r.querySelector('[aria-live] h3').textContent=(v-10*Math.log10(k)).toFixed(2)+' dBm per RB'
+r.querySelector('.text-muted').textContent=(delta>0?'+':'')+delta.toFixed(2)+' dB vs. 10 RBs at '+v+' dBm total'
+}
+p.oninput=n.oninput=draw
+r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)p.value=23;n.value=[20,40,10][i];draw()})
+draw()
+})()
+</script>

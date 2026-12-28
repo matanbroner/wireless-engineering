@@ -1,0 +1,18 @@
+[
+["RF fundamentals","Thinking in dB and dBm","Why does a larger uplink grant sometimes make a phone harder to hear?","2026-12-24"],
+["RF fundamentals","Power spectral density","Follow a fixed power budget across subcarriers, resource blocks and bandwidth.","2026-12-25"],
+["RF fundamentals","Antenna gain and EIRP","How can 200 mW reach a receiver as effectively as a 20 W isotropic transmitter?","2026-12-26"],
+["RF fundamentals","Path loss and link budgets","Build a phone-to-satellite uplink and size a grant as the satellite crosses the sky.","2026-12-27"],
+["Receiver & interference","Thermal noise and noise figure","Why adding 100 dB of gain to a weak signal can leave decoding just as difficult.","2026-12-28"],
+["Receiver & interference","SNR, SINR and interference"],
+["Receiver & interference","Uplink power control and PHR"],
+["Waveforms","Complex signals and I/Q"],
+["Waveforms","Modulation and constellations"],
+["Waveforms","Amplifiers, clipping and EVM"],
+["Waveforms","Fourier transforms"],
+["Waveforms","OFDM and cyclic prefixes"],
+["Waveforms","PAPR and DFT-s-OFDM"],
+["Cellular systems","Fading, multipath and Doppler"],
+["Cellular systems","Link adaptation, MCS and BLER"],
+["Cellular systems","Capstone · Uplink scheduling"]
+]
