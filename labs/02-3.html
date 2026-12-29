@@ -1,4 +1,4 @@
-<section id="uplink-noise" class="tabular-nums" aria-label="Compare integrated signal and noise powers with a 23 dBm UE limit">
+<section id="uplink-noise" class="tabular-nums" aria-label="Compare integrated signal and noise powers with a phone limited to 23 dBm">
 <style>
 #uplink-noise .rail{height:16px;background:var(--muted);margin-block:5px 10px}
 #uplink-noise .rail div{height:100%;background:var(--viz-series-1)}
@@ -9,7 +9,7 @@
 <h3>Received power and noise</h3>
 <label class="form-label">Power at 5 MHz · <output>23 dBm</output><input class="form-range" type="range" min="16" max="23" value="23"></label>
 <label class="form-label">Bandwidth · <output>5 MHz</output><input class="form-range" type="range" min="5" max="20" step="0.5" value="5"></label>
-<label class="form-check form-switch"><input class="form-check-input" type="checkbox"><span class="form-check-label">Maintain density up to 23 dBm</span></label>
+<label class="form-check form-switch"><input class="form-check-input" type="checkbox"><span class="form-check-label">Keep power per MHz constant up to 23 dBm</span></label>
 <div class="viz-row"><button type="button" class="btn">20 MHz</button><button type="button" class="btn">3 dB headroom</button><button type="button" class="btn">Reset</button></div>
 <hr>
 <div aria-live="polite"><h3></h3><div class="tx"></div></div>

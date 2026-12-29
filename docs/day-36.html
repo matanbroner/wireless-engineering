@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="How far off frequency will a satellite transmission be if a correction arrives late?">
-<title>NTN frequency compensation - Wireless Engineering</title>
+<title>Correcting frequency shifts from orbit - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" aria-current="page"><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" aria-current="page"><b>36.</b> Correcting frequency shifts from orbit</a>
 <div class="sections"><a href="#propagate-an-old-correction"><b>36.1.</b> What happens between corrections?</a><a href="#scale-by-carrier"><b>36.2.</b> From the downlink carrier to the uplink</a><a href="#measure-bin-leakage"><b>36.3.</b> Power that escapes the intended bin</a><a href="#at-the-engineering-review"><b>36.4.</b> What should the frequency trace record?</a><a href="#check-your-understanding"><b>36.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>36.6.</b> Explain it aloud</a></div>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,17 +97,18 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">NTN frequency compensation</a></h1>
+<h1 id="title"><a href="#title">Correcting frequency shifts from orbit</a></h1>
 
-<article><p>A receiver updates its frequency correction every 100 ms. At each update a monitoring task reads the remaining frequency error and records zero. It does this faithfully throughout a satellite pass. Near the middle of the pass, could the receiver still spend a quarter of each update interval outside its 50 Hz tolerance?</p>
-<p>In a non-terrestrial network (NTN), the orbit and the phone’s location let us predict much of the signal’s travel time and frequency shift. Every prediction comes with an <em>epoch</em>, the instant it describes. The radio may use it considerably later. An accurate number for one instant, beam or carrier can be a poor correction for another.</p>
+<article><p>A satellite’s motion shifts the frequency a phone receives. To keep a steady tone at the right frequency, the phone updates its correction every 100 ms. Just after each update, a monitoring task reads the remaining frequency error and records zero. It does this faithfully throughout the pass. Near the middle of the pass, could the receiver still spend a quarter of each update interval outside its 50 Hz tolerance?</p>
+<p>Cellular systems that use satellites or airborne platforms are called <em>non-terrestrial networks</em> (NTNs). For a satellite link, the orbit and the phone’s location let us predict much of the signal’s travel time and frequency shift. Every prediction has an <em>epoch</em>, the instant it describes. The radio may use it considerably later.</p>
 <h2 id="propagate-an-old-correction"><a href="#propagate-an-old-correction">What happens between corrections?</a></h2>
-<p>Near the middle of the <a href="day-34.html">straight-line pass</a>, the Doppler shift sweeps through zero at its fastest rate. The magnitude of that rate is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f_cv^2/(ch)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>c</mi></msub><annotation encoding="application/x-tex">f_c</annotation></semantics></math> is the carrier frequency, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> the satellite’s speed, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> the speed of light and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> the altitude. At 7.5 km/s, 2 GHz and 550 km, it comes to roughly 680 Hz/s.</p>
+<p>Near the middle of the <a href="day-34.html#differentiate-the-path">straight-line pass</a>, the Doppler shift sweeps through zero at its fastest rate. We can estimate that rate from the closing speed we worked out there. At time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> the closing speed is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>v</mi><mn>2</mn></msup><mi>t</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">-v^2t/r</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> is the satellite’s speed and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is the distance to the phone. For a few moments around the crossing that distance hardly changes, so we can use the satellite’s altitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</p>
+<p>Each second the closing speed drops by about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">v^2/h</annotation></semantics></math>. Divide by the wavelength to get the change in frequency per second. At 7.5 km/s and 550 km altitude, we get about 102 m/s less closing speed each second. On a 2 GHz carrier with a wavelength of 0.15 m, that comes to roughly 680 Hz/s.</p>
 <p>Imagine the receiver holds each correction until the next one arrives. During that short wait we can treat the rate as constant. Multiply it by the elapsed time in seconds to get the size of the remaining frequency error, often called the <em>residual</em>.</p>
 <figure class="plate" id="fig-stale"><svg role="img" aria-label="Error grows at 680 Hz per second between 100 ms updates. In each interval it spends about 26 ms above 50 Hz before resetting." viewBox="0 0 400 242" stroke-linejoin="round" stroke-linecap="round"><text x="15" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Frequency error (Hz)</text><polyline points="45,182 372,182" fill="none" stroke="var(--table)" stroke-width="1"/><text x="37" y="186" fill="var(--quiet)" text-anchor="end" font-size="14">0</text><polyline points="45,133.25 372,133.25" fill="none" stroke="var(--table)" stroke-width="1"/><text x="37" y="137.25" fill="var(--quiet)" text-anchor="end" font-size="14">25</text><polyline points="45,84.5 372,84.5" fill="none" stroke="var(--ochre)" stroke-width="1" stroke-dasharray="4 3"/><text x="37" y="88.5" fill="var(--ochre)" text-anchor="end" font-size="14">50</text><polyline points="45,49.4 372,49.4" fill="none" stroke="var(--table)" stroke-width="1"/><text x="37" y="53.4" fill="var(--quiet)" text-anchor="end" font-size="14">68</text><polyline points="45,182 153,49.4 153,182" fill="none" stroke="var(--links)" stroke-width="2.2"/><rect x="124.41" y="49" width="28.59" height="133" fill="var(--ochre)" fill-opacity="0.13" stroke="var(--ochre)" stroke-width="0"/><polyline points="153,182 261,49.4 261,182" fill="none" stroke="var(--links)" stroke-width="2.2"/><rect x="232.41" y="49" width="28.59" height="133" fill="var(--ochre)" fill-opacity="0.13" stroke="var(--ochre)" stroke-width="0"/><polyline points="261,182 369,49.4 369,182" fill="none" stroke="var(--links)" stroke-width="2.2"/><rect x="340.41" y="49" width="28.59" height="133" fill="var(--ochre)" fill-opacity="0.13" stroke="var(--ochre)" stroke-width="0"/><text x="45" y="202" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="153" y="202" fill="currentColor" text-anchor="middle" font-size="14">100</text><text x="261" y="202" fill="currentColor" text-anchor="middle" font-size="14">200</text><text x="369" y="202" fill="currentColor" text-anchor="middle" font-size="14">300</text><text x="210" y="230" fill="var(--quiet)" text-anchor="middle" font-size="14">Time (ms)</text></svg><figcaption><a href="#fig-stale">Figure 36.1</a> &ensp;The correction brings the error back to zero every 100 ms. The shaded part of each ramp is the time spent outside the 50 Hz tolerance. A monitor that samples only at the foot of each ramp misses every excursion.</figcaption></figure>
 <p>The error reaches 50 Hz after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>/</mi><mn>680</mn></mrow><annotation encoding="application/x-tex">50/680</annotation></semantics></math> seconds, about 73.5 ms. That leaves 26.5 ms out of every 100 ms over the limit. The monitor and the receiver can agree perfectly at every recorded instant. It’s their shared schedule that keeps the problem out of the log.</p>
 <h3 id="predicting-to-the-instant-of-use"><a href="#predicting-to-the-instant-of-use">Predicting to the instant of use</a></h3>
-<p>Instead of holding the last estimate, keep the frequency <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>0</mn></msub><annotation encoding="application/x-tex">f_0</annotation></semantics></math>, its epoch <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math> and a signed slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> in hertz per second. If we know the radio will transmit at time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, we can aim for the frequency it will need then.</p>
+<p>The phone faces the same timing problem when it sends a reply. It can prepare a correction ahead of time by keeping the frequency <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>0</mn></msub><annotation encoding="application/x-tex">f_0</annotation></semantics></math>, its epoch <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math> and a signed slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> in hertz per second. If the radio will transmit at time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, we can aim for the frequency it will need then.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≃</mo><msub><mi>f</mi><mn>0</mn></msub><mo>+</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f(t)\simeq f_0+s(t-t_0).</annotation></semantics></math></p>
 <p>Suppose the true slope has a magnitude of 680 Hz/s and we estimate 650 Hz/s with the correct sign. After 100 ms we’ve missed by just 3 Hz. Now let our transmit timestamp be off by 10 ms. At the estimated slope that alone contributes 6.5 Hz of error, enough to outweigh the error in our slope. Better orbit data would still leave us with the clock problem.</p>
 <p>The straight line works while the slope changes little. Further ahead we need to follow the changing geometry. One way to tell what’s going wrong is to plot the residual against the age of each prediction, keeping approach and departure separate. A slope error grows with age. A sign error tends to stand out where the predicted shift itself is large.</p>
@@ -151,9 +152,9 @@ def measure(x, y):
 
 x, y = 1.6, 30
 print(measure(x, y))</code></pre></details>
-<p>The uplink shift is 24 kHz. Turning the frequency down by 30 kHz would leave you 6 kHz low. In a trace, separate oscillator error from motion and check which corrections the feeder link has already applied. A logged residual may have had some of the Doppler shift removed before you ever see it.</p>
+<p>The uplink shift is 24 kHz. Turning the frequency down by 30 kHz would leave the signal 6 kHz low. A log of frequency errors can also include drift in the radio’s own oscillator. If a satellite relays the signal to a ground station, check which corrections that station applies to the <a href="day-35.html#build-a-two-way-timeline">feeder link</a> before it records the remaining error.</p>
 <h2 id="measure-bin-leakage"><a href="#measure-bin-leakage">Power that escapes the intended bin</a></h2>
-<p>What does the receiver lose if a little frequency error gets through? A fast Fourier transform (FFT) bin measures one frequency. Divide the residual in hertz by the spacing between bins to see how far a tone has wandered from its intended bin. At 15 kHz spacing, a 1,000 Hz error puts the tone about a fifteenth of a bin off center.</p>
+<p>What does the receiver lose if a little frequency error gets through? The receiver uses a <a href="day-11.html">fast Fourier transform</a> (FFT) to separate the tones in a block of samples. Each output, called a <em>bin</em>, measures the contribution at one frequency. Divide the residual in hertz by the spacing between bins to see how far a tone has wandered from its intended bin. At 15 kHz spacing, a 1,000 Hz error puts the tone about a fifteenth of a bin off center.</p>
 <p>Take 64 equally weighted samples of a unit tone and measure the fraction of its power the intended bin still collects. The rest appears in other bins. If you double the spacing while leaving the error at 1,000 Hz, would you expect half as much power to leak away?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Power outside desired bin (%)">
 <h3>Experiment 3. Power outside desired bin (%)</h3>
@@ -177,7 +178,7 @@ print(measure(x, y))</code></pre></details>
 <p>At 15 kHz spacing about 1.45% leaks out. At 30 kHz it’s about 0.36%. Close to the bin center, halving the fractional offset cuts the leakage to about a quarter. The 45 kHz slider setting is for comparison only. A real choice of spacing also affects guard time, processing and scheduling.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">What should the frequency trace record?</a></h2>
 <p>Move one of the monitor’s readings to just <em>before</em> the next update. In our example this tiny scheduling change takes the reported error from zero to nearly 68 Hz.</p>
-<p>To reconstruct what happened, put the epoch of the orbit data (ephemeris), the packet arrival time and the predicted transmit time on one clock. Keep separate records for the phone-to-satellite and ground-to-satellite links. For each, record the carrier, the sign convention, the correction applied and the error left over.</p>
+<p>To reconstruct what happened, put three times on the same clock. What instant did the orbit data (the <em>ephemeris</em>) describe? When did the phone receive those data? When did the radio use the correction? Keep separate records for the phone-to-satellite and ground-to-satellite links. For each, record the carrier, the sign convention, the correction applied and the error left over.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. How much error builds up in 40 ms at 500 Hz/s?</summary><p>Forty milliseconds is 0.04 seconds. Multiply by 500 to get 20 Hz.</p></details>
 <details class="question"><summary>2. Why might the residual jump when the beam changes?</summary><p>The two beams may use different reference times or leave different parts of the correction to the phone. Check for a common term applied twice or skipped entirely before suspecting the oscillator.</p></details>
@@ -189,8 +190,8 @@ print(measure(x, y))</code></pre></details>
 <p><label class="check"><input type="checkbox">I can predict the frequency error from a stale correction or a change in carrier.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/17.11.00_60/ts_138300v171100p.pdf">3GPP TS 38.300 · NR architecture and NTN</a> · <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf">3GPP TS 38.213 · NR control procedures</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 36 · 15–20 min</small></div><p><a href="day-37.html">Next chapter — Case study — a rising noise floor</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-35.html" aria-label="Previous chapter, Timing advance and long delays" title="Timing advance and long delays"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Timing advance and long delays</span></a><a class="arrow next" rel="next" href="day-37.html" aria-label="Next chapter, Case study — a rising noise floor" title="Case study — a rising noise floor"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Case study — a rising noise floor</span></a></div>
+<small>Chapter 36 · 15–20 min</small></div><p><a href="day-37.html">Next chapter — Case study — a rise in measured noise</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-35.html" aria-label="Previous chapter, Timing advance and long delays" title="Timing advance and long delays"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Timing advance and long delays</span></a><a class="arrow next" rel="next" href="day-37.html" aria-label="Next chapter, Case study — a rise in measured noise" title="Case study — a rise in measured noise"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Case study — a rise in measured noise</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

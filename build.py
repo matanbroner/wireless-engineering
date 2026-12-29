@@ -93,7 +93,15 @@ for i in days:
     def insert(m):
         n=int(m[1]);lab=sweeps.get(n) or Path(f'labs/{i:02}-{n}.html').read_text()
         label=re.search(r'<h3>([^<]+)</h3>',lab)[1]
-        labs.append([i,n,label]);return f'<div class="lab" id="lab-{n}">{lab.replace("<h3>", "<h3>Experiment " + str(n) + ". ", 1)}</div>'
+        # In the index, pair a sweep's readout (e.g. "Difference (dB)")
+        # with the question it answers. The first five chapters have named labs.
+        topic = ''
+        if n in sweeps:
+            preceding = re.findall(r'<h2 id="[^"]+">(.*?)</h2>', content[:m.start()])
+            if preceding:
+                topic = simple(preceding[-1])
+        labs.append([i,n,label,topic])
+        return f'<div class="lab" id="lab-{n}">{lab.replace("<h3>", "<h3>Experiment " + str(n) + ". ", 1)}</div>'
     content=re.sub(r'<div data-lab="(\d+)">\s*</div>',insert,content)
     assert '@lab' not in content and 'data-lab=' not in content and len(toc)>2
     content = re.sub(r'<pre class="(\w+)">.*?</pre>', code_block, content, flags=re.S)
@@ -114,14 +122,16 @@ labtoc = []
 for i in days:
     lablist += f'<h2 id="day-{i}">{i}. {path_title(i)}</h2><ol>'
     labtoc.append((f'day-{i}', f'Chapter {i}'))
-    for d, n, label in labs:
+    for d, n, label, topic in labs:
         if d == i:
             url = link(i) + f'#lab-{n}'
-            lablist += f'<li><a class="lablink" href="{url}">{esc(label)}</a></li>'
-            search.append([label, url, 'Interactive lab · ' + course[i-1][1], i])
+            name = topic or label
+            readout = f' <small>· {esc(label)}</small>' if topic else ''
+            lablist += f'<li><a class="lablink" href="{url}">{esc(name)}</a>{readout}</li>'
+            search.append([name, url, 'Interactive lab · ' + label + ' · ' + course[i-1][1], i])
     lablist += '</ol>'
-pages[0] = ('Lab index', f'{len(labs)} interactive experiments from {len(days)} chapters. '
-            'Each link opens the experiment alongside its Python implementation.', lablist, labtoc)
+pages[0] = ('Lab index', f'{len(labs)} experiments in {len(days)} chapters. '
+            'Choose a question to try it in your browser. Open View Python below the plot to see the calculation.', lablist, labtoc)
 contents = illustrated(Path('preface.md').read_text(), 0)
 last = None
 for j in days:

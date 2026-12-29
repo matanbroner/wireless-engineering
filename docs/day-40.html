@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="How wide a grant would you give a phone that has reached its power limit?">
+<meta name="description" content="How much bandwidth should a phone use when it has reached its power limit?">
 <title>Capstone — simulate a power-limited uplink - Wireless Engineering</title>
 <script>
 try {
@@ -23,56 +23,56 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" aria-current="page"><b>40.</b> Capstone — simulate a power-limited uplink</a>
 <div class="sections"><a href="#establish-the-physical-limit"><b>40.1.</b> Where the power runs out</a><a href="#pick-the-format-with-an-explicit-cost"><b>40.2.</b> Which format wins on the first try?</a><a href="#run-a-queue-with-harq"><b>40.3.</b> A queue with one retry per block</a><a href="#auditing-a-simulation-run"><b>40.4.</b> Auditing a simulation run</a><a href="#at-the-engineering-review"><b>40.5.</b> Which change would you ship?</a><a href="#check-your-understanding"><b>40.6.</b> Check your understanding</a><a href="#explain-it-aloud"><b>40.7.</b> Explain it aloud</a></div></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
@@ -99,13 +99,14 @@ try {
 </div>
 <h1 id="title"><a href="#title">Capstone — simulate a power-limited uplink</a></h1>
 
-<article><p>Give the phone sixteen resource blocks and it needs 303 retries in one second. Give it eighteen and the retry count drops to 23. That looks like a pretty good return on two extra blocks, until you notice that the phone has 70,740 more bytes stuck in its queue.</p>
-<p>You can reproduce both runs on your phone. In the last chapter we chose the error rates and worked out the consequences. This time we’ll let the scheduler pick a format and follow the upload for 1,000 slots, one millisecond at a time. By the end we’ll be able to account for every one of those 70,740 bytes.</p>
-<p>The error curves here belong to a teaching model. To predict the performance of a particular modem, you’d replace them with measurements from that modem.</p>
+<article><p>A phone has 450 new bytes to upload every millisecond. After one second it has spent 303 of its 1,000 chances to transmit on retries. Give the phone a little more bandwidth and the retry count drops to 23. That sounds like an improvement until you look at the queue. It now holds 70,740 <em>more</em> bytes.</p>
+<p>You can reproduce both runs in the <a href="#lab-3">queue simulator</a>. Set the arrival rate to 450 bytes per millisecond and change the bandwidth from 16 to 18 resource blocks (RBs). Each RB is a slice of frequencies 180 kHz wide. The base station assigns a group of them to the phone for one millisecond at a time. We’ll call the assignment a <em>grant</em> and the interval a <em>slot</em>.</p>
+<p>To account for the extra bytes, we’ll trace one decision through the system. The phone divides its power among the assigned frequencies. The base station’s scheduling software estimates how many bits the receiver can decode at that power and picks a data format. That choice determines how many bytes the phone can take off its queue each time it gets a turn.</p>
+<p>The simulator uses simple curves for the probability of a decoding error. To predict the performance of a particular modem, you’d replace them with measurements from that modem.</p>
 <h2 id="establish-the-physical-limit"><a href="#establish-the-physical-limit">Where the power runs out</a></h2>
-<p>Our phone would like to transmit at 13 dBm per resource block (RB). With ten blocks that takes 23 dBm in total, exactly what the transmitter can supply. The eleventh block is the first one that has to borrow power from the others.</p>
+<p>The target is 13 dBm per RB, about 20 milliwatts. With ten blocks that takes 23 dBm in total, exactly what the transmitter can supply. Add an eleventh block and all eleven have to share those same 200 milliwatts.</p>
 <p>Look at one block while the phone can still give it the full 13 dBm. The path, including both antennas, costs 121 dB, so the receiver gets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>−</mo><mn>121</mn><mo>=</mo><mi>−</mi><mn>108</mn></mrow><annotation encoding="application/x-tex">13-121=-108</annotation></semantics></math> dBm. Twelve tones spaced 15 kHz apart give us 180,000 Hz of noise bandwidth.</p>
-<p>We’ve met every term in the noise calculation before. At 290 K the rounded thermal density is −174 dBm/Hz. The bandwidth adds 52.55 dB and the receiver’s noise figure (NF) adds another 5 dB. That puts the noise at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>174</mn><mo>+</mo><mn>52.55</mn><mo>+</mo><mn>5</mn><mo>=</mo><mi>−</mi><mn>116.45</mn></mrow><annotation encoding="application/x-tex">-174+52.55+5=-116.45</annotation></semantics></math> dBm per block. Subtracting gives us a signal-to-noise ratio (SNR) of 8.45 dB.</p>
+<p>To compare the signal with the <a href="day-05.html">noise in that same bandwidth</a>, start with the thermal noise density at 290 K, about −174 dBm/Hz. Counting all 180,000 Hz adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>180</mn><mo>,</mo><mn>000</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>52.55</mn></mrow><annotation encoding="application/x-tex">10\log_{10}(180{,}000)=52.55</annotation></semantics></math> dB and the receiver’s noise figure adds another 5 dB. That puts the noise at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>174</mn><mo>+</mo><mn>52.55</mn><mo>+</mo><mn>5</mn><mo>=</mo><mi>−</mi><mn>116.45</mn></mrow><annotation encoding="application/x-tex">-174+52.55+5=-116.45</annotation></semantics></math> dBm per block. The signal sits 8.45 dB above it. That’s the signal-to-noise ratio (SNR).</p>
 <p>At forty blocks, each RB gets a quarter of the power it had on the ten-block grant, a loss of 6.02 dB. You can check this loss on the first plot by turning the interference down as far as it goes.</p>
 <p>The last line of the Python adds independent interference to the noise. At an interference-to-noise ratio (INR) of 0 dB, they contribute equal amounts. How far should that move the curve of signal-to-interference-plus-noise ratio (SINR)? Will it move the bend?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Per-RB SINR (dB)">
@@ -131,8 +132,8 @@ x, y = 40, -30
 print(measure(x, y))</code></pre></details>
 <p>At −30 dB INR the receiver sees about 8.44 dB up to ten RBs and 2.42 dB at forty. Setting INR to 0 dB costs another 3.01 dB across the plot. The bend stays at ten because that’s where the phone runs out of power. Silencing the neighbor won’t give the phone another milliwatt.</p>
 <h2 id="pick-the-format-with-an-explicit-cost"><a href="#pick-the-format-with-an-explicit-cost">Which format wins on the first try?</a></h2>
-<p>From here on we’ll give the phone a quiet channel. There are 120 data positions, or resource elements (REs), in each RB every millisecond. The scheduler has a choice. Format A puts one useful bit in each position, giving us 15 bytes per block. Format B packs in two, for 30 bytes. B is less forgiving of a weak signal.</p>
-<p>For each format the scheduler multiplies the number of bytes in a full block by the probability that the receiver will decode them on the first try. It picks whichever format comes out ahead. Since B carries twice the payload, it can afford to succeed only half as often as A and still draw level.</p>
+<p>From here on we’ll give the phone a quiet channel. In this model each RB has 120 positions available for data every millisecond. Each position, or <em>resource element</em>, occupies one tone for one symbol interval. The scheduler can choose format A, which puts one useful bit in each position for a total of 15 bytes per RB, or format B, which packs in two for 30 bytes. B is less forgiving of a weak signal.</p>
+<p>Together the RBs in one grant carry a single chunk of data, the <em>transport block</em>. The whole chunk succeeds or fails together. For each format the scheduler multiplies the bytes in a full transport block by the probability of decoding it on the first try. It picks whichever format comes out ahead. Since B carries twice the payload, it can afford to succeed only half as often as A and still draw level.</p>
 <p>The Python uses a smooth S-shaped curve, the logistic function, for the chance of success. A succeeds half the time at 0 dB and B at 6 dB. Both curves use a 1.5 dB scale for the transition. The <em>planning margin</em> lets the scheduler play it safe by subtracting a few decibels from its estimate while choosing the format. The actual receiver still sees the original signal.</p>
 <p>With the margin at zero, would you expect the scheduler to give up on B as soon as the phone runs out of power? Compare grants of 17 and 18 RBs, then try adding a little margin.</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Expected first pass (bytes)">
@@ -158,7 +159,8 @@ print(measure(x, y))</code></pre></details>
 <p>At 17 RBs, B promises about 267 bytes on the first try against 251 for A. At 18, A wins by about 265 to 261. The winning averages are so close that you could miss the switch on the graph. The size of a full block, on the other hand, changes abruptly. A planning margin can move that switch to a narrower grant. To compare the cost to other phones, divide the expected bytes by the width of the grant.</p>
 <h2 id="run-a-queue-with-harq"><a href="#run-a-queue-with-harq">A queue with one retry per block</a></h2>
 <p>The first-attempt calculation leaves an uncomfortable question. If the block fails, whose turn does the retry take? In this simulator it takes the very next slot, the one we’d otherwise use for fresh bytes.</p>
-<p>We’ll keep the channel free of interference and the planning margin at zero. A new batch of bytes arrives every millisecond. When we take a block’s worth out of the queue, those bytes are <em>in flight</em> until we know their fate. A successful decode moves them to the delivered count. If the first try fails, the receiver combines the two observations using hybrid automatic repeat request (HARQ), with an ideal gain of 3.01 dB. If the second try fails too, we discard the block.</p>
+<p>We’ll keep the channel free of interference and the planning margin at zero. A new batch of bytes arrives every millisecond. When we take a transport block’s worth out of the queue, those bytes are <em>in flight</em> until we know their fate. A successful decode moves them to the delivered count.</p>
+<p>If the first attempt fails, the phone repeats the same symbols and the receiver combines the two observations. With equal signal strength and independent noise this <a href="day-32.html#combine-repeated-positions">form of hybrid automatic repeat request (HARQ)</a> doubles the signal-to-noise ratio, a gain of 3.01 dB. If the second try fails too, we discard the block.</p>
 <p>Every attempt uses the full grant, even if there are only a few bytes left to send. The random number generator starts from the same seed each time, so we can replay the same 1,000 slots and check the bookkeeping.</p>
 <p>The source offers 450 bytes per millisecond, or 3.6 Mbit/s. How close can the phone get to that rate in <em>goodput</em>, the rate of new bytes that actually arrive? Try sixteen blocks and then eighteen. Watch where the waiting bytes go when you slow down the source or offer the phone more than it can possibly send.</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Unique goodput (Mbit/s)">
@@ -271,21 +273,21 @@ print(simulate(x, y))</code></pre></details>
 <p>Try comparing that expression for A and B before you choose a format. It assumes a fixed grant, stable probabilities and a single immediate retry. If you’re down to the last few bytes of the photograph, the block may be mostly empty. And if another phone is waiting, we’re back to the choice we faced in the last chapter. Who could have used that slot?</p>
 <p>Small differences between runs can reverse with the random seed. Before making a deployment decision, run several independent seeds and include the real feedback delay. Use measured success curves for each block size and channel. You’ll want a delay measurement, too. Two schedulers can deliver almost every byte and leave people waiting quite different lengths of time.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Which change would you ship?</a></h2>
-<p>I’d try a limit on grant width based on a recent power headroom report, adjusted for the grant we’re considering. I’d let a phone with a backlog go wider when nobody else could use the extra blocks. To keep the change, I’d want to see more new bytes per scheduled resource or enough time saved to justify the cost.</p>
-<p>The first thing I’d put beside the goodput plot is the pair of traces from Chapter 1. Is the phone’s total power flat while the power in each block falls? If SINR holds steady as the grant widens under controlled conditions, or the failures follow a neighbor’s transmissions, I’d stop the rollout and look again at what’s limiting the link.</p>
+<p>The move from sixteen to eighteen RBs cut retries by more than 90% and made the upload slower. That gives us a useful test for a proposed change. Replay the same arrivals, count each delivered byte once and see how long the last byte waits. Then add a second phone, as in <a href="day-39.html">Chapter 39</a>, and measure what the first phone’s extra bandwidth costs its neighbor.</p>
+<p>One policy worth testing is to use the phone’s <a href="day-30.html">report of spare power</a> to limit the width of the next grant. Before trying it on a real link, check the two power readings from <a href="day-01.html">Chapter 1</a>. Does total power stay flat while power per RB falls? If the signal quality holds steady as the grant widens, or if failures coincide with a neighbor’s transmissions, the simulator’s explanation may have little to do with what’s slowing that upload.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. How would you catch a retry counted as a second arrival?</summary><p>After every slot, add the bytes delivered, discarded, waiting and in flight. The sum must match the bytes the source has supplied so far. A retry costs a slot without adding any new bytes.</p></details>
 <details class="question"><summary>2. Why might the best grant on this plot lose in a busy cell?</summary><p>Only one phone gets a vote in this simulation. Count the traffic other phones could have sent, the positions used for reference signals and the resources occupied by retries. A different width may win.</p></details>
 <details class="question"><summary>3. At the default settings, how can you check the queue length without reading the queue counter?</summary><p>In 1,000 slots the source supplies 450,000 bytes. With seed 42 the receiver gets 291,300. Nothing was discarded and nothing is in flight, so 158,700 bytes must be waiting.</p></details>
 <h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
-<p>You have a minute at the scheduler review. What limits this upload? Predict what happens as the grant grows from 10 to 40 RBs. Tell the team how you’ll measure success for the person sending the photograph and for everyone else in the cell. Finish with one observation that would make you stop the rollout.</p>
+<p>In one minute, explain to a programmer how a phone can spend less time retrying and still take longer to upload a file. Predict what happens to power per RB as the grant grows from 10 to 40 RBs. Which measurements would tell you whether the change helped the person sending the file and the other people sharing the link?</p>
 <p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
 <p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
 <p><label class="check"><input type="checkbox">I can account for every byte in the simulation and defend a grant policy under load.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf">3GPP TS 38.213 · NR control procedures</a> · <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/17.10.00_60/ts_138214v171000p.pdf">3GPP TS 38.214 · NR data procedures</a> · <a href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.02.00_60/ts_138321v180200p.pdf">3GPP TS 38.321 · NR MAC</a> · <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
 <small>Chapter 40 · 15–20 min</small></div><p><a href="reference.html">Review the field reference</a> · <a href="index.html">Contents</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-39.html" aria-label="Previous chapter, Case study — more grants, less efficiency" title="Case study — more grants, less efficiency"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Case study — more grants, less efficiency</span></a></div>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-39.html" aria-label="Previous chapter, Case study — two phones sharing a channel" title="Case study — two phones sharing a channel"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Case study — two phones sharing a channel</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

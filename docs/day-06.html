@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="The wanted signal is steady. Why are retransmissions arriving in bursts?">
-<title>SNR, SINR and interference - Wireless Engineering</title>
+<meta name="description" content="Why can a receiver lose more data just as its power meter ticks up?">
+<title>Signal, noise and interference - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" aria-current="page"><b>6.</b> SNR, SINR and interference</a>
+<a data-day="6" href="day-06.html" aria-current="page"><b>6.</b> Signal, noise and interference</a>
 <div class="sections"><a href="#combine-two-disturbances"><b>6.1.</b> How much does one neighbor cost us?</a><a href="#price-a-receiver-upgrade"><b>6.2.</b> What a quieter amplifier can buy</a><a href="#collisions-occupy-time"><b>6.3.</b> Ten slots, one average</a><a href="#at-the-engineering-review"><b>6.4.</b> Should we lower the data rate for everyone?</a><a href="#check-your-understanding"><b>6.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>6.6.</b> Explain it aloud</a></div>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,10 +97,10 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">SNR, SINR and interference</a></h1>
+<h1 id="title"><a href="#title">Signal, noise and interference</a></h1>
 
-<article><p>The decoder starts losing blocks just as the power meter ticks <em>up</em>. Both instruments are working. The phone we’re listening to is still arriving at −90 dBm, exactly where it was a moment ago. A neighboring transmitter has come on the air.</p>
-<p>The power meter counts everything that reaches the receiver. Our decoder has a more particular interest in the mixture. It wants the bits from one phone. A second phone’s transmission may be perfectly useful to the decoder working on that phone, but whatever remains of it in our decoder’s input is <em>interference</em>. Even when both phones go quiet, random motion in the antenna and electronics still contributes <em>noise</em>.</p>
+<article><p>A phone is uploading a file. At the base station, the power meter ticks <em>up</em> just as the receiver starts losing chunks of the file. Both readings are right. The signal from the phone is still arriving at −90 dBm, exactly where it was a moment ago. A neighboring transmitter has come on the air.</p>
+<p>The power meter counts everything in the band. The decoder trying to recover the file needs the bits from just one phone. A second phone’s transmission might be useful to another decoder at the very same base station. To the first decoder, whatever remains of that transmission in its input is <em>interference</em>. Even when both phones go quiet, random motion of electric charges in the antenna and electronics still contributes <em>noise</em>.</p>
 <p>Before the neighbor started up, the noise was −100 dBm. That gave us 10 dB of signal-to-noise ratio (SNR). How much of that 10 dB do we have left?</p>
 <h2 id="combine-two-disturbances"><a href="#combine-two-disturbances">How much does one neighbor cost us?</a></h2>
 <p>Put the wanted power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>, interference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> and noise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> in milliwatts. Use the same frequencies and the same stretch of time for all three, and combine the same antennas in the same way. The receiver has to contend with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">I+N</annotation></semantics></math>, so its <strong>signal-to-interference-plus-noise ratio</strong> (SINR) is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S/(I+N)</annotation></semantics></math>.</p>
@@ -127,7 +127,7 @@ x, y = 0, 10
 print(measure(x, y))</code></pre></details>
 <p>At 0 dB INR we get one unit of interference and one unit of noise. Dividing by two costs 3.01 dB, leaving 6.99 dB of our original 10. You can move the whole curve up or down with the clean SNR. Its bend stays put. Far to the right, each extra decibel of interference costs almost a full decibel of SINR. On the left, the noise sets the limit.</p>
 <h2 id="price-a-receiver-upgrade"><a href="#price-a-receiver-upgrade">What a quieter amplifier can buy</a></h2>
-<p>A quieter amplifier helped in the last chapter. Before ordering one for this receiver, try giving it an impossibly good specification. Let it remove <em>all</em> the noise, even the part that comes from outside the radio.</p>
+<p>In <a href="day-05.html#why-put-an-amplifier-first">Chapter 5</a> we picked up 2.69 dB by moving a low-noise amplifier closer to the antenna. How much could we gain here? To find an upper bound, imagine a new amplifier that can remove <em>all</em> the noise, even the part that comes from outside the radio.</p>
 <p>With the neighbor 10 dB above the noise, the interference contributes ten units of power and the noise just one. Our miraculous amplifier would take the total from eleven units to ten. For a fixed signal that’s a gain of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>11</mn><mi>/</mi><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}(11/10)</annotation></semantics></math>, barely 0.41 dB.</p>
 <p>What would a 6 dB reduction in noise actually buy? Try +10 dB INR first, then move the same amplifier to a site with −20 dB INR.</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="SINR gain (dB)">
@@ -150,14 +150,14 @@ x, y = 6, 10
 print(measure(x, y))</code></pre></details>
 <p>With the stronger neighbor we get just 0.31 dB of SINR back. At the quieter site we get 5.87 dB. Before deciding what the amplifier is worth, we need to know how often that neighbor is on the air while our phone is transmitting.</p>
 <h2 id="collisions-occupy-time"><a href="#collisions-occupy-time">Ten slots, one average</a></h2>
-<p>The logger in this base station reports one average for every ten <strong>slots</strong>, the short intervals the scheduler works in. The decoder has to make a decision about each arriving block. That difference in timing can make a perfectly accurate average very misleading.</p>
+<p>The base station divides time into short intervals called <strong>slots</strong> and assigns phones different frequencies within them. Suppose a logger reports one average for every ten slots. The decoder has to make a decision about each arriving data block. That difference in timing can make a perfectly accurate average very misleading.</p>
 <h3 id="two-recordings-with-the-same-power-budget"><a href="#two-recordings-with-the-same-power-budget">Two recordings with the same power budget</a></h3>
 <p>Give our signal ten units of power and the noise one. Let the neighbor spread its energy evenly over ten equal slots, contributing one unit of power to each. Now play the recording again with the same total interference energy, this time concentrated in a single slot.</p>
 <figure class="plate" id="fig-bursts"><svg role="img" aria-label="Two ten-slot records have the same average disturbance. One has continuous interference and the other a single burst in slot seven." viewBox="0 0 400 256" stroke-linejoin="round" stroke-linecap="round"><text x="12" y="23" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Even interference</text><rect x="14" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="14" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="51" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="51" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="88" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="88" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="125" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="125" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="162" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="162" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="199" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="199" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="236" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="236" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="273" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="273" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="310" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="310" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="347" y="77" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="347" y="71" width="33" height="6" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><polyline points="10,83 387,83" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="10,71 387,71" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><text x="14" y="103" fill="currentColor" text-anchor="start" font-size="14">Every slot at 6.99 dB</text><text x="12" y="143" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">One collision in ten slots</text><rect x="14" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="51" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="88" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="125" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="162" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="199" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="236" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="236" y="160" width="33" height="60" fill="var(--ochre)" fill-opacity="0.7" stroke="var(--ochre)" stroke-width="1"/><rect x="273" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="310" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><rect x="347" y="220" width="33" height="6" fill="var(--links)" fill-opacity="0.8" stroke="var(--links)" stroke-width="1"/><polyline points="10,226 387,226" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="10,214 387,214" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><text x="14" y="246" fill="currentColor" text-anchor="start" font-size="14">9 slots at 10 dB, one at −0.41 dB</text></svg><figcaption><a href="#fig-bursts">Figure 6.1</a> &ensp;Each column is one slot. Blue shows the noise and brown the interference. Our phone sends at a steady ten units, omitted here so you can compare the bars with the dashed line at the mean.</figcaption></figure>
 <p>In the upper recording, every slot has a ratio of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">10/(1+1)=5</annotation></semantics></math>, or about 7 dB. In the lower one, nine slots get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">10/1</annotation></semantics></math> and one unlucky slot gets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">10/11</annotation></semantics></math>. Add up all the signal power readings and divide by the sum of all the interference and noise readings, as the logger does. Both recordings give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>/</mi><mn>20</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">100/20=5</annotation></semantics></math>.</p>
 <p>Now play decoder. Give each slot one block and accept it only if its SINR exceeds 8 dB. You’ll reject every block in the upper recording and accept nine in the lower one. Lower the threshold to 5 dB and the upper recording wins, ten blocks to nine.</p>
 <p>A real decoder makes a more gradual transition from failure to success, and a block can span several different conditions. Even our crude rule has exposed something the average lost. We can’t tell from it which recording delivers more bytes.</p>
-<p>The lower recording has a 10% collision rate and a collision INR of 10 dB. What number will the logger print? Can you find a single slot in that recording that actually had that SINR?</p>
+<p>In the lower recording, the neighbor overlaps the phone in one slot out of ten. That’s a <em>collision duty</em> of 10%. During the collision the interference is ten times as strong as the noise, or 10 dB INR. What number will the logger print? Can you find a single slot in that recording that actually had that SINR?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Ratio of means (dB)">
 <h3>Experiment 3. Ratio of means (dB)</h3>
 <script type="application/json">{"x":{"label":"Collision duty (%)","values":[0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100],"initial":2},"y":{"label":"Collision INR (dB)","values":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30],"initial":5},"label":"Ratio of means (dB)","rows":[[10.0,9.78810701,9.58607315,9.3930216,9.20818754,9.03089987,8.86056648,8.69666232,8.53871964,8.38631998,8.23908741,8.09668302,7.95880017,7.82516056,7.69551079,7.56961951,7.44727495,7.32828272,7.21246399,7.09965389,6.98970004],[10.0,9.66880092,9.36107966,9.07372686,8.80421269,8.55045119,8.31070217,8.08349877,7.86759303,7.66191443,7.46553775,7.27765789,7.09756996,6.92465332,6.75835863,6.59819736,6.44373312,6.2945745,6.15036909,6.01079848,5.87557397],[10.0,9.48618107,9.02677206,8.61134516,8.23220991,7.88353174,7.56077901,7.26036183,6.97938787,6.71549265,6.46671836,6.23142569,6.00822824,5.79594308,5.59355273,5.40017571,5.21504333,5.03748122,4.86689451,4.70275581,4.54459537],[10.0,9.21161408,8.54459537,7.96651369,7.4564184,6.99998779,6.58699739,6.20989232,5.86293182,5.54165127,5.24250987,4.96265215,4.6997418,4.4518429,4.21733344,3.99484085,3.7831934,3.58138276,3.38853504,3.20388783,3.02677206],[10.0,8.80916189,7.87557397,7.10759868,6.45523779,5.88819294,5.38670777,4.93718165,4.52985128,4.1574704,3.81451265,3.49666693,3.2005053,2.92325713,2.66265104,2.41680174,2.18412722,1.96328697,1.7531352,1.55268487,1.36107966],[10.0,8.23908741,6.98970004,6.02059991,5.22878745,4.55931956,3.97940009,3.46787486,3.01029996,2.59637311,2.2184875,1.87086643,1.5490196,1.24938737,0.96910013,0.705810743,0.457574906,0.222763947,0,-0.211892991,-0.413926852],[10.0,7.46553775,5.87557397,4.71425244,3.79886193,3.04322849,2.39978853,1.83949289,1.34329219,0.898015958,0.494177625,0.124717054,-0.215762342,-0.531478386,-0.825790259,-1.10141683,-1.3605897,-1.60516314,-1.83669459,-2.05650487,-2.26572376],[10.0,6.46671836,4.54459537,3.2167927,2.20131412,1.37885559,0.687629283,0.0914622501,-0.432658078,-0.900282833,-1.32241503,-1.7071266,-2.0605151,-2.38729937,-2.69120618,-2.97523022,-3.24181412,-3.49297632,-3.73040393,-3.95552152,-4.16954289],[10.0,5.24250987,3.02677206,1.56667068,0.475881108,-0.395203701,-1.12042169,-1.74168905,-2.28510377,-2.76802274,-3.2025762,-3.59757613,-3.95962605,-4.29380243,-4.60409204,-4.89368307,-5.16516516,-5.42067046,-5.66197537,-5.89057558,-6.10774226],[10.0,3.81451265,1.36107966,-0.19712679,-1.34149904,-2.2463492,-2.99479413,-3.63301791,-4.1893559,-4.68245104,-5.12522536,-5.527005,-5.89474193,-6.23375707,-6.54821381,-6.84143111,-7.11609749,-7.37442126,-7.61823843,-7.84909204,-8.06829128],[10.0,2.2184875,-0.413926852,-2.04119983,-3.22219295,-4.14973348,-4.91361694,-5.56302501,-6.12783857,-6.62757832,-7.07570176,-7.48188027,-7.85329835,-8.19543936,-8.51258349,-8.80813592,-9.08485019,-9.34498451,-9.59041392,-9.82271233,-10.0432137],[10.0,0.494177625,-2.26572376,-3.93985578,-5.14519381,-6.08764828,-6.86160571,-7.51827491,-8.08857055,-8.5925958,-9.04416139,-9.45316534,-9.82694426,-10.1710874,-10.4899509,-10.786996,-11.0650182,-11.326308,-11.5727657,-11.805985,-12.027316],[10.0,-1.32241503,-4.16954289,-5.87467338,-7.09589869,-8.04801351,-8.82846542,-9.4898004,-10.0636102,-10.5703775,-11.0241423,-11.4349493,-11.8102333,-12.1556518,-12.4756098,-12.7736044,-13.0524582,-13.3144824,-13.5615934,-13.7953976,-14.0172553],[10.0,-3.2025762,-6.10774226,-7.83303693,-9.06450519,-10.0228183,-10.8074244,-11.4717377,-12.0477871,-12.5562999,-13.0114634,-13.4234163,-13.7996562,-14.1458843,-14.4665368,-14.7651336,-15.0445147,-15.3070044,-15.5545293,-15.788704,-16.0108953],[10.0,-5.12522536,-8.06829128,-9.80655922,-11.0445798,-12.0068456,-12.7940958,-13.4603021,-14.0377737,-14.5473941,-15.0034445,-15.4161236,-15.7929692,-16.1397101,-16.4608023,-16.7597804,-17.0394952,-17.3022795,-17.5500663,-17.7844754,-18.0068777],[10.0,-7.07570176,-10.0432137,-11.7897695,-13.0319606,-13.9967372,-14.785665,-15.4530712,-16.0314437,-16.5417654,-16.9983773,-17.411516,-17.7887447,-18.1358099,-18.4571802,-18.7563994,-19.0363252,-19.2992956,-19.5472479,-19.7818052,-20.0043408]]}</script>
@@ -175,9 +175,10 @@ def measure(x, y):
 
 x, y = 10, 10
 print(measure(x, y))</code></pre></details>
-<p>The summary reads 6.99 dB. Nine slots saw 10 dB and the tenth saw −0.41 dB. To relate this to the block error rate (BLER), match each decoder error check (CRC) to the neighbor’s activity in the very same slot and physical resource block (PRB).</p>
+<p>The summary reads 6.99 dB. Nine slots saw 10 dB and the tenth saw −0.41 dB. The logger has given us the ratio of the average powers, a value that no individual block experienced.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Should we lower the data rate for everyone?</a></h2>
-<p>If one slot in ten is causing the trouble, a more conservative modulation and coding scheme (MCS) across the board would cost us payload in the nine good slots too. Compare grants sent at the same power. If the failures follow the neighbor in both time and frequency, try moving the grant out of its way. If the quiet slots are just as bad, it’s time to reopen the link budget.</p>
+<p>A radio can make a transmission easier to decode by carrying fewer data bits in the same time and bandwidth. The setting that controls how the bits are represented and how much redundancy protects them is the <em>modulation and coding scheme</em> (MCS). If one slot in ten is causing the trouble, a more conservative setting would cost us payload in the nine good slots too.</p>
+<p>How can we tell which slots are failing? The receiver checks each decoded data block with a checksum called a <em>cyclic redundancy check</em> (CRC). Match each result to the slot and the slices of spectrum, called physical resource blocks (PRBs), that carried that block. Among uploads sent at the same power, width and MCS, compare the fraction of blocks that failed (the block error rate, or BLER) with and without overlap. If failures follow the neighbor in both time and frequency, try scheduling the upload on different frequencies. If the quiet slots are just as bad, it’s time to reopen the link budget.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. The signal is 8 units, interference 3 and noise 1. What’s the SINR?</summary><p>The receiver has four units competing with eight. That gives 8/(3 + 1) = 2, or 3.01 dB.</p></details>
 <details class="question"><summary>2. Can a link with 10 dB SNR have negative SINR?</summary><p>Yes. Give the signal ten units, the noise one and the neighbor twenty. The clean ratio is 10, but the receiver gets 10/21, or −3.22 dB.</p></details>
@@ -189,8 +190,8 @@ print(measure(x, y))</code></pre></details>
 <p><label class="check"><input type="checkbox">I can explain how a ten-slot average can hide a collision.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/18.02.00_60/ts_138215v180200p.pdf">3GPP TS 38.215 · NR measurements</a> · <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 6 · 15–20 min</small></div><p><a href="day-07.html">Next chapter — Sensitivity and receiver measurements</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-05.html" aria-label="Previous chapter, Thermal noise and noise figure" title="Thermal noise and noise figure"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Thermal noise and noise figure</span></a><a class="arrow next" rel="next" href="day-07.html" aria-label="Next chapter, Sensitivity and receiver measurements" title="Sensitivity and receiver measurements"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Sensitivity and receiver measurements</span></a></div>
+<small>Chapter 6 · 15–20 min</small></div><p><a href="day-07.html">Next chapter — What a receiver can detect</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-05.html" aria-label="Previous chapter, Thermal noise and noise figure" title="Thermal noise and noise figure"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Thermal noise and noise figure</span></a><a class="arrow next" rel="next" href="day-07.html" aria-label="Next chapter, What a receiver can detect" title="What a receiver can detect"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>What a receiver can detect</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

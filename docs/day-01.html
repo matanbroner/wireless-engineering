@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Why might a phone be harder to hear when it gets more room to transmit?">
-<title>Thinking in dB and dBm - Wireless Engineering</title>
+<title>Measuring power in dB and dBm - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" aria-current="page"><b>1.</b> Thinking in dB and dBm</a>
-<div class="sections"><a href="#power-ratios"><b>1.1.</b> Power ratios</a><a href="#from-dbm-to-milliwatts"><b>1.2.</b> From dBm to milliwatts</a><a href="#sharing-power-across-rbs"><b>1.3.</b> Sharing power across RBs</a><a href="#adding-interference"><b>1.4.</b> Adding interference</a><a href="#treat-units-as-types"><b>1.5.</b> Treat units as types</a><a href="#check-your-understanding"><b>1.6.</b> Check your understanding</a><a href="#explain-it-aloud"><b>1.7.</b> Explain it aloud</a></div>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" aria-current="page"><b>1.</b> Measuring power in dB and dBm</a>
+<div class="sections"><a href="#power-ratios"><b>1.1.</b> Power ratios</a><a href="#from-dbm-to-milliwatts"><b>1.2.</b> From dBm to milliwatts</a><a href="#sharing-power-across-rbs"><b>1.3.</b> Sharing power across frequencies</a><a href="#adding-interference"><b>1.4.</b> Adding interference</a><a href="#treat-units-as-types"><b>1.5.</b> Treat units as types</a><a href="#check-your-understanding"><b>1.6.</b> Check your understanding</a><a href="#explain-it-aloud"><b>1.7.</b> Explain it aloud</a></div>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,17 +97,13 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Thinking in dB and dBm</a></h1>
+<h1 id="title"><a href="#title">Measuring power in dB and dBm</a></h1>
 
-<article><p>While a phone uploads a photograph, you watch two traces of its transmit power. One stays flat. The other drops by 3 dB, holds for a while, then drops another 3 dB.</p>
-<p>The engineer next to you works on the physical layer (PHY), the part of the radio that turns bits into waves and back. She glances at the scheduler log.</p>
-<blockquote>
-<p>“The UE is already at 23 dBm. Doubling its grant costs us 3 dB per RB.”</p>
-</blockquote>
-<p>The clue to that staircase is tucked into one little word, <em>per</em>.</p>
+<article><p>Halfway through a photo upload, the network lets the phone use twice as wide a band of radio frequencies. A moment later the band doubles in width again. Two graphs in the test report show the power the phone’s transmitter sent to its antenna.</p>
+<p>One graph is a flat line. The other looks like a staircase going down.</p>
+<p>There’s a clue in the labels. The first graph shows <em>total power</em> and reads 23 dBm throughout. The second shows <em>power per block</em>. Each step down measures 3 dB. To see how the graphs fit together, we need to know what the extra letter in dBm means and what, exactly, a block is.</p>
 <h2 id="power-ratios"><a href="#power-ratios">Power ratios</a></h2>
-<p>In a radio trace the phone goes by the name <em>user equipment</em>, or UE. The <strong>scheduler</strong> at the base station decides when the phone can transmit and which frequencies it can use. That assignment is a <strong>grant</strong>, and the scheduler measures its width in slices of spectrum called <em>resource blocks</em> (RBs). Double the grant and the phone can use twice as many slices at once.</p>
-<p>Now read the two numbers again. At 23 dBm we know how much power the phone is transmitting. The 3 dB tells us how much one block’s share changed. A single letter separates the units we use for a power level and a change in power.</p>
+<p>The first stop for the photograph is a <strong>base station</strong>, the radio equipment that connects nearby phones to the network. The radio link from phone to base station is the <em>uplink</em>. Transmissions in the other direction use the <em>downlink</em>.</p>
 <p>Power measures how fast energy flows. Suppose the phone sends 200 milliwatts (mW), or a fifth of a watt, and the base station receives 0.00000000002 mW. Try reading that last number aloud. You can see why radio engineers prefer to say the signal lost 130 decibels along the way.</p>
 <p>To get the 130, divide the received power by the transmitted power. The result is one ten-trillionth, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup><annotation encoding="application/x-tex">10^{-13}</annotation></semantics></math>. A base-10 logarithm picks out the exponent, just as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\log_{10}(100)=2</annotation></semantics></math> because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">10^2=100</annotation></semantics></math>. Multiply that exponent by ten and you have the power change in <strong>decibels</strong> (dB). Here it’s −130 dB. By convention we can also say the <em>loss</em> is 130 dB.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>P</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>P</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_{\mathrm{dB}}=10\log_{10}\left(\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}\right)</annotation></semantics></math></p>
@@ -166,7 +162,7 @@ try {
 </tbody>
 </table></div>
 <h2 id="from-dbm-to-milliwatts"><a href="#from-dbm-to-milliwatts">From dBm to milliwatts</a></h2>
-<p>If I tell you the phone doubled its power, you’ll still want to know what it started at. The <em>m</em> in <strong>dBm</strong> supplies a fixed point of comparison, 1 mW. A power of 100 mW is 100 times that reference, which puts it 20 dB above 1 mW. We write that level as 20 dBm.</p>
+<p>“The phone doubled its power” leaves an obvious question. What did it start at? The <em>m</em> in <strong>dBm</strong> supplies a fixed point of comparison, 1 mW. A power of 100 mW is 100 times that reference, which puts it 20 dB above 1 mW. We write that level as 20 dBm.</p>
 <p>The first equation converts a reading in milliwatts to dBm. The second undoes the logarithm to recover the milliwatts.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{dBm}}=10\log_{10}(P_{\mathrm{mW}})</annotation></semantics></math></p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></msub><mo>=</mo><msup><mn>10</mn><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mi>/</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_{\mathrm{mW}}=10^{P_{\mathrm{dBm}}/10}</annotation></semantics></math></p>
@@ -215,7 +211,7 @@ try {
 </table></div>
 <h3 id="how-much-power-does-backoff-cost"><a href="#how-much-power-does-backoff-cost">How much power does backoff cost?</a></h3>
 <p>A transmitter has to reproduce the occasional tall peak in a signal as well as the quieter stretches. If the amplifier is already running flat out, where will the peak go? One way to give it room is to lower the average radio frequency (RF) output. Engineers call this reduction from a chosen operating level <strong>backoff</strong>.</p>
-<p>The RF team asks for 6 dB of backoff from 23 dBm. How much of the original 200 mW will you have left? Try −3 dB first, then −6 dB. If you turn the power up instead, this experiment assumes the transmitter can supply it. In Python, <code>**</code> raises a number to a power.</p>
+<p>Suppose the amplifier needs 6 dB of backoff from 23 dBm. How much of the original 200 mW will you have left? Try −3 dB first, then −6 dB. If you turn the power up instead, this experiment assumes the transmitter can supply it. In Python, <code>**</code> raises a number to a power.</p>
 <div class="lab" id="lab-1"><section id="day-one-power" class="tabular-nums" aria-label="Power change and transmitter backoff">
 <style>
 #day-one-power .meter{height:18px;background:var(--muted);margin-block:6px 12px}
@@ -223,7 +219,7 @@ try {
 #day-one-power .meter:first-of-type div{opacity:.5}
 @media(prefers-reduced-motion:no-preference){#day-one-power .meter div{transition:width .16s}}
 </style>
-<h3>Experiment 1. UE output power</h3>
+<h3>Experiment 1. Changing a phone’s transmit power</h3>
 <label class="form-label">Starting power · <output>23 dBm</output>
 <input class="form-range" type="range" min="0" max="23" value="23"></label>
 <label class="form-label">Power change · <output>0 dB</output>
@@ -252,14 +248,16 @@ start.oninput=change.oninput=render
 root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===3)start.value=23;change.value=[-3,-6,9,0][i];render()})
 render()
 })()
-</script></div>
+</script>
+</div>
 <details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>for change in (0, -3, -6, -9):
     ratio = 10 ** (change / 10)
     mw = 10 ** ((23 + change) / 10)
     print(f&quot;{mw:.2f} mW, {ratio:.1%}&quot;)</code></pre></details>
 <p>Two successive halvings leave about a quarter of the original power. The meter reads 17 dBm, or 50.12 mW. Don’t promise anyone four times the battery life on that basis. The amplifier’s efficiency changes with its operating point, and the rest of the phone is still drawing power.</p>
-<h2 id="sharing-power-across-rbs"><a href="#sharing-power-across-rbs">Sharing power across RBs</a></h2>
-<p>Go back to the upload and give the phone its full 23 dBm again. With ten RBs and an even split, each block gets about 20 of the available 200 mW. When the scheduler offers twenty RBs, the phone can accept every one of them. Each now gets just 10 mW. There’s the first step down on the trace.</p>
+<h2 id="sharing-power-across-rbs"><a href="#sharing-power-across-rbs">Sharing power across frequencies</a></h2>
+<p>How does the phone know which frequencies it can use? Other phones nearby may have uploads of their own. A piece of software at the base station, the <strong>scheduler</strong>, decides who can transmit when and on which frequencies. It sends each phone its assignment in a message called a <strong>grant</strong>. In network logs, the phone itself often goes by the name <em>user equipment</em> (UE).</p>
+<p>For the photograph, the first grant gives the phone ten equal slices of the available frequency range. Each slice is a <strong>resource block</strong> (RB). Give the phone its full 23 dBm again and divide the power evenly. Each block gets about 20 of the available 200 mW. When the next grant gives the phone twenty blocks, each gets just 10 mW. There’s the first step down on the graph.</p>
 <figure class="plate" id="fig-shares"><svg role="img" aria-label="A tall allocation of ten 20 mW blocks and a wide allocation of forty 5 mW blocks have equal area." viewBox="0 0 400 189" stroke-linejoin="round" stroke-linecap="round"><text x="12" y="19" fill="var(--quiet)" text-anchor="start" font-size="14">Power per block</text><polyline points="24,40 24,156" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="24,156 189,156" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><rect x="24" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="28" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="32" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="36" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="40" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="44" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="48" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="52" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="56" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><rect x="60" y="56" width="4" height="100" fill="var(--links)" fill-opacity="0.24" stroke="var(--links)" stroke-width="0.8"/><text x="44" y="46" fill="var(--links)" text-anchor="start" font-size="14">≈20 mW</text><text x="104" y="179" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">10 RBs</text><polyline points="204,40 204,156" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="204,156 369,156" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><rect x="204" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="208" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="212" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="216" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="220" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="224" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="228" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="232" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="236" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="240" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="244" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="248" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="252" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="256" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="260" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="264" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="268" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="272" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="276" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="280" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="284" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="288" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="292" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="296" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="300" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="304" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="308" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="312" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="316" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="320" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="324" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="328" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="332" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="336" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="340" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="344" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="348" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="352" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="356" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><rect x="360" y="131" width="4" height="25" fill="var(--ochre)" fill-opacity="0.24" stroke="var(--ochre)" stroke-width="0.8"/><text x="284" y="121" fill="var(--ochre)" text-anchor="middle" font-size="14">≈5 mW</text><text x="284" y="179" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">40 RBs</text></svg><figcaption><a href="#fig-shares">Figure 1.2</a> &ensp;Each strip is one block wide. The allocation on the right has four times as many strips, each a quarter as tall. The shaded area gives the total power in each case.</figcaption></figure>
 <p>It matters that all those blocks are on the air <em>at once</em>. Give the phone ten blocks for four consecutive intervals and it can use the full 200 mW in each interval, spending four times as much energy as it did in one. Give it forty blocks in a single interval and the energy budget stays the same. Now four groups of ten have to share it.</p>
 <p>To find one block’s share, divide the total milliwatts by the number of simultaneous blocks, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">B</mi></mrow></msub><annotation encoding="application/x-tex">N_{\mathrm{RB}}</annotation></semantics></math>. In dBm that division becomes a subtraction.</p>
@@ -271,10 +269,10 @@ render()
 #day-one-grant .strip div{flex:1;background:var(--viz-series-1)}
 #day-one-grant .strip div:nth-child(n+2){opacity:.28} #day-one-grant .strip div:nth-child(even){opacity:.5}
 </style>
-<h3>Experiment 2. Power per RB</h3>
-<label class="form-label">Total UE power · <output>23 dBm</output>
+<h3>Experiment 2. Power per resource block</h3>
+<label class="form-label">Total transmit power · <output>23 dBm</output>
 <input class="form-range" type="range" min="10" max="23" value="23"></label>
-<label class="form-label">Uplink grant · <output>10 RBs</output>
+<label class="form-label">Blocks assigned · <output>10 RBs</output>
 <input class="form-range" type="range" min="1" max="100" value="10"></label>
 <div class="viz-row"><button class="btn">20 RBs</button><button class="btn">40 RBs</button><button class="btn">Reset</button></div>
 <hr>
@@ -304,28 +302,29 @@ p.oninput=n.oninput=draw
 r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)p.value=23;n.value=[20,40,10][i];draw()})
 draw()
 })()
-</script></div>
+</script>
+</div>
 <details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import log10
 
 for tx, n in [(23, 10), (23, 20), (23, 40), (17, 10)]:
     per_rb = tx - 10 * log10(n)
     print(tx, n, round(per_rb, 2))</code></pre></details>
 <p>With the phone at 23 dBm, the three widths give 13.00, 9.99 and 6.98 dBm per RB. The last reading is almost indistinguishable from the 7.00 dBm you got with 17 dBm over ten RBs. Raising the total by 6 dB almost exactly paid for the fourfold increase in width.</p>
-<p>Line up the scheduler’s RB count with the two traces. If the count doubles at each step, the flat trace can be the phone’s total output and the staircase the power in one block. If the width never changes, we’ve got more debugging to do.</p>
+<p>That second step takes the phone to forty blocks. Each now gets about 5 mW. Read down the staircase in milliwatts and it goes 20, 10, 5. Read it in decibels and each step is the same size.</p>
 <p>A phone with power to spare could turn up the transmitter each time the scheduler widened the grant. The difference between the applicable limit and the power the grant calls for is the phone’s <strong>power headroom</strong>. Ours has already reached its limit.</p>
-<p>At the other end of the link, the receiver has to pick out the phone’s signal amid noise and other transmissions. Divide the wanted power by the combined interference and noise power in the same block and you have the <strong>signal-to-interference-plus-noise ratio</strong> (SINR). If the path and the background stay the same, each 3 dB step down on the phone’s trace costs the receiver 3 dB of SINR.</p>
+<p>At the other end of the link, the receiver has to pick out the phone’s signal amid random electrical noise and interference from other transmitters. Divide the wanted power by the combined interference and noise power in the same block and you have the <strong>signal-to-interference-plus-noise ratio</strong> (SINR). If the path and the background stay the same, each 3 dB step down on the phone’s graph costs the receiver 3 dB of SINR.</p>
 <h2 id="adding-interference"><a href="#adding-interference">Adding interference</a></h2>
 <p>Suppose two other transmitters are using our frequencies. Each contributes −90 dBm at the receiver and their signals fluctuate independently. Adding the meter readings would give −180 dBm. If that worked, we could cure interference by switching on more transmitters.</p>
 <p>Add the milliwatts and the answer makes physical sense. Two equal sources double the power, putting the total about 3 dB <em>above</em> −90 dBm. In the expression below, each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> is a reading in dBm. The large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∑</mo><annotation encoding="application/x-tex">\sum</annotation></semantics></math> tells us to add the converted powers before taking the logarithm.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msup><mn>10</mn><mrow><msub><mi>P</mi><mi>i</mi></msub><mi>/</mi><mn>10</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{sum,dBm}}=10\log_{10}\left(\sum_i 10^{P_i/10}\right)</annotation></semantics></math></p>
-<p>At the 5G base station, labeled <em>gNB</em> in the experiment, leave source A at −90 dBm. How much difference will B make if it’s 20 dB weaker? Bring it 10 dB closer in power, then tap <strong>Equal</strong>.</p>
+<p>Leave source A at −90 dBm at the base station. How much difference will B make if it’s 20 dB weaker? Bring it 10 dB closer in power, then tap <strong>Equal</strong>.</p>
 <div class="lab" id="lab-3"><section id="day-one-interference" class="tabular-nums" aria-label="Combined power from two independent interferers">
 <style>
 #day-one-interference .parts{background:var(--viz-series-2);height:22px;margin-block:8px}
 #day-one-interference .parts div{background:var(--viz-series-1);height:100%}
 @media(prefers-reduced-motion:no-preference){#day-one-interference .parts div{transition:width .16s}}
 </style>
-<h3>Experiment 3. Interference at the gNB</h3>
+<h3>Experiment 3. Interference at the base station</h3>
 <label class="form-label">Source A · <output>−90 dBm</output>
 <input class="form-range" type="range" min="-120" max="-75" value="-90"></label>
 <label class="form-label">Source B · <output>−110 dBm</output>
@@ -354,7 +353,8 @@ a.oninput=b.oninput=draw
 r.querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{if(i===2)a.value=-90;b.value=+a.value+(+a.value < -110?10:-10)*i;draw()})
 draw()
 })()
-</script></div>
+</script>
+</div>
 <details class="code"><summary>View Python</summary><button class="copy" aria-label="Copy Python">Copy</button><pre class="python"><code>from math import log10
 
 def sum_dbm(*powers):
@@ -377,26 +377,26 @@ Decibel operator-(Dbm a, Dbm b);
 Dbm sum_independent_power(Dbm a, Dbm b);</code></pre></details>
 <p>Averages can hide a similar bug. Spend equal time at 0 and 20 dBm and the average meter reading is 10 dBm, or 10 mW. That’s the geometric mean. To find the average power the transmitter actually supplied, average the milliwatts. The answer is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>50.5</mn></mrow><annotation encoding="application/x-tex">(1+100)/2=50.5</annotation></semantics></math> mW.</p>
 <h3 id="how-much-of-the-photograph-got-through"><a href="#how-much-of-the-photograph-got-through">How much of the photograph got through?</a></h3>
-<p>We can explain both power traces now. The person waiting for the photo would probably prefer to know when it’s going to arrive.</p>
-<p>The scheduler chooses a <strong>modulation and coding scheme</strong> (MCS) that sets how many bits a signal can carry and how much redundancy protects them. At the same MCS, a drop in SINR can leave the receiver unable to decode a larger fraction of the transmitted data blocks. We call that fraction the <strong>block error rate</strong> (BLER).</p>
-<p>A failed block can get another try through a procedure called <em>hybrid automatic repeat request</em> (HARQ). The repeat costs airtime, but the bytes in the photo only count once. The rate at which new payload bits arrive is <strong>goodput</strong>. A wider grant might raise both the error rate and goodput if enough extra bytes get through.</p>
-<p>One more thing to check in the trace is the phone’s last power headroom report (PHR). If it described an earlier, narrower grant, the phone may already have used up the spare power it reported.</p>
+<p>The power graphs agree, but did giving the phone more frequencies actually speed up the upload?</p>
+<p>The phone sends the picture in chunks of bits called <em>data blocks</em>. The names can be confusing here. One data block can travel over many resource blocks, just as one file can travel over many network connections. A wider grant gives the phone room to send a larger chunk in the same time.</p>
+<p>There’s a catch. With less power in each slice, the receiver may have more trouble recovering the bits. The fraction of data blocks it fails to decode is the <strong>block error rate</strong> (BLER). A failed block can get another try, which takes time. When we count the new payload bits that arrive each second, each bit in the photograph counts just once. That rate is called <strong>goodput</strong>.</p>
+<p>Imagine sending chunks four times as large and losing half of them on the first try. Even if every small chunk used to get through, the large ones would deliver twice as many bytes on those first attempts. To see who finishes first, we’ll have to include the time spent on retries too. <a href="day-39.html">Chapter 39</a> takes up that question for two phones sharing a single base station.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. How much more power is 23 dBm than 17 dBm?</summary><p>The difference is 6 dB. Converting that ratio back gives 10⁰·⁶ ≈ 3.98, just under four times as much power.</p></details>
 <details class="question"><summary>2. The phone sends 23 dBm and the path costs 110 dB. What arrives if neither antenna adds any gain?</summary><p>Subtract the loss from the level. You get 23 − 110 = −87 dBm.</p></details>
 <details class="question"><summary>3. Which is stronger, −85 dBm or −95 dBm?</summary><p>−85 dBm is closer to zero. The 10 dB difference makes it ten times as strong.</p></details>
-<details class="question"><summary>4. A phone at its power limit goes from 10 to 40 RBs. How much SINR does it lose per RB?</summary><p>Each block gets a quarter of the power. The loss is 10 log₁₀(40/10) = 6.02 dB if the channel gain and the interference and noise per block stay the same.</p></details>
+<details class="question"><summary>4. A phone at its power limit goes from 10 to 40 RBs. How much SINR does it lose per RB?</summary><p>Each block gets a quarter of the power. The loss is 10 log₁₀(40/10) = 6.02 dB if the path loss and the interference and noise per block stay the same.</p></details>
 <details class="question"><summary>5. Four independent interferers arrive at −100 dBm each. What’s their combined power?</summary><p>Doubling twice adds 6.02 dB to −100 dBm, giving −93.98 dBm.</p></details>
-<details class="question"><summary>6. Our phone goes from 10 to 40 RBs at the same MCS. SINR falls from 8 to 2 dB and first attempts fail 35% of the time instead of 5%. Did goodput fall?</summary><p>The error counter alone can’t tell us. If each RB carries one unit of payload, the old grant delivers 10 × 0.95 = 9.5 units on average on the first try. The new one delivers 40 × 0.65 = 26, although each RB contributes less. Check the age of the PHR, the actual payloads, any later changes in MCS and the airtime spent on retries to work out sustained goodput.</p></details>
+<details class="question"><summary>6. The phone goes from 10 to 40 RBs. SINR falls from 8 to 2 dB and first attempts fail 35% of the time instead of 5%. Did goodput fall?</summary><p>The error counter alone can’t tell us. If each RB carries one unit of payload, the old grant delivers 10 × 0.95 = 9.5 units on average on the first try. The new one delivers 40 × 0.65 = 26, although each RB contributes less. Check the actual payload sizes and the time spent on retries to work out sustained goodput.</p></details>
 <h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
-<p><strong>Why can’t we just give this cell-edge UE more RBs?</strong> You have 30 seconds to answer a colleague who’s trying to speed up uploads near the edge of the cell. Explain how much power the phone has left, what could happen to its MCS, and how you’d tell whether the extra blocks earned their keep.</p>
+<p><strong>Would giving the phone more frequencies speed up the upload?</strong> In 30 seconds, explain how much power the phone has left, why the error rate might rise and what you’d measure to find out if the change helped.</p>
 <p><label class="check"><input type="checkbox">I can convert dB changes to power ratios and explain negative dBm.</label></p>
 <p><label class="check"><input type="checkbox">I can calculate power per RB and sum independent interference.</label></p>
-<p><label class="check"><input type="checkbox">I can distinguish a UE’s delivered throughput from cell resource efficiency.</label></p>
+<p><label class="check"><input type="checkbox">I can explain how more bytes can arrive even as more transmissions fail.</label></p>
 <p>So far we’ve kept the noise in one block constant. What happens when we open the receiver wide enough to hear all forty?</p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 1 · 15–20 min</small></div><p><a href="day-02.html">Next chapter — Power spectral density</a></p></article>
-<div class="arrows"><a class="arrow next" rel="next" href="day-02.html" aria-label="Next chapter, Power spectral density" title="Power spectral density"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Power spectral density</span></a></div>
+<small>Chapter 1 · 15–20 min</small></div><p><a href="day-02.html">Next chapter — Power per unit of bandwidth</a></p></article>
+<div class="arrows"><a class="arrow next" rel="next" href="day-02.html" aria-label="Next chapter, Power per unit of bandwidth" title="Power per unit of bandwidth"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Power per unit of bandwidth</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

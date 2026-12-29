@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A spectral peak widens after an FFT change. Did the oscillator drift?">
-<title>Fourier analysis for trace readers - Wireless Engineering</title>
+<meta name="description" content="Why can a single steady tone show up at several frequencies on a plot?">
+<title>Finding frequencies with Fourier analysis - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" aria-current="page"><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" aria-current="page"><b>11.</b> Finding frequencies with Fourier analysis</a>
 <div class="sections"><a href="#determine-the-grid"><b>11.1.</b> The frequencies an FFT measures</a><a href="#project-one-tone"><b>11.2.</b> A tone between bins</a><a href="#choose-a-window"><b>11.3.</b> The shape of a spectral peak</a><a href="#at-the-engineering-review"><b>11.4.</b> Can we improve resolution by appending zeros?</a><a href="#check-your-understanding"><b>11.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>11.6.</b> Explain it aloud</a></div>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,11 +97,11 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Fourier analysis for trace readers</a></h1>
+<h1 id="title"><a href="#title">Finding frequencies with Fourier analysis</a></h1>
 
-<article><p>A moving average can make a tone disappear. With one extra operation you can put that trick to work in reverse, picking out a single tone from a recording full of them.</p>
-<p>Say you’re looking for a tone at 15 kHz. At each sample, work out how far a 15 kHz arrow would have turned since the start of the recording. Turn the sample <em>back</em> by that amount. A tone at exactly 15 kHz now stands still, so all its contributions add up. A tone that makes one extra turn over the recording still traces a full circle and cancels in the average.</p>
-<p>The code does each backward turn by multiplying the sample by the complex conjugate of the test wave. Run that calculation for a whole grid of frequencies, one for each distinct whole number of turns the samples can represent, and you have a discrete Fourier transform (DFT). Each slot in the result is a <strong>bin</strong>. A fast Fourier transform (FFT) shares work across bins to get the same answers with fewer operations.</p>
+<article><p>Suppose a receiver hands you a buffer of samples and you want to know whether there’s a 15 kHz tone in it. A plain average can make the tone disappear. Picture the arrow for that tone turning in the <a href="day-09.html#rotate-the-reference">I/Q plane</a>. If we take eight evenly spaced samples over one turn, the fifth arrow points exactly opposite the first. Each of the other three pairs cancels too.</p>
+<p>What if we could hold just that one arrow still? At each sample, work out how far a 15 kHz arrow would have turned since the start of the recording. Turn the sample <em>back</em> by that amount. A tone at exactly 15 kHz now stands still, so all its contributions add up. A tone that makes one extra turn over the recording still traces a full circle and cancels in the average.</p>
+<p>In code we can make each backward turn by multiplying the sample by the <em>complex conjugate</em> of a unit test wave. Flipping the sign of the wave’s Q coordinate reverses its rotation. Sum the products and save the answer. Do that for a grid of frequencies, one for each distinct whole number of turns the samples can represent, and you have a discrete Fourier transform (DFT). Each entry in the output array is a <strong>bin</strong>. A fast Fourier transform (FFT) shares work across bins to get the same answers with fewer operations.</p>
 <h3 id="a-four-sample-transform-by-hand"><a href="#a-four-sample-transform-by-hand">A four-sample transform by hand</a></h3>
 <p>Suppose the entire recording fits in four samples, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>j</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">1,j,-1,-j</annotation></semantics></math>. To test for a steady component at zero frequency, we don’t have to turn anything. Add the samples as they are. Right cancels left and up cancels down, leaving zero.</p>
 <p>Now test for one turn in four samples. Follow each recorded arrow with a backward turn from the sequence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mi>j</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">1,-j,-1,j</annotation></semantics></math>. Read down each column to see where the arrow ends up.</p>
@@ -188,7 +188,7 @@ print(measure(x, y))</code></pre></details>
 <p>At five cycles, bin five gets the entire tone. At five and a half, bins five and six tie at about 0.637 and even bin four picks up some of the signal. The strongest bin now holds just 0.637 squared, or about 41% of the power. This spread is called leakage. A perfectly steady oscillator can produce it simply because we stopped recording partway through a turn.</p>
 <h2 id="choose-a-window"><a href="#choose-a-window">The shape of a spectral peak</a></h2>
 <p>Leakage gets awkward when you’re looking for a weak tone near a strong one. Giving all 32 samples equal weight cuts the recording off abruptly. A <em>periodic Hann window</em> eases into and out of the recording by giving less weight to samples near the ends. To keep the amplitude reading fair, we divide by the sum of the weights in each case.</p>
-<p>Would you turn on the Hann window to find a weak neighbor one bin away? Try the same choice at 4.5 bins. The plot stops at −120 dB because we can’t take the logarithm of zero.</p>
+<p>The next plot lets you measure how much of the strong tone spills into a bin where you hope to find the weak one. A reading of 0 dB means the entire amplitude comes through. The farther below zero the reading falls, the easier it gets to spot a weak tone there. Would you turn on the Hann window for a neighbor one bin away? Try the same choice at 4.5 bins. The plot stops at −120 dB because we can’t take the logarithm of zero.</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Tone response (dB)">
 <h3>Experiment 3. Tone response (dB)</h3>
 <script type="application/json">{"x":{"label":"Offset (bins)","values":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6],"initial":10},"y":{"label":"Hann (0 off, 1 on)","values":[0,1],"initial":1},"label":"Tone response (dB)","rows":[[0,-0.143210643,-0.57866554,-1.32501386,-2.4178382,-3.91890905,-5.93687234,-8.67896739,-12.6114918,-19.2168956,-120.0,-20.9543144,-16.1221473,-14.0391185,-13.2740668,-13.433406,-14.4255219,-16.3524618,-19.6188195,-25.6679939,-120.0,-26.5261166,-21.3394403,-18.9444649,-17.9025781,-17.8144166,-18.583811,-20.3091643,-23.3921172,-29.273648,-120.0,-29.8360807,-24.5182731,-22.0016417,-20.8465511,-20.6527582,-21.3233331,-22.9560173,-25.9518735,-31.7513727,-120.0,-32.1632,-26.7760712,-24.1936754,-22.976097,-22.7228413,-23.3367518,-24.9153658,-27.8595612,-33.6096411,-120.0,-33.9287583,-28.4980727,-25.8738273,-24.6159999,-24.323998,-24.9005751,-26.4431854,-29.3526299,-35.0691412,-120.0],[0,-0.0560535307,-0.224646253,-0.507093089,-0.905649246,-1.4236127,-2.065483,-2.8371954,-3.74646107,-4.80326407,-6.02059991,-7.41560351,-9.01133649,-10.8397566,-12.9469583,-15.4031755,-18.3239794,-21.922356,-26.6694291,-34.0517456,-120.0,-37.2436449,-33.0947182,-31.6687899,-31.5367385,-32.306786,-33.8889297,-36.3866595,-40.2058665,-46.7911204,-120.0,-48.6752399,-43.9803253,-42.0640518,-41.4885457,-41.8551227,-43.0682403,-45.2268804,-48.7332204,-55.0287368,-120.0,-56.3927597,-51.4633926,-49.3274779,-48.5457343,-48.7182515,-49.7484122,-51.7342529,-55.0771141,-61.2177297,-120.0,-62.2951056,-57.2328681,-54.9703955,-54.0679743,-54.1253025,-55.0454076,-56.9260024,-60.1681328,-66.2122631,-120.0]]}</script>
@@ -213,18 +213,18 @@ print(measure(x, y))</code></pre></details>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Can we improve resolution by appending zeros?</a></h2>
 <p>Padding lets you see more of the curve between bins, which can help you locate the peak of a single tone. If you’re trying to tell whether that peak hides two tones, record them together for longer while their phase relationship stays predictable. You need time for one to pull ahead of the other.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
-<details class="question"><summary>1. How long a recording gives a 15 kHz grid without padding?</summary><p>One turn at 15 kHz takes 1/15,000 of a second, or 66.67 µs. In OFDM, the extra samples called the cyclic prefix lie outside this useful interval.</p></details>
+<details class="question"><summary>1. How long a recording gives a 15 kHz grid without padding?</summary><p>One turn at 15 kHz takes 1/15,000 of a second, or 66.67 µs. At 30.72 million samples per second that’s the 2,048 samples in the first experiment.</p></details>
 <details class="question"><summary>2. At 8 MS/s with N=8, where is bin 7?</summary><p>The bins are 1 MHz apart. Bin 7 is one step below zero because 7−8=−1, so it represents −1 MHz.</p></details>
 <details class="question"><summary>3. Does padding 1,024 samples at 1.024 MS/s to 4,096 points give you 4 ms of evidence?</summary><p>You get a finer grid at 250 Hz per bin. Only 1 ms came from the radio. The extra bins interpolate the spectrum of that same millisecond.</p></details>
 <h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
-<p>A single tone looks a little off frequency. Explain what you can learn by padding the capture, when you’d need a longer one and how you’d tell whether the oscillator itself is off.</p>
+<p>An engineer doubles the FFT size by appending zeros. A peak on the plot moves closer to the expected frequency. Explain why it moved and what you’d gain by recording twice as many samples instead.</p>
 <p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
 <p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
 <p><label class="check"><input type="checkbox">I can explain why a denser FFT plot can still hide two nearby tones.</label></p>
 <p>Further reading — <a href="https://www.dspguide.com/">Smith · The Scientist and Engineer’s Guide to DSP</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 11 · 15–20 min</small></div><p><a href="day-12.html">Next chapter — Modulation and constellations</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-10.html" aria-label="Previous chapter, Filtering and convolution" title="Filtering and convolution"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Filtering and convolution</span></a><a class="arrow next" rel="next" href="day-12.html" aria-label="Next chapter, Modulation and constellations" title="Modulation and constellations"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Modulation and constellations</span></a></div>
+<small>Chapter 11 · 15–20 min</small></div><p><a href="day-12.html">Next chapter — How modulation carries bits</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-10.html" aria-label="Previous chapter, Filtering and convolution" title="Filtering and convolution"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Filtering and convolution</span></a><a class="arrow next" rel="next" href="day-12.html" aria-label="Next chapter, How modulation carries bits" title="How modulation carries bits"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>How modulation carries bits</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

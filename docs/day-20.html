@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Why duplicate the end of a symbol before sending its beginning?">
-<title>Cyclic prefixes and FFT timing - Wireless Engineering</title>
+<title>Guarding against echoes - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" aria-current="page"><b>20.</b> Cyclic prefixes and FFT timing</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" aria-current="page"><b>20.</b> Guarding against echoes</a>
 <div class="sections"><a href="#look-behind-the-boundary"><b>20.1.</b> Which symbol does the echo belong to?</a><a href="#turn-delay-into-phase"><b>20.2.</b> How a delay turns into a phase shift</a><a href="#allocate-guard-time"><b>20.3.</b> Timing margin at the receiver</a><a href="#at-the-engineering-review"><b>20.4.</b> Does a distant phone need a longer prefix?</a><a href="#check-your-understanding"><b>20.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>20.6.</b> Explain it aloud</a></div>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,10 +97,10 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Cyclic prefixes and FFT timing</a></h1>
+<h1 id="title"><a href="#title">Guarding against echoes</a></h1>
 
-<article><p>Suppose a phone’s signal reaches a base station by two routes, one direct and one by way of a building across the street. The reflection has farther to travel. When the receiver starts collecting samples for a new symbol, the echo may still be carrying the end of the old one. This is a common consequence of <em>multipath</em>, the arrival of several copies of the same signal along different paths.</p>
-<p>To give the old echo time to die away, the transmitter could leave a short gap between symbols. Instead it fills that gap with a copy of the last few samples of the symbol it’s <em>about to send</em>. That extra copy is the <em>cyclic prefix</em> (CP). The receiver waits for the prefix on the direct path to go by, then collects a block for its fast Fourier transform (FFT). Watch what happens to the prefix on the other path.</p>
+<article><p>Suppose a phone’s signal reaches a base station by two routes, one direct and one by way of a building across the street. The reflection has farther to travel. When the receiver starts collecting samples for a new OFDM symbol, the echo may still be carrying the end of the old one. This is a common consequence of <em>multipath</em>, the arrival of several copies of the same signal along different paths.</p>
+<p>To give the old echo time to die away, the transmitter reserves a short stretch of time between symbols, called a <em>guard interval</em>. It fills that interval with a copy of the last few samples of the symbol it’s <em>about to send</em>. That extra copy is the <em>cyclic prefix</em> (CP). The receiver waits for the prefix on the direct path to go by, then collects a block for its fast Fourier transform (FFT). The time it spends collecting that block is the <em>FFT window</em>. Watch what happens to the prefix on the other path.</p>
 <figure class="plate" id="fig-prefix"><svg role="img" aria-label="The eight useful samples are preceded by copies of six and seven. In the same time window a two-sample echo contributes six, seven, zero through five." viewBox="0 0 400 216" stroke-linejoin="round" stroke-linecap="round"><text x="10" y="20" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Transmitted samples</text><rect x="31" y="62" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="45" y="81.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">6</text><rect x="59" y="62" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="73" y="81.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">7</text><rect x="87" y="62" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="101" y="81.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">0</text><rect x="115" y="62" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="129" y="81.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="143" y="62" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="157" y="81.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">2</text><rect x="171" y="62" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="185" y="81.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">3</text><rect x="199" y="62" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="213" y="81.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">4</text><rect x="227" y="62" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="241" y="81.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">5</text><rect x="255" y="62" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="269" y="81.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">6</text><rect x="283" y="62" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="297" y="81.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">7</text><rect x="311" y="62" width="27" height="29" fill="var(--quiet)" fill-opacity="0.1" stroke="var(--quiet)" stroke-width="0.85"/><rect x="339" y="62" width="27" height="29" fill="var(--quiet)" fill-opacity="0.1" stroke="var(--quiet)" stroke-width="0.85"/><polyline points="283,58 283,41 59,41 59,54" fill="none" stroke="var(--ochre)" stroke-width="1.4"/><polyline points="59,49 59,59" fill="none" stroke="var(--ochre)" stroke-width="1.4"/><polyline points="56.34,53.62 59,53 61.66,53.62 59,59" fill="var(--ochre)" stroke="none" stroke-width="0"/><text x="166" y="35" fill="var(--ochre)" text-anchor="middle" font-size="14">Copy the tail</text><text x="10" y="119" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Echo delayed by two samples</text><rect x="31" y="135" width="27" height="29" fill="var(--quiet)" fill-opacity="0.1" stroke="var(--quiet)" stroke-width="0.85"/><rect x="59" y="135" width="27" height="29" fill="var(--quiet)" fill-opacity="0.1" stroke="var(--quiet)" stroke-width="0.85"/><rect x="87" y="135" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="101" y="154.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">6</text><rect x="115" y="135" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="129" y="154.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">7</text><rect x="143" y="135" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="157" y="154.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">0</text><rect x="171" y="135" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="185" y="154.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">1</text><rect x="199" y="135" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="213" y="154.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">2</text><rect x="227" y="135" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="241" y="154.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">3</text><rect x="255" y="135" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="269" y="154.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">4</text><rect x="283" y="135" width="27" height="29" fill="var(--links)" fill-opacity="0.14" stroke="var(--links)" stroke-width="0.85"/><text x="297" y="154.5" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">5</text><rect x="311" y="135" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="325" y="154.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">6</text><rect x="339" y="135" width="27" height="29" fill="var(--ochre)" fill-opacity="0.14" stroke="var(--ochre)" stroke-width="0.85"/><text x="353" y="154.5" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">7</text><polyline points="87,58 87,103" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/><polyline points="87,125 87,184" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/><polyline points="311,58 311,103" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/><polyline points="311,125 311,184" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/><polyline points="87,179 87,187" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="311,179 311,187" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="87,183 311,183" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="199" y="203" fill="currentColor" text-anchor="middle" font-size="14">Eight samples used by the FFT</text></svg><figcaption><a href="#fig-prefix">Figure 20.1</a> &ensp;The numbers are positions in an eight-sample symbol. Follow samples 6 and 7, marked in brown, from the end of the block to the copy at the front. The dashed lines mark the receiver’s eight clock ticks.</figcaption></figure>
 <h3 id="why-the-guard-contains-a-copy"><a href="#why-the-guard-contains-a-copy">Why the guard contains a copy</a></h3>
 <p>Between the dashed lines the direct path delivers samples 0 through 7 in order. The echo is two samples late, so over those same eight ticks it delivers 6, 7, 0, 1, 2, 3, 4, 5. By the time the receiver stops listening, the echo has yet to deliver the original 6 and 7, but their copies made it in at the very start.</p>
@@ -129,7 +129,7 @@ print(measure(x, y))</code></pre></details>
 <p>Four samples of delay take you back to sample 12, the very first copy in the prefix. At five you’ve stepped into the previous symbol, which usually carries unrelated data. If you leave the delay at five and extend the prefix by one sample, you can see which copy fills the gap.</p>
 <h2 id="turn-delay-into-phase"><a href="#turn-delay-into-phase">How a delay turns into a phase shift</a></h2>
 <p>Back in the eight-sample drawing, the echo begins two samples earlier in the sequence than the direct path. A tone in bin one makes a full turn in eight samples, so we catch it a quarter turn behind. Bin two turns twice as fast and comes in half a turn behind.</p>
-<p>In general a delay of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> samples puts bin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> behind by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>d</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">kd/N</annotation></semantics></math> turns in an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-sample block. For a delay inside the guard, we can describe the whole effect of the time shift on that bin by multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>j</mi><mn>2</mn><mi>π</mi><mi>k</mi><mi>d</mi><mi>/</mi><mi>N</mi></mrow></msup><annotation encoding="application/x-tex">e^{-j2\pi kd/N}</annotation></semantics></math>. This complex number turns the point without changing its length. A receiver that knows the channel can account for the rotation.</p>
+<p>In general, bin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> makes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> turns in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> samples, so a delay of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> samples puts it behind by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>d</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">kd/N</annotation></semantics></math> turns. For a delay inside the guard, we can describe the whole effect of the time shift on that bin by multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>j</mi><mn>2</mn><mi>π</mi><mi>k</mi><mi>d</mi><mi>/</mi><mi>N</mi></mrow></msup><annotation encoding="application/x-tex">e^{-j2\pi kd/N}</annotation></semantics></math>. If the notation is new, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>j</mi><mi>θ</mi></mrow></msup><annotation encoding="application/x-tex">e^{j\theta}</annotation></semantics></math> is shorthand for the unit arrow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mi>θ</mi><mo>,</mo><mo>sin</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\cos\theta,\sin\theta)</annotation></semantics></math>. The minus sign turns the point clockwise and the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> converts turns to radians. A receiver that knows the delay can undo that rotation.</p>
 <p>If the two paths are equally strong and the delay is their only phase difference, that half turn in bin two makes them cancel exactly. The prefix kept the previous symbol out, and we’ve still lost a tone. We’ll follow that missing power across the band in <a href="day-23.html">Chapter 23</a>.</p>
 <p>For now, try bin eight of a 32-point FFT. How far behind does it fall for each extra sample of delay? The plot keeps counting past 360°, a convention called <em>unwrapped</em> phase.</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Unwrapped phase (degrees)">
@@ -172,7 +172,7 @@ x, y = 9, 12
 print(measure(x, y))</code></pre></details>
 <p>You have three samples to spare. Use all three and the echo starts at the first copy in the prefix. A negative margin means there’s nowhere to put a full, clean FFT window in this model. A longer prefix buys time for echoes at the expense of time for new data.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Does a distant phone need a longer prefix?</a></h2>
-<p>The whole trip can take far longer than the prefix. The phone (UE) can start transmitting early so the first signal reaches the base station on schedule. That’s <em>timing advance</em>. Once the receiver has lined up that arrival, it’s the time from there to the last significant echo that matters. Measure that spread in the channel’s response to a short pulse, its <em>impulse response</em>.</p>
+<p>The whole trip can take far longer than the prefix. The phone can start transmitting early so the first signal reaches the base station on schedule. That’s <em>timing advance</em>. Once the receiver has lined up that arrival, it’s the time from there to the last significant echo that matters. One way to see the difference is to send a very short pulse. Each path delivers its own copy. The pattern of arrivals approximates the channel’s <em>impulse response</em>.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. A symbol has 64 useful samples and a 16-sample prefix. What fraction of the airtime carries new information?</summary><p>The transmitter spends 80 sample periods sending 64 useful samples. That’s 64/80, or 80%. The other 16 repeat part of the block.</p></details>
 <details class="question"><summary>2. Can a long enough prefix prevent a deep dip in power on one tone?</summary><p>No. Two paths can still arrive in opposition. A receiver trying to restore a nearly canceled tone by dividing by its tiny channel gain also amplifies the noise.</p></details>
@@ -184,8 +184,8 @@ print(measure(x, y))</code></pre></details>
 <p><label class="check"><input type="checkbox">I can work out which symbol an echo belongs to at the start of an FFT.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a> · <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 20 · 15–20 min</small></div><p><a href="day-21.html">Next chapter — NR numerology and resource accounting</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-19.html" aria-label="Previous chapter, OFDM and orthogonality" title="OFDM and orthogonality"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>OFDM and orthogonality</span></a><a class="arrow next" rel="next" href="day-21.html" aria-label="Next chapter, NR numerology and resource accounting" title="NR numerology and resource accounting"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>NR numerology and resource accounting</span></a></div>
+<small>Chapter 20 · 15–20 min</small></div><p><a href="day-21.html">Next chapter — How 5G divides time and frequency</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-19.html" aria-label="Previous chapter, Separating overlapping tones with OFDM" title="Separating overlapping tones with OFDM"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Separating overlapping tones with OFDM</span></a><a class="arrow next" rel="next" href="day-21.html" aria-label="Next chapter, How 5G divides time and frequency" title="How 5G divides time and frequency"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>How 5G divides time and frequency</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

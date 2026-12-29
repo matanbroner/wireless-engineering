@@ -1,24 +1,30 @@
-*From decibels to the physical layer of LTE and 5G*
+*How a radio carries data from one computer to another*
 
 [Start with Chapter 1](day-01.html) · [Experiment index](labs.html) · [List of figures](figures.html) · [Field reference](reference.html)
 
 ## Preface
 
-Suppose you change a few lines of code in the scheduler, the part of a base station that decides which phone can transmit and on which frequencies. A phone uploading a photograph can now use four times as much spectrum. You run the test again. In the same stretch of time, the phone gets more of the picture through.
+Imagine sending a photograph over a cellular network. The first leg of its journey might be just a few hundred meters, from a buffer in the phone to a computer at a nearby cell tower. Before that computer can pass the bytes along, it has to recover them from a radio wave. How?
 
-There’s just one awkward number in the results. The fraction of transmissions that fail on the first try has jumped from 5% to 35%. Would you ship the change?
+The phone turns a sequence of bits into small changes in the wave. An antenna at the tower picks up a faint copy, mixed with noise and signals from other transmitters. From this mixture, the receiving computer has to work out which bits the phone sent. Sometimes it gets them wrong.
 
-It’s a surprisingly hard call to make from either end of the link. At the phone you can watch bytes leave a queue. At the base station you can count the ones that arrived intact. In between, for a fraction of a second, part of the photograph is traveling through the air as a changing electric field.
+The radio equipment and computers that connect nearby phones to the network make up a **base station**. The trip from a phone to a base station is the **uplink**. A transmission in the other direction travels on the **downlink**.
 
-@figure uplink Follow a few bytes of the photograph from left to right. By the time the wave reaches the base station, it’s so faint that the receiver has to pick it out of the noise.
+@figure uplink Follow the arrows down from the phone’s queue and up to the receiving computer. The shape of the wave carries information about the bits.
 
-If you’re comfortable with the queues and a little less sure about the electric field, this book is for you. The trip our photograph makes, from phone to base station, is the **uplink**. The reply travels on the **downlink**. In LTE and 5G New Radio (NR), the base station has to decide how to share a limited range of frequencies among all those phones.
+This book is for systems programmers who know their way around a buffer or a queue and are curious about what happens between the two antennas. You’ll need a little algebra. We’ll develop the radio concepts, logarithms and complex numbers as we use them. The examples come from LTE and 5G, two generations of cellular networks.
 
-We’ll start with the power available to one phone. Ratios and a little algebra will take us quite far. We’ll work out the logarithms and complex numbers as we need them. In [Chapter 8](day-08.html) a buffer full of numbers turns up in the receiver. How did a wave get into that buffer, and how do we get our bits back out? The answers take us through [modulation](day-12.html) and [OFDM](day-19.html) and eventually back to the [scheduler](day-33.html), where those few lines of code live.
+## A faster upload with more errors
 
-There’s one person missing from the upload test. Someone else may have been waiting to use those same frequencies. In [Chapter 39](day-39.html) we’ll put a second phone in the cell and find out exactly how much traffic it takes to change our recommendation. In the [final chapter](day-40.html) you can run the scheduler yourself.
+Try a small thought experiment. Send the same photograph twice. On the first run the base station can read 95 out of every 100 transmissions on the first try. On the second run it can read only 65. Yet the second upload finishes sooner. How could that be?
+
+On the second run the phone has four times the **bandwidth**, meaning it can use a range of frequencies four times as wide. That gives it room to send more bits in each attempt. But the phone has a limit on how much power it can transmit. Spread that power over a wider range and each part of the signal gets harder to hear.
+
+Now imagine someone nearby trying to send a photograph at the same time. How much longer will that person have to wait? In [Chapter 33](day-33.html) we’ll see how a base station divides time and frequencies among phones. In [Chapter 39](day-39.html) we’ll run the two uploads side by side. The [final simulation](day-40.html) lets you change how much bandwidth a phone gets and watch its queue fill or drain.
 
 ## How to use the book
+
+Start with [Chapter 1](day-01.html) to see what happens to the phone’s power when it has four times the bandwidth. [Chapter 8](day-08.html) follows a radio wave into a buffer of numbers. [Chapter 12](day-12.html) shows how the receiver can read bits from those numbers.
 
 Allow about 15–20 minutes for a chapter. Before you move a slider, take a guess. Even “that curve ought to be flat” gives you a reason to stop at the first bend and figure out what happened.
 
@@ -26,6 +32,6 @@ Every experiment works in your phone’s browser. If you’re curious about the 
 
 The answers at the end of each chapter stay folded away until you open them. Try explaining one to a colleague, real or imaginary. You decide when to mark a chapter complete, and your checkmarks stay in this browser.
 
-If you came here with a trace open, try the [diagnostic checklist](reference.html#first-five-minutes) or look up a label in the [glossary](reference.html#glossary). The cases on [noise](day-37.html) and [distortion](day-38.html) show how to test an explanation against a measurement. The [uplink simulator](day-40.html) deliberately leaves out some of the messier parts of a real modem. When a detail matters to your trace, check the equipment configuration and the release of the specification it implements.
+For a taste of radio debugging, try the case of a [software update that seems to add noise](day-37.html). The [diagnostic checklist](reference.html#first-five-minutes) and [glossary](reference.html#glossary) are handy if you want to look up a measurement as you go.
 
 ## Contents

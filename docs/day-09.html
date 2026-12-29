@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="What do two signed integers in a receive buffer represent?">
-<title>Complex baseband and I/Q - Wireless Engineering</title>
+<title>I/Q samples and complex numbers - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" aria-current="page"><b>9.</b> Complex baseband and I/Q</a>
-<div class="sections"><a href="#rotate-the-reference"><b>9.1.</b> A quarter turn in the I/Q plane</a><a href="#measure-both-coordinates"><b>9.2.</b> Power in a pair of samples</a><a href="#detect-a-channel-swap"><b>9.3.</b> The tone on the wrong side of zero</a><a href="#at-the-engineering-review"><b>9.4.</b> What belongs in the buffer contract?</a><a href="#check-your-understanding"><b>9.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>9.6.</b> Explain it aloud</a></div>
+<a data-day="9" href="day-09.html" aria-current="page"><b>9.</b> I/Q samples and complex numbers</a>
+<div class="sections"><a href="#rotate-the-reference"><b>9.1.</b> A quarter turn in the I/Q plane</a><a href="#measure-both-coordinates"><b>9.2.</b> Power in one I/Q sample</a><a href="#detect-a-channel-swap"><b>9.3.</b> The tone on the wrong side of zero</a><a href="#at-the-engineering-review"><b>9.4.</b> What belongs in the buffer contract?</a><a href="#check-your-understanding"><b>9.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>9.6.</b> Explain it aloud</a></div>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,15 +97,15 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Complex baseband and I/Q</a></h1>
+<h1 id="title"><a href="#title">I/Q samples and complex numbers</a></h1>
 
 <article><p>You send a test tone 125 kHz above the receiver’s center frequency. A colleague opens the recording and finds a clean tone 125 kHz <em>below</em> center. Even the power is right.</p>
-<p>Before anyone takes the radio apart, ask for the first two samples in the buffer. Each comes as a pair of numbers, I and Q. Does the program that reads those pairs agree with the radio about which field comes first?</p>
+<p>Before anyone takes the radio apart, ask for the first two samples in the buffer. Each comes as a pair of numbers, I and Q, the two coordinates of the <a href="day-08.html#wrap-a-frequency">spinning pointer</a>. Does the program that reads those pairs agree with the radio about which field comes first?</p>
 <h3 id="why-a-receiver-needs-two-numbers"><a href="#why-a-receiver-needs-two-numbers">Why a receiver needs two numbers</a></h3>
-<p>Suppose you know the frequency of a steady tone and want to measure its amplitude. You take a voltage reading just as your own reference wave reaches its peak. The meter reads zero. The transmitter could be off, of course. Or you might have caught a perfectly healthy signal in the act of crossing zero.</p>
+<p>Suppose you know the frequency of a steady tone and want to measure its amplitude, the size of its peaks. Generate a reference wave at that frequency and take a voltage reading of the incoming tone just as the reference reaches its peak. The meter reads zero. The transmitter could be off, of course. Or you might have caught a perfectly healthy signal in the act of crossing zero.</p>
 <p>You know the frequency, so you know how long to wait for a quarter of a cycle. Take a second reading then. If the wave was crossing zero, you’ll catch it at a peak or a trough. Now you can tell how big it is and which way it was going.</p>
 <figure class="plate" id="fig-carrier"><svg role="img" aria-label="A cosine begins at its peak. The negative sine begins at zero and first reaches its negative peak a quarter cycle later." viewBox="0 0 400 250" stroke-linejoin="round" stroke-linecap="round"><polyline points="23,55 377,55" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="200" y="20" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">I = 1, Q = 0</text><polyline points="23,25 23,85" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="111,25 111,85" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="199,25 199,85" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="287,25 287,85" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="375,25 375,85" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="23,28 25.75,28.03 28.5,28.13 31.25,28.29 34,28.52 36.75,28.81 39.5,29.16 42.25,29.58 45,30.06 47.75,30.59 50.5,31.19 53.25,31.84 56,32.55 58.75,33.31 61.5,34.13 64.25,34.99 67,35.91 69.75,36.87 72.5,37.87 75.25,38.92 78,40 80.75,41.12 83.5,42.27 86.25,43.46 89,44.67 91.75,45.9 94.5,47.16 97.25,48.44 100,49.73 102.75,51.04 105.5,52.35 108.25,53.68 111,55 113.75,56.32 116.5,57.65 119.25,58.96 122,60.27 124.75,61.56 127.5,62.84 130.25,64.1 133,65.33 135.75,66.54 138.5,67.73 141.25,68.88 144,70 146.75,71.08 149.5,72.13 152.25,73.13 155,74.09 157.75,75.01 160.5,75.87 163.25,76.69 166,77.45 168.75,78.16 171.5,78.81 174.25,79.41 177,79.94 179.75,80.42 182.5,80.84 185.25,81.19 188,81.48 190.75,81.71 193.5,81.87 196.25,81.97 199,82 201.75,81.97 204.5,81.87 207.25,81.71 210,81.48 212.75,81.19 215.5,80.84 218.25,80.42 221,79.94 223.75,79.41 226.5,78.81 229.25,78.16 232,77.45 234.75,76.69 237.5,75.87 240.25,75.01 243,74.09 245.75,73.13 248.5,72.13 251.25,71.08 254,70 256.75,68.88 259.5,67.73 262.25,66.54 265,65.33 267.75,64.1 270.5,62.84 273.25,61.56 276,60.27 278.75,58.96 281.5,57.65 284.25,56.32 287,55 289.75,53.68 292.5,52.35 295.25,51.04 298,49.73 300.75,48.44 303.5,47.16 306.25,45.9 309,44.67 311.75,43.46 314.5,42.27 317.25,41.12 320,40 322.75,38.92 325.5,37.87 328.25,36.87 331,35.91 333.75,34.99 336.5,34.13 339.25,33.31 342,32.55 344.75,31.84 347.5,31.19 350.25,30.59 353,30.06 355.75,29.58 358.5,29.16 361.25,28.81 364,28.52 366.75,28.29 369.5,28.13 372.25,28.03 375,28" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="23" cy="28" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="111" cy="55" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="199" cy="82" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287" cy="55" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="375" cy="28" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="23,159 377,159" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="200" y="124" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">I = 0, Q = 1</text><polyline points="23,129 23,189" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="111,129 111,189" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="199,129 199,189" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="287,129 287,189" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="375,129 375,189" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="23,159 25.75,160.32 28.5,161.65 31.25,162.96 34,164.27 36.75,165.56 39.5,166.84 42.25,168.1 45,169.33 47.75,170.54 50.5,171.73 53.25,172.88 56,174 58.75,175.08 61.5,176.13 64.25,177.13 67,178.09 69.75,179.01 72.5,179.87 75.25,180.69 78,181.45 80.75,182.16 83.5,182.81 86.25,183.41 89,183.94 91.75,184.42 94.5,184.84 97.25,185.19 100,185.48 102.75,185.71 105.5,185.87 108.25,185.97 111,186 113.75,185.97 116.5,185.87 119.25,185.71 122,185.48 124.75,185.19 127.5,184.84 130.25,184.42 133,183.94 135.75,183.41 138.5,182.81 141.25,182.16 144,181.45 146.75,180.69 149.5,179.87 152.25,179.01 155,178.09 157.75,177.13 160.5,176.13 163.25,175.08 166,174 168.75,172.88 171.5,171.73 174.25,170.54 177,169.33 179.75,168.1 182.5,166.84 185.25,165.56 188,164.27 190.75,162.96 193.5,161.65 196.25,160.32 199,159 201.75,157.68 204.5,156.35 207.25,155.04 210,153.73 212.75,152.44 215.5,151.16 218.25,149.9 221,148.67 223.75,147.46 226.5,146.27 229.25,145.12 232,144 234.75,142.92 237.5,141.87 240.25,140.87 243,139.91 245.75,138.99 248.5,138.13 251.25,137.31 254,136.55 256.75,135.84 259.5,135.19 262.25,134.59 265,134.06 267.75,133.58 270.5,133.16 273.25,132.81 276,132.52 278.75,132.29 281.5,132.13 284.25,132.03 287,132 289.75,132.03 292.5,132.13 295.25,132.29 298,132.52 300.75,132.81 303.5,133.16 306.25,133.58 309,134.06 311.75,134.59 314.5,135.19 317.25,135.84 320,136.55 322.75,137.31 325.5,138.13 328.25,138.99 331,139.91 333.75,140.87 336.5,141.87 339.25,142.92 342,144 344.75,145.12 347.5,146.27 350.25,147.46 353,148.67 355.75,149.9 358.5,151.16 361.25,152.44 364,153.73 366.75,155.04 369.5,156.35 372.25,157.68 375,159" fill="none" stroke="var(--ochre)" stroke-width="2"/><circle cx="23" cy="159" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="111" cy="186" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="199" cy="159" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="287" cy="132" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="375" cy="159" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="23" y="217" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="111" y="217" fill="currentColor" text-anchor="middle" font-size="14">¼</text><text x="199" y="217" fill="currentColor" text-anchor="middle" font-size="14">½</text><text x="287" y="217" fill="currentColor" text-anchor="middle" font-size="14">¾</text><text x="375" y="217" fill="currentColor" text-anchor="middle" font-size="14">1</text><text x="200" y="241" fill="var(--quiet)" text-anchor="middle" font-size="14">Carrier cycles</text></svg><figcaption><a href="#fig-carrier">Figure 9.1</a> &ensp;At the left edge, the cosine is at its peak and the negative sine is zero. Follow the dots a quarter cycle to the right, where the cosine drops out and the negative sine reaches its trough.</figcaption></figure>
-<p>A radio can describe any tone at the carrier frequency <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>c</mi></msub><annotation encoding="application/x-tex">f_c</annotation></semantics></math> by mixing the two waves in the figure in the right proportions. The weight of the cosine is <strong>I</strong> (in-phase). The weight of the negative sine is <strong>Q</strong> (quadrature), named for the quarter cycle between the two waves. If both hold steady over a cycle, the voltage is</p>
+<p>Call the reference frequency the <em>carrier frequency</em>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>c</mi></msub><annotation encoding="application/x-tex">f_c</annotation></semantics></math>. A radio can describe any tone at this frequency by mixing the two waves in the figure in the right proportions. The weight of the cosine is <strong>I</strong> (in-phase). The weight of the negative sine is <strong>Q</strong> (quadrature), named for the quarter cycle between the two waves. If both hold steady over a cycle, the voltage is</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>I</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Q</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">v(t)=I\cos(2\pi f_ct)-Q\sin(2\pi f_ct).</annotation></semantics></math></p>
 <p>Our first reading was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> and our second was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">-Q</annotation></semantics></math>. Those two readings are enough to reconstruct the entire cycle. In practice a receiver can recover both coordinates by multiplying the incoming signal by each reference wave and filtering the products.</p>
 <p>Now let I and Q vary slowly compared with the carrier. The pairs that land in your buffer describe the changing amplitude and phase of the signal. Together they form the <em>complex envelope</em>. We can write each pair as one complex number, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>j</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">I+jQ</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>j</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">j^2=-1</annotation></semantics></math>. On a plot, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>4</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">3+4j</annotation></semantics></math> puts you three steps to the right and four up. Draw an arrow to that point from the origin. Its length gives the amplitude (five in this case) and its angle gives the phase relative to the carrier.</p>
@@ -135,7 +135,7 @@ def measure(x, y):
 x, y = 90, 1
 print(measure(x, y))</code></pre></details>
 <p>With Q at 1 the new I is −1. Start with Q at −1 and you get +1 instead. A receiver that uses the sign of I to decide which bit arrived could get the bit wrong while its received signal strength indicator (RSSI) stays perfectly steady.</p>
-<h2 id="measure-both-coordinates"><a href="#measure-both-coordinates">Power in a pair of samples</a></h2>
+<h2 id="measure-both-coordinates"><a href="#measure-both-coordinates">Power in one I/Q sample</a></h2>
 <p>We measure instantaneous power in <em>normalized</em> units by taking the squared length of the arrow, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I^2+Q^2</annotation></semantics></math>. To find average power over a buffer, square each length and then average. Try it the other way around with two arrows that point in opposite directions. If they’re equally long, the average arrow vanishes even though the transmitter was on the whole time.</p>
 <p>So how many watts does a sample represent? Over a carrier cycle, sine squared and cosine squared each average to one half. Their cross term averages to zero. With our choice of reference waves, that leaves a mean squared voltage of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>I</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(I^2+Q^2)/2</annotation></semantics></math>. If the hardware calibration gives I and Q in peak volts across a resistance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>, the power in watts is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>I</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(I^2+Q^2)/(2R)</annotation></semantics></math>.</p>
 <p>Some interfaces absorb the factor of two into the sample scale. When you compare readings from the same interface at the same gain setting, that constant cancels. If you double both coordinates, how many dB should you gain? Could changing phase alone do it?</p>
@@ -162,7 +162,7 @@ print(measure(x, y))</code></pre></details>
 <p>Doubling the length quadruples the power, a gain of 6.02 dB. Sweep the phase through a full turn and the reading won’t budge. That explains why the power check on our test tone passed.</p>
 <h2 id="detect-a-channel-swap"><a href="#detect-a-channel-swap">The tone on the wrong side of zero</a></h2>
 <p>Suppose the sender writes I first and the reader expects Q first. Every point in the recording gets reflected across the diagonal. Watch the tip of an arrow in that mirror and you’ll see it go around the wrong way.</p>
-<p>In complex arithmetic the swap takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><msup><mi>z</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">jz^*</annotation></semantics></math>. The star means <em>conjugate</em>. It flips the sign of Q, reversing the direction of rotation. Multiplication by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> adds a fixed quarter turn. We can get rid of that fixed turn by measuring how far the arrow moves <em>between</em> samples.</p>
+<p>In complex arithmetic we can do the swap in two steps. Start with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>I</mi><mo>+</mo><mi>j</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">z=I+jQ</annotation></semantics></math> and flip the sign of Q. This gives the <em>complex conjugate</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>*</mo></msup><mo>=</mo><mi>I</mi><mo>−</mo><mi>j</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">z^*=I-jQ</annotation></semantics></math> and reverses the direction of rotation. Multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> for a quarter turn and you get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><msup><mi>z</mi><mo>*</mo></msup><mo>=</mo><mi>Q</mi><mo>+</mo><mi>j</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">jz^*=Q+jI</annotation></semantics></math>. There’s the swap. We can get rid of that fixed quarter turn by measuring how far the arrow moves <em>between</em> samples.</p>
 <p>At one million samples per second (1 MS/s), a +125 kHz tone makes one turn every eight samples. To measure a single step, multiply the second sample by the conjugate of the first. That subtracts their angles.</p>
 <p>Our test tone starts at (1, 0). Swap the fields and the first sample becomes (0, 1), or j. Its conjugate is −j, which explains the multiplier −1j in the Python. The function <code>atan2</code> gives the signed angle of the result. Which way should those 45° steps go when you switch the swap on?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Estimated tone (kHz)">

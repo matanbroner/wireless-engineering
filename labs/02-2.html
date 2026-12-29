@@ -1,18 +1,18 @@
-<section id="uplink-grid" class="tabular-nums" aria-label="NR allocation in time and frequency">
+<section id="uplink-grid" class="tabular-nums" aria-label="A 5G transmission in time and frequency">
 <style>
 #uplink-grid .map{display:flex;align-items:flex-start;height:136px;background:var(--muted)}
 #uplink-grid .cells{background:linear-gradient(to right,var(--background) 1px,transparent 1px),linear-gradient(to bottom,var(--background) 1px,transparent 1px),var(--viz-series-1)}
 #uplink-grid .axis{display:flex;justify-content:space-between}
 </style>
-<h3>One NR allocation · 23 dBm</h3>
-<label class="form-label">Grant · <output>10 RBs</output><input class="form-range" type="range" min="1" max="20" value="10"></label>
+<h3>Time and bandwidth at 23 dBm</h3>
+<label class="form-label">Blocks assigned · <output>10 RBs</output><input class="form-range" type="range" min="1" max="20" value="10"></label>
 <label class="form-label">Duration · <output>7 symbols</output><input class="form-range" type="range" min="1" max="14" value="7"></label>
 <div class="viz-row"><button class="btn" type="button" aria-pressed="true">15 kHz</button><button class="btn" type="button" aria-pressed="false">30 kHz</button><button type="button" class="btn">Reset</button></div>
 <hr>
 <div aria-live="polite"><h3></h3><div class="read"></div><div class="count"></div></div>
 <div class="text-small text-muted">Frequency → 7.2 MHz full scale</div>
-<div class="map" role="img" aria-label="Each colored cell spans one RB and one OFDM symbol, with one row per symbol"><div class="cells"></div></div>
-<div class="text-small text-muted">14 symbol rows · 12 REs per colored cell</div>
+<div class="map" role="img" aria-label="Each colored cell spans one RB and one symbol interval, with one row per symbol"><div class="cells"></div></div>
+<div class="text-small text-muted">14 symbol rows · 12 resource elements per colored cell</div>
 </section>
 <script>
 (()=>{

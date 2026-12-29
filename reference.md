@@ -1,25 +1,29 @@
 ## First five minutes
 
-Suppose an upload got slower overnight. Before changing a power limit or a scheduling threshold, pick one block that failed and a comparable one that got through. Follow both from the grant to the decoder. A surprising number of disagreements between logs disappear once you’re looking at the same transmission.
+Suppose a file takes twice as long to upload as it did yesterday. The application sees a stream of bytes. The radio sends that stream in chunks called *transport blocks*. An unsuccessful attempt can cost time even when every byte eventually gets through.
+
+To follow one block across a cellular link, start with the base station. Its scheduling software tells the phone when to send and which frequencies to use. That assignment is the *grant*. At the other end of the transmission, the base station’s decoder tries to recover the bits and checks the result for errors. [Chapter 32](day-32.html) shows what the receiver can keep if it needs another try.
+
+Pick a block that failed and a similar one that got through. Use the following steps to compare their records. The [glossary](#glossary) explains the abbreviations commonly used in radio logs.
 
 1. **Decide what got worse.** For the first-attempt block error rate (BLER), divide the number of failed first transmissions by the total number of first transmissions in the same interval. A block that succeeds on retry still counts as a first-attempt failure. For goodput you count its payload once. Keep separate counts for final discards, airtime used and deadlines missed.
-2. **Match the records.** Find the carrier, cell, direction and phone (UE) in both logs. Within that stream, line up the slot, symbol range and subcarrier spacing. Write down when the radio made the measurement, when the grant took effect, when the decoder finished and when the report arrived. A fresh log entry can describe a measurement that’s already several slots old.
+2. **Match the records.** Find the same phone, serving cell, frequency band and direction in both logs. Narrow the search to the same time interval (slot) and frequencies (physical resource blocks, or PRBs). If the transmissions occupy only part of a slot, check the symbol numbers too. [Chapter 21](day-21.html) shows how to convert those numbers to times. A fresh log entry can describe a measurement that’s already several slots old.
 3. **Find the power meter.** Start with the requested transmit power. Did the applicable limit change it? Where did you measure the actual output? That point is the *reference plane*. To compare two readings, match the bandwidth, calibration, automatic gain control (AGC) state, antenna selection and method for estimating noise.
-4. **Follow the retries.** Record the physical resource blocks (PRBs), layer count, waveform, modulation and coding scheme (MCS) table and index, and transport block size (TBS). The HARQ process, new data indicator (NDI), redundancy version (RV) and error check (CRC) help you tell a new block from a repeat. Check how much of each grant the phone filled with padding.
+4. **Follow the retries.** Match attempts using the retry process number (HARQ process ID) and the flag that changes for new data (NDI). Record the result of each error check (CRC) and which coded bits the phone sent (redundancy version, RV). Compare the number of parallel streams, the waveform, the data format (MCS table and index) and the transport block size (TBS). How much of each block was padding?
 5. **Give your explanation a chance to fail.** If you suspect a neighboring transmitter, repeat the same grant while the neighbor is quiet. What would you conclude if the errors continued? Keep the successful attempts in the trace too. You’ll need them to calculate rates.
 
 | Symptom | Compare next | Chapter |
 |:---|:---|:---:|
-| +3 dB idle power | Density, window, AGC | [37](day-37.html) |
-| Power plateau | Request, maximum, actual power | [29](day-29.html) |
-| Negative headroom | Reference grant, age, new width | [30](day-30.html) |
-| Mirrored spectrum | Known signed tone and I/Q order | [9](day-09.html) |
-| Bad edge subcarriers | Pilot residual, filter, notch | [25](day-25.html) |
-| BLER bursts | Neighbor overlap and timing residual | [6](day-06.html) |
-| High-power failures | Attenuate after PA, then reduce drive | [38](day-38.html) |
-| Clean link, idle slots | Process availability and feedback delay | [32](day-32.html) |
-| Uplink slows near overhead | Beam age and Doppler rate | [34](day-34.html) |
-| Efficiency falls after wider grants | Unique bytes per RB-symbol | [39](day-39.html) |
+| Idle power doubles | Power per hertz, sample weights and receiver gain | [37](day-37.html) |
+| Transmit power stops rising | Requested power, maximum and actual output | [29](day-29.html) |
+| Phone runs out of power | Age of the power report and change in bandwidth | [30](day-30.html) |
+| Spectrum looks reversed | Order of the two sample coordinates, I and Q | [9](day-09.html) |
+| Errors near one edge of the band | Estimated and actual signal at nearby frequencies | [25](day-25.html) |
+| Bursts of failed blocks | Other transmissions on the same frequencies at the same time | [6](day-06.html) |
+| Errors at high power | Reduce power before and after the amplifier in separate tests | [38](day-38.html) |
+| Idle radio with data waiting | Retry processes still waiting for feedback | [32](day-32.html) |
+| Upload slows as a satellite passes overhead | Antenna pointing and rate of frequency change | [34](day-34.html) |
+| More bandwidth, lower efficiency | New bytes delivered per unit of time and bandwidth | [39](day-39.html) |
 
 ## Formula sheet
 
@@ -61,9 +65,19 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 
 **AGC** — Automatic gain control. The receiver turns the gain up for a weak signal and down for a strong one to make good use of the converter’s range.
 
-**BLER** — Block error rate. Specify whether the denominator counts first attempts, all attempts or complete HARQ sequences.
+**Bandwidth** — The width of a range of frequencies. A receiver listening from 900 to 905 MHz covers 5 MHz. The data rate in bits per second also depends on how much information the receiver can recover from that band.
+
+**Base station** — The network equipment that sends radio signals to nearby devices and receives their transmissions. One base station can serve several cells.
+
+**BLER** — Block error rate. The fraction of blocks the receiver fails to decode. Count first attempts, all attempts or blocks still missing after all retries, and specify which you used.
 
 **BSR** — Buffer status report. The phone tells the base station how much uplink data is waiting in each logical channel group.
+
+**Carrier** — A radio wave around whose frequency the transmitter places a signal. In a cellular log, a carrier can also refer to the whole band used for that signal.
+
+**Cell** — A part of a mobile network with its own radio identity. A phone can move between cells as it travels. Nearby cells can use the same frequencies.
+
+**Channel** — The path from a transmitter to a receiver, including effects such as echoes and fading. In a name like “physical uplink shared channel” the word instead means a set of radio resources used for a particular purpose.
 
 **CP** — Cyclic prefix. The transmitter copies the end of an OFDM symbol to the front so that a short echo still contributes samples from the same symbol.
 
@@ -107,11 +121,13 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 
 **LTE / NR** — Long Term Evolution and New Radio. These are the radio technologies discussed here for 4G and 5G, respectively.
 
-**MAC / PHY** — Medium access control and physical layer. The MAC scheduler assigns the resources. The physical layer turns bits into a waveform and recovers bits at the other end.
+**MAC / PHY** — Medium access control and physical layer. MAC organizes access to the shared radio channel. The physical layer turns bits into a waveform and recovers bits at the other end.
 
-**MCS** — Modulation and coding scheme. To turn a logged index into a modulation order and code rate, find out which table the scheduler used.
+**MCS** — Modulation and coding scheme. A choice of how many coded bits each symbol carries and how much redundancy protects the data. To interpret a logged index, find out which table the scheduler used.
 
 **MIMO** — Multiple-input multiple-output. A radio with several transmit and receive antennas can sometimes send several data streams on the same frequencies at once.
+
+**Modulation** — Representing information by changing a property of a wave, such as its amplitude or phase. See [how bits select a point on a plot](day-12.html).
 
 **NDI / RV** — New data indicator and redundancy version. The first helps distinguish a new block from a retry on the same HARQ process. The second helps identify which coded bits the transmitter sent.
 
@@ -145,15 +161,19 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 
 **RSRP / RSRQ / RSSI** — Reference signal received power, reference signal received quality and received signal strength indicator. RSRP measures a known signal. RSSI includes other signals and noise in the measurement window. RSRQ relates the two using the measurement width. See [the receiver measurements](day-07.html).
 
+**Scheduler** — Software that decides which devices may transmit, when and on which frequencies. [Chapter 33](day-33.html) compares ways to divide the available time between two phones.
+
 **Slot** — A scheduling interval made up of consecutive symbol periods. Its length in NR depends on numerology.
 
 **SNR / SINR** — Signal-to-noise and signal-to-interference-plus-noise ratios. Compare powers over the same time interval and bandwidth. For SINR, add interfering power to noise power in linear units before dividing.
 
 **Subcarrier** — One of the individual tones that share the bandwidth of an OFDM transmission.
 
+**Symbol** — One choice from a set of possible signals. Four choices can encode two bits. In the phrase “OFDM symbol,” the term refers to a whole interval during which many tones can each carry a choice.
+
 **TA / TPC** — Timing advance and transmit power control. The first adjusts when the phone starts transmitting. The second adjusts how much power it requests.
 
-**TBS** — Transport block size. A scheduled bit count before the physical layer adds the transport block CRC.
+**Transport block / TBS** — A chunk of data handed to the physical layer for transmission. The transport block size counts its bits before the physical layer adds the error check.
 
 **UE** — User equipment, such as a handset or modem.
 
@@ -161,7 +181,7 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 
 ## Specifications and textbooks
 
-Start with the procedure you’re trying to reproduce. The links here span several releases, so check which version and configuration your equipment uses and whether later change requests affect that procedure.
+The group that writes the LTE and 5G standards, 3GPP, divides them into technical specifications (TS). In a reference such as “TS 38.211 section 5,” the number 38.211 identifies a document and 5 is a section inside it. These links span several releases. To reproduce a particular device’s behavior, check which version and options it implements.
 
 - **From bits to air.** TS 38.212 section 5 covers coding and rate matching. TS 38.211 sections 4–6 describe how the signal fits on the radio grid.
 - **At the scheduler.** Look up power control in TS 38.213 section 7 and the transport block size and MCS procedures in TS 38.214 sections 5–6. For MAC reporting, see TS 38.321 section 5.4.

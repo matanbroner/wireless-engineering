@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Why does doubling the number of coded bits per symbol demand a cleaner receiver?">
-<title>Modulation and constellations - Wireless Engineering</title>
+<meta name="description" content="Why does sending more bits with each symbol demand a cleaner signal?">
+<title>How modulation carries bits - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" aria-current="page"><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" aria-current="page"><b>12.</b> How modulation carries bits</a>
 <div class="sections"><a href="#keep-energy-comparable"><b>12.1.</b> Point spacing at equal energy</a><a href="#watch-a-decision-change"><b>12.2.</b> Which point did the radio send?</a><a href="#count-coded-positions"><b>12.3.</b> From constellation points to coded bits</a><a href="#at-the-engineering-review"><b>12.4.</b> Is a strong signal enough for higher-order QAM?</a><a href="#check-your-understanding"><b>12.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>12.6.</b> Explain it aloud</a></div>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,10 +97,10 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Modulation and constellations</a></h1>
+<h1 id="title"><a href="#title">How modulation carries bits</a></h1>
 
-<article><p>If all you wanted to send was a single bit, you could put a dot on either side of the I/Q plot and agree that left means zero and right means one. What could you send if you also got to choose between up and down?</p>
-<p>Now you have four choices, one for each of 00, 01, 10 and 11. Picking a point sends two bits in a single <em>symbol</em>. The four points in the first drawing all lie the same distance from the origin, so the transmitter can choose among them by changing the phase alone. This is quadrature phase-shift keying (QPSK). The whole set of choices is the <strong>constellation</strong>.</p>
+<article><p>How do you send a bit over a radio? Start with a steady tone. For a one, send it as it is. For a zero, shift it by half a cycle. The two choices look like arrows pointing right and left on the <a href="day-09.html#rotate-the-reference">I/Q plot</a>. Changing a wave to carry information is called <strong>modulation</strong>.</p>
+<p>Now let the transmitter pick one of four directions, one in each quadrant. Assign a different pair of bits to each direction and you can send 00, 01, 10 or 11 in the same time. Each choice is a <em>symbol</em>. Plot all the possible arrow tips and you have a <strong>constellation</strong>. The four points in the first drawing all lie the same distance from the origin, so we can choose among them by changing the phase alone. This is quadrature phase-shift keying (QPSK).</p>
 <figure class="plate" id="fig-alphabets"><svg role="img" aria-label="QPSK, 16-QAM and 64-QAM on the same I and Q scales. Increasing the number of points reduces separation at fixed average symbol energy." viewBox="0 0 400 232" stroke-linejoin="round" stroke-linecap="round"><text x="68" y="20" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">QPSK</text><polyline points="7,95 129,95" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="68,34 68,156" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><circle cx="39.01" cy="66.01" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="39.01" cy="123.99" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="96.99" cy="66.01" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="96.99" cy="123.99" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="39.01,162 39.01,170" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="96.99,162 96.99,170" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="39.01,166 96.99,166" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><text x="68" y="186" fill="var(--ochre)" text-anchor="middle" font-size="14">1.414</text><text x="200" y="20" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">16-QAM</text><polyline points="139,95 261,95" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="200,34 200,156" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><circle cx="161.1" cy="56.1" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="161.1" cy="82.03" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="161.1" cy="107.97" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="161.1" cy="133.9" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="187.03" cy="56.1" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="187.03" cy="82.03" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="187.03" cy="107.97" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="187.03" cy="133.9" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="212.97" cy="56.1" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="212.97" cy="82.03" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="212.97" cy="107.97" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="212.97" cy="133.9" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="238.9" cy="56.1" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="238.9" cy="82.03" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="238.9" cy="107.97" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="238.9" cy="133.9" r="2.7" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="187.03,162 187.03,170" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="212.97,162 212.97,170" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="187.03,166 212.97,166" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><text x="200" y="186" fill="var(--ochre)" text-anchor="middle" font-size="14">0.632</text><text x="332" y="20" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">64-QAM</text><polyline points="271,95 393,95" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="332,34 332,156" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><circle cx="287.71" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287.71" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287.71" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287.71" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287.71" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287.71" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287.71" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="287.71" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="300.37" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="313.02" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="325.67" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="338.33" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="350.98" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="363.63" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="50.71" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="63.37" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="76.02" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="88.67" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="101.33" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="113.98" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="126.63" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="376.29" cy="139.29" r="2.1" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="325.67,162 325.67,170" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="338.33,162 338.33,170" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><polyline points="325.67,166 338.33,166" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><text x="332" y="186" fill="var(--ochre)" text-anchor="middle" font-size="14">0.309</text><text x="200" y="220" fill="var(--quiet)" text-anchor="middle" font-size="14">Nearest point spacing at unit mean energy</text></svg><figcaption><a href="#fig-alphabets">Figure 12.1</a> &ensp;I runs horizontally and Q vertically. All three constellations use the same scale and the same average energy per symbol. Each bracket spans the gap between nearest neighbors.</figcaption></figure>
 <p>In the middle drawing you can choose one of four levels on each axis. That gives sixteen pairs, or four bits per symbol. This scheme, <em>16-point quadrature amplitude modulation</em> (16-QAM), lets you vary both amplitude and phase. The four bits are <em>coded</em> bits. Some of that space pays for the redundancy that helps the receiver correct errors.</p>
 <p>With enough transmit power, you could keep the gaps between points just as wide as they are in QPSK and let the outer points move farther out. A phone near its power limit has to squeeze the new points in. Look at the little bracket under 64-QAM and imagine trying to land a noisy measurement on the right dot.</p>
@@ -153,7 +153,8 @@ print(measure(x, y))</code></pre></details>
 <p>An error of +1 takes the inner point exactly to the boundary, where the tie rule saves it. At +1.25 the decision changes. Try +2 from each starting point. From 1 you land on 3 and get the wrong answer. From 3 you sail right off the grid to 5 and get the right answer, because 3 is still the nearest point.</p>
 <p>A reading a hair to the right of 2 and a reading right on 3 get the same label. In <a href="day-13.html">Chapter 13</a> we’ll see what a decoder can do if you tell it <em>how close</em> the call was.</p>
 <h2 id="count-coded-positions"><a href="#count-coded-positions">From constellation points to coded bits</a></h2>
-<p>Back at the scheduler, you need to turn those dots into a bit count. A single data stream, or <em>layer</em>, sends one point per data resource element. Each element occupies one tone for one symbol interval. Set aside the positions used for known reference signals (pilots) and other overhead before you count the data elements.</p>
+<p>Suppose a phone has 400 bytes waiting to go out. Can it send them all in one go? The base station tells the phone which frequencies it can use and for how long. Picture that assignment as a grid with one row per tone and one column per symbol interval. Each cell is a <em>resource element</em>.</p>
+<p>Some cells carry known patterns called <em>pilots</em> that help the receiver measure what the radio path does to the signal. Set those and the other reserved cells aside. For a single stream of data, or <em>layer</em>, each remaining cell can hold one constellation point.</p>
 <p>Every extra bit doubles the number of possible labels, so the number of bits per point is the base-two logarithm of the number of choices. For instance, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">2^6=64</annotation></semantics></math>, so 64-QAM carries six coded bits per point. If you have 600 data elements and switch from 16-QAM to 256-QAM, do you get sixteen times as many bits?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Coded bits">
 <h3>Experiment 3. Coded bits</h3>
@@ -172,7 +173,8 @@ def measure(x, y):
 
 x, y = 4, 600
 print(measure(x, y))</code></pre></details>
-<p>With four bits per point, 16-QAM fits 2,400 coded bits. The 256-point constellation fits eight per point, or 4,800 in all. Sixteen times as many dots bought twice as many bits. To work out how many useful bytes arrive, you still have to account for redundancy, other overhead and failed blocks.</p>
+<p>With four bits per point, 16-QAM fits 2,400 coded bits. The 256-point constellation fits eight per point, or 4,800 in all. Sixteen times as many dots bought twice as many bits.</p>
+<p>Our 400 bytes need 3,200 bits before we add any protection against errors. We can rule out 16-QAM straight away. With 256-QAM there are 1,600 positions left for protection and any other overhead. Whether we can get those bytes through depends on how often the receiver mistakes one point for another and how many errors it can correct.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Is a strong signal enough for higher-order QAM?</a></h2>
 <p>A strong interferer can raise the received signal strength indicator (RSSI) even as the link gets worse. At the power you plan to use, plot the points after the receiver corrects for the channel, a step called equalization. Measure how far they scatter around their intended positions. How much room is left before each cluster crosses a decision boundary?</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
@@ -187,7 +189,7 @@ print(measure(x, y))</code></pre></details>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a> · <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
 <small>Chapter 12 · 15–20 min</small></div><p><a href="day-13.html">Next chapter — Decisions and soft information</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-11.html" aria-label="Previous chapter, Fourier analysis for trace readers" title="Fourier analysis for trace readers"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Fourier analysis for trace readers</span></a><a class="arrow next" rel="next" href="day-13.html" aria-label="Next chapter, Decisions and soft information" title="Decisions and soft information"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Decisions and soft information</span></a></div>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-11.html" aria-label="Previous chapter, Finding frequencies with Fourier analysis" title="Finding frequencies with Fourier analysis"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Finding frequencies with Fourier analysis</span></a><a class="arrow next" rel="next" href="day-13.html" aria-label="Next chapter, Decisions and soft information" title="Decisions and soft information"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Decisions and soft information</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

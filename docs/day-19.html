@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="How can overlapping subcarrier spectra share one FFT without mutual interference?">
-<title>OFDM and orthogonality - Wireless Engineering</title>
+<meta name="description" content="How can a receiver tell two tones apart when their spectra overlap?">
+<title>Separating overlapping tones with OFDM - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" aria-current="page"><b>19.</b> OFDM and orthogonality</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" aria-current="page"><b>19.</b> Separating overlapping tones with OFDM</a>
 <div class="sections"><a href="#synthesize-two-bins"><b>19.1.</b> Two tones in one signal</a><a href="#project-onto-another-carrier"><b>19.2.</b> How the receiver separates the tones</a><a href="#audit-transform-scaling"><b>19.3.</b> Power and transform scaling</a><a href="#at-the-engineering-review"><b>19.4.</b> Do adjacent tones need an empty bin between them?</a><a href="#check-your-understanding"><b>19.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>19.6.</b> Explain it aloud</a></div>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,12 +97,14 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">OFDM and orthogonality</a></h1>
+<h1 id="title"><a href="#title">Separating overlapping tones with OFDM</a></h1>
 
-<article><p>In the last chapter we took pains to keep a transmitter out of its neighbor’s spectrum. Inside one LTE or 5G channel, the designers deliberately put neighboring tones so close together that their spectra overlap almost everywhere. How can the receiver listen to just one?</p>
+<article><p>Imagine sending two streams of bits at once, each on a tone of its own. We could put the tones far apart and use a filter to isolate each one. But every gap we leave between tones costs us space we could use to carry more data. How close can the two tones get before the receiver has trouble telling them apart?</p>
+<p>Inside one LTE or 5G radio channel, neighboring tones sit so close together that the peaks on a frequency plot overlap. Look at where the receiver takes its measurements.</p>
 <figure class="plate" id="fig-orthogonal"><svg role="img" aria-label="Two overlapping frequency responses have peaks at bins two and three. The peak of each tone coincides with a zero of the other." viewBox="0 0 400 253" stroke-linejoin="round" stroke-linecap="round"><text x="18" y="19" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Response of each tone</text><polyline points="35,40 35,192" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 3"/><text x="35" y="214" fill="currentColor" text-anchor="middle" font-size="14">0</text><polyline points="101,40 101,192" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 3"/><text x="101" y="214" fill="currentColor" text-anchor="middle" font-size="14">1</text><polyline points="167,40 167,192" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 3"/><text x="167" y="214" fill="currentColor" text-anchor="middle" font-size="14">2</text><polyline points="233,40 233,192" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 3"/><text x="233" y="214" fill="currentColor" text-anchor="middle" font-size="14">3</text><polyline points="299,40 299,192" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 3"/><text x="299" y="214" fill="currentColor" text-anchor="middle" font-size="14">4</text><polyline points="365,40 365,192" fill="none" stroke="var(--table)" stroke-width="1" stroke-dasharray="4 3"/><text x="365" y="214" fill="currentColor" text-anchor="middle" font-size="14">5</text><polyline points="35,192 365,192" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="35,192 36.1,190.82 37.2,189.62 38.3,188.4 39.4,187.18 40.5,185.95 41.6,184.71 42.7,183.47 43.8,182.24 44.9,181 46,179.78 47.1,178.57 48.2,177.37 49.3,176.19 50.4,175.04 51.5,173.9 52.6,172.8 53.7,171.73 54.8,170.69 55.9,169.7 57,168.74 58.1,167.83 59.2,166.97 60.3,166.16 61.4,165.4 62.5,164.7 63.6,164.07 64.7,163.49 65.8,162.99 66.9,162.55 68,162.18 69.1,161.89 70.2,161.68 71.3,161.54 72.4,161.49 73.5,161.52 74.6,161.63 75.7,161.83 76.8,162.12 77.9,162.5 79,162.97 80.1,163.54 81.2,164.19 82.3,164.94 83.4,165.79 84.5,166.73 85.6,167.76 86.7,168.89 87.8,170.12 88.9,171.44 90,172.86 91.1,174.37 92.2,175.97 93.3,177.67 94.4,179.46 95.5,181.33 96.6,183.3 97.7,185.35 98.8,187.48 99.9,189.7 101,192 102.1,189.62 103.2,187.17 104.3,184.65 105.4,182.06 106.5,179.4 107.6,176.68 108.7,173.9 109.8,171.06 110.9,168.17 112,165.23 113.1,162.25 114.2,159.22 115.3,156.16 116.4,153.07 117.5,149.95 118.6,146.8 119.7,143.64 120.8,140.46 121.9,137.27 123,134.07 124.1,130.87 125.2,127.68 126.3,124.49 127.4,121.32 128.5,118.17 129.6,115.04 130.7,111.93 131.8,108.86 132.9,105.83 134,102.84 135.1,99.89 136.2,97 137.3,94.16 138.4,91.38 139.5,88.66 140.6,86.02 141.7,83.44 142.8,80.95 143.9,78.53 145,76.2 146.1,73.96 147.2,71.81 148.3,69.75 149.4,67.8 150.5,65.94 151.6,64.19 152.7,62.55 153.8,61.02 154.9,59.61 156,58.3 157.1,57.12 158.2,56.05 159.3,55.11 160.4,54.29 161.5,53.59 162.6,53.02 163.7,52.57 164.8,52.26 165.9,52.06 167,52 168.1,52.06 169.2,52.26 170.3,52.57 171.4,53.02 172.5,53.59 173.6,54.29 174.7,55.11 175.8,56.05 176.9,57.12 178,58.3 179.1,59.61 180.2,61.02 181.3,62.55 182.4,64.19 183.5,65.94 184.6,67.8 185.7,69.75 186.8,71.81 187.9,73.96 189,76.2 190.1,78.53 191.2,80.95 192.3,83.44 193.4,86.02 194.5,88.66 195.6,91.38 196.7,94.16 197.8,97 198.9,99.89 200,102.84 201.1,105.83 202.2,108.86 203.3,111.93 204.4,115.04 205.5,118.17 206.6,121.32 207.7,124.49 208.8,127.68 209.9,130.87 211,134.07 212.1,137.27 213.2,140.46 214.3,143.64 215.4,146.8 216.5,149.95 217.6,153.07 218.7,156.16 219.8,159.22 220.9,162.25 222,165.23 223.1,168.17 224.2,171.06 225.3,173.9 226.4,176.68 227.5,179.4 228.6,182.06 229.7,184.65 230.8,187.17 231.9,189.62 233,192 234.1,189.7 235.2,187.48 236.3,185.35 237.4,183.3 238.5,181.33 239.6,179.46 240.7,177.67 241.8,175.97 242.9,174.37 244,172.86 245.1,171.44 246.2,170.12 247.3,168.89 248.4,167.76 249.5,166.73 250.6,165.79 251.7,164.94 252.8,164.19 253.9,163.54 255,162.97 256.1,162.5 257.2,162.12 258.3,161.83 259.4,161.63 260.5,161.52 261.6,161.49 262.7,161.54 263.8,161.68 264.9,161.89 266,162.18 267.1,162.55 268.2,162.99 269.3,163.49 270.4,164.07 271.5,164.7 272.6,165.4 273.7,166.16 274.8,166.97 275.9,167.83 277,168.74 278.1,169.7 279.2,170.69 280.3,171.73 281.4,172.8 282.5,173.9 283.6,175.04 284.7,176.19 285.8,177.37 286.9,178.57 288,179.78 289.1,181 290.2,182.24 291.3,183.47 292.4,184.71 293.5,185.95 294.6,187.18 295.7,188.4 296.8,189.62 297.9,190.82 299,192 300.1,190.84 301.2,189.69 302.3,188.58 303.4,187.49 304.5,186.42 305.6,185.4 306.7,184.4 307.8,183.44 308.9,182.52 310,181.64 311.1,180.8 312.2,180 313.3,179.25 314.4,178.54 315.5,177.88 316.6,177.27 317.7,176.7 318.8,176.19 319.9,175.73 321,175.31 322.1,174.95 323.2,174.64 324.3,174.38 325.4,174.18 326.5,174.02 327.6,173.91 328.7,173.86 329.8,173.86 330.9,173.9 332,173.99 333.1,174.14 334.2,174.32 335.3,174.56 336.4,174.84 337.5,175.16 338.6,175.52 339.7,175.92 340.8,176.37 341.9,176.85 343,177.36 344.1,177.91 345.2,178.49 346.3,179.1 347.4,179.74 348.5,180.4 349.6,181.09 350.7,181.8 351.8,182.53 352.9,183.27 354,184.03 355.1,184.81 356.2,185.59 357.3,186.39 358.4,187.19 359.5,187.99 360.6,188.8 361.7,189.6 362.8,190.41 363.9,191.21 365,192" fill="none" stroke="var(--links)" stroke-width="2.3"/><circle cx="167" cy="52" r="3.2" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="233" cy="192" r="4" stroke="var(--links)" stroke-width="1.5" fill="var(--bg)"/><polyline points="35,192 36.1,191.21 37.2,190.41 38.3,189.6 39.4,188.8 40.5,187.99 41.6,187.19 42.7,186.39 43.8,185.59 44.9,184.81 46,184.03 47.1,183.27 48.2,182.53 49.3,181.8 50.4,181.09 51.5,180.4 52.6,179.74 53.7,179.1 54.8,178.49 55.9,177.91 57,177.36 58.1,176.85 59.2,176.37 60.3,175.92 61.4,175.52 62.5,175.16 63.6,174.84 64.7,174.56 65.8,174.32 66.9,174.14 68,173.99 69.1,173.9 70.2,173.86 71.3,173.86 72.4,173.91 73.5,174.02 74.6,174.18 75.7,174.38 76.8,174.64 77.9,174.95 79,175.31 80.1,175.73 81.2,176.19 82.3,176.7 83.4,177.27 84.5,177.88 85.6,178.54 86.7,179.25 87.8,180 88.9,180.8 90,181.64 91.1,182.52 92.2,183.44 93.3,184.4 94.4,185.4 95.5,186.42 96.6,187.49 97.7,188.58 98.8,189.69 99.9,190.84 101,192 102.1,190.82 103.2,189.62 104.3,188.4 105.4,187.18 106.5,185.95 107.6,184.71 108.7,183.47 109.8,182.24 110.9,181 112,179.78 113.1,178.57 114.2,177.37 115.3,176.19 116.4,175.04 117.5,173.9 118.6,172.8 119.7,171.73 120.8,170.69 121.9,169.7 123,168.74 124.1,167.83 125.2,166.97 126.3,166.16 127.4,165.4 128.5,164.7 129.6,164.07 130.7,163.49 131.8,162.99 132.9,162.55 134,162.18 135.1,161.89 136.2,161.68 137.3,161.54 138.4,161.49 139.5,161.52 140.6,161.63 141.7,161.83 142.8,162.12 143.9,162.5 145,162.97 146.1,163.54 147.2,164.19 148.3,164.94 149.4,165.79 150.5,166.73 151.6,167.76 152.7,168.89 153.8,170.12 154.9,171.44 156,172.86 157.1,174.37 158.2,175.97 159.3,177.67 160.4,179.46 161.5,181.33 162.6,183.3 163.7,185.35 164.8,187.48 165.9,189.7 167,192 168.1,189.62 169.2,187.17 170.3,184.65 171.4,182.06 172.5,179.4 173.6,176.68 174.7,173.9 175.8,171.06 176.9,168.17 178,165.23 179.1,162.25 180.2,159.22 181.3,156.16 182.4,153.07 183.5,149.95 184.6,146.8 185.7,143.64 186.8,140.46 187.9,137.27 189,134.07 190.1,130.87 191.2,127.68 192.3,124.49 193.4,121.32 194.5,118.17 195.6,115.04 196.7,111.93 197.8,108.86 198.9,105.83 200,102.84 201.1,99.89 202.2,97 203.3,94.16 204.4,91.38 205.5,88.66 206.6,86.02 207.7,83.44 208.8,80.95 209.9,78.53 211,76.2 212.1,73.96 213.2,71.81 214.3,69.75 215.4,67.8 216.5,65.94 217.6,64.19 218.7,62.55 219.8,61.02 220.9,59.61 222,58.3 223.1,57.12 224.2,56.05 225.3,55.11 226.4,54.29 227.5,53.59 228.6,53.02 229.7,52.57 230.8,52.26 231.9,52.06 233,52 234.1,52.06 235.2,52.26 236.3,52.57 237.4,53.02 238.5,53.59 239.6,54.29 240.7,55.11 241.8,56.05 242.9,57.12 244,58.3 245.1,59.61 246.2,61.02 247.3,62.55 248.4,64.19 249.5,65.94 250.6,67.8 251.7,69.75 252.8,71.81 253.9,73.96 255,76.2 256.1,78.53 257.2,80.95 258.3,83.44 259.4,86.02 260.5,88.66 261.6,91.38 262.7,94.16 263.8,97 264.9,99.89 266,102.84 267.1,105.83 268.2,108.86 269.3,111.93 270.4,115.04 271.5,118.17 272.6,121.32 273.7,124.49 274.8,127.68 275.9,130.87 277,134.07 278.1,137.27 279.2,140.46 280.3,143.64 281.4,146.8 282.5,149.95 283.6,153.07 284.7,156.16 285.8,159.22 286.9,162.25 288,165.23 289.1,168.17 290.2,171.06 291.3,173.9 292.4,176.68 293.5,179.4 294.6,182.06 295.7,184.65 296.8,187.17 297.9,189.62 299,192 300.1,189.7 301.2,187.48 302.3,185.35 303.4,183.3 304.5,181.33 305.6,179.46 306.7,177.67 307.8,175.97 308.9,174.37 310,172.86 311.1,171.44 312.2,170.12 313.3,168.89 314.4,167.76 315.5,166.73 316.6,165.79 317.7,164.94 318.8,164.19 319.9,163.54 321,162.97 322.1,162.5 323.2,162.12 324.3,161.83 325.4,161.63 326.5,161.52 327.6,161.49 328.7,161.54 329.8,161.68 330.9,161.89 332,162.18 333.1,162.55 334.2,162.99 335.3,163.49 336.4,164.07 337.5,164.7 338.6,165.4 339.7,166.16 340.8,166.97 341.9,167.83 343,168.74 344.1,169.7 345.2,170.69 346.3,171.73 347.4,172.8 348.5,173.9 349.6,175.04 350.7,176.19 351.8,177.37 352.9,178.57 354,179.78 355.1,181 356.2,182.24 357.3,183.47 358.4,184.71 359.5,185.95 360.6,187.18 361.7,188.4 362.8,189.62 363.9,190.82 365,192" fill="none" stroke="var(--ochre)" stroke-width="2.3" stroke-dasharray="5 3"/><circle cx="233" cy="52" r="3.2" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="167" cy="192" r="4" stroke="var(--ochre)" stroke-width="1.5" fill="var(--bg)"/><text x="126" y="50" fill="var(--links)" text-anchor="middle" font-size="14">Bin 2</text><text x="274" y="50" fill="var(--ochre)" text-anchor="middle" font-size="14">Bin 3</text><text x="200" y="242" fill="var(--quiet)" text-anchor="middle" font-size="14">Frequency in bin spacings</text></svg><figcaption><a href="#fig-orthogonal">Figure 19.1</a> &ensp;Each curve shows how strongly a receiver responds to one tone over 32 samples. Follow the vertical line through bin 2. The solid curve reaches its peak just where the dashed curve reaches zero. At bin 3 they trade places.</figcaption></figure>
-<p>Halfway between the peaks, a spectrum analyzer would pick up plenty of both tones. Our receiver listens at the vertical lines, where each tone has a peak all to itself. Each line marks one frequency, or <em>bin</em>, of the Fourier transform from <a href="day-11.html">Chapter 11</a>. This way of packing tones together is called <strong>orthogonal frequency-division multiplexing</strong> (OFDM). The individual tones are the <em>subcarriers</em>.</p>
-<p>To build an OFDM symbol, the transmitter puts a complex data point in each bin it wants to use. An inverse discrete Fourier transform turns those points into a block of samples. Over the time the receiver spends measuring that block, called the <em>useful interval</em>, each tone makes a whole number of turns. As long as the frequencies stay on that grid and the receiver gets the full interval, the zeros land exactly where we need them.</p>
+<p>Halfway between the peaks we’d pick up plenty of both tones. Our receiver listens at the vertical lines, where each tone has a peak all to itself. Each line marks one frequency, or <em>bin</em>, of the Fourier transform from <a href="day-11.html">Chapter 11</a>. Carrying several signals together this way is called <strong>orthogonal frequency-division multiplexing</strong> (OFDM). The individual tones are the <em>subcarriers</em>.</p>
+<p>To send data, the transmitter puts one <a href="day-12.html">constellation point</a> in each data bin. Each point tells its tone how large to be and at what angle to start. An inverse discrete Fourier transform adds up all those tones to produce a block of samples. The tones together carry one <em>OFDM symbol</em>. That one word, <em>symbol</em>, can refer either to the whole block or to a single modulation symbol riding on one tone.</p>
+<p>Over the time the receiver spends measuring the block, called the <em>useful interval</em>, each tone makes a whole number of turns. As long as the frequencies stay on that grid and the receiver gets the full interval, the zeros land exactly where we need them.</p>
 <h3 id="recovering-two-symbols-from-four-samples"><a href="#recovering-two-symbols-from-four-samples">Recovering two symbols from four samples</a></h3>
 <p>We can do both ends of a radio link on paper if we cut the block from 32 samples to four. Put the data point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> in bin zero and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> in bin one. Bin zero contributes the same value at every sample. Bin one turns a quarter circle between samples, making one full turn in all. Add the two contributions at each instant and leave out a common scale factor. The transmitter sends</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mo>+</mo><mi>j</mi><mi>B</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mo>−</mo><mi>B</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mo>−</mo><mi>j</mi><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A+B,\quad A+jB,\quad A-B,\quad A-jB.</annotation></semantics></math></p>
@@ -158,7 +160,7 @@ print(measure(x, y))</code></pre></details>
 <p>With all 32 samples you get zero. Drop samples 28 through 31 and the arrows at 12 through 15 leave about 14% of the neighbor’s amplitude in your measurement. Restore the four samples and try a fractional bin spacing. A frequency error can spoil the cancellation too.</p>
 <p>You might wonder whether starting the measurement a little early has the same effect. As long as the window still covers a full period of the same symbol, every arrow keeps its partner. <a href="day-20.html">The next chapter</a> shows how the transmitter arranges this even when an echo arrives late.</p>
 <h2 id="audit-transform-scaling"><a href="#audit-transform-scaling">Power and transform scaling</a></h2>
-<p>Suppose a test reports half the expected transmit power when the scheduler assigns half as many tones. You can check whether the drop is already there in the digital samples, before the amplifier gets involved.</p>
+<p>In a test run, the base station gives a phone 64 tones to send on. In a second run it gives the phone 32. The transmit power drops by half even though nobody touched the amplifier gain. Is the drop already there in the digital samples?</p>
 <p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> bins each hold a point of unit energy. Our 64-point inverse FFT (IFFT) divides the sum of the tones by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">N=64</annotation></semantics></math>. Dividing amplitude by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> divides power by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mn>2</mn></msup><annotation encoding="application/x-tex">N^2</annotation></semantics></math>. Over the whole block the individual powers add, just as they did for two tones, giving a mean sample power of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K/N^2</annotation></semantics></math>. This relation between energy in the two representations is an example of Parseval’s identity.</p>
 <p>The transmitter can apply a gain after the IFFT. What amplitude multiplier would bring the mean power up to one with all 64 bins active? Keep that gain fixed as you empty half the bins.</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Mean sample power">
@@ -178,7 +180,7 @@ def measure(x, y):
 
 x, y = 32, 8
 print(measure(x, y))</code></pre></details>
-<p>A gain of eight in amplitude multiplies power by 64. That brings the full block up to unit mean power and the half-occupied block up to 0.5. If your trace looks like this, check which scaling convention the IFFT library uses and whether a later stage adjusts the gain for grant width.</p>
+<p>A gain of eight in amplitude multiplies power by 64. That brings the full block up to unit mean power and the half-occupied block up to 0.5. In this example the drop happens before the samples leave the IFFT and scaling stage. To track down the same effect in a transmitter, check how its IFFT library scales the sum and whether a later stage adjusts the gain for the number of active tones.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Do adjacent tones need an empty bin between them?</a></h2>
 <p>No. We can use adjacent bins because the receiver measures each tone for exactly the time it takes the neighbors to cancel. At the outer edges of the band we may still leave frequencies unused to protect other receivers and give imperfect filters room to roll off.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
@@ -192,8 +194,8 @@ print(measure(x, y))</code></pre></details>
 <p><label class="check"><input type="checkbox">I can explain why tones that separate cleanly at the receiver can still create large peaks.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a> · <a href="https://www.dspguide.com/">Smith · The Scientist and Engineer’s Guide to DSP</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 19 · 15–20 min</small></div><p><a href="day-20.html">Next chapter — Cyclic prefixes and FFT timing</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-18.html" aria-label="Previous chapter, EVM and adjacent leakage" title="EVM and adjacent leakage"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>EVM and adjacent leakage</span></a><a class="arrow next" rel="next" href="day-20.html" aria-label="Next chapter, Cyclic prefixes and FFT timing" title="Cyclic prefixes and FFT timing"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Cyclic prefixes and FFT timing</span></a></div>
+<small>Chapter 19 · 15–20 min</small></div><p><a href="day-20.html">Next chapter — Guarding against echoes</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-18.html" aria-label="Previous chapter, Distortion and channel leakage" title="Distortion and channel leakage"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Distortion and channel leakage</span></a><a class="arrow next" rel="next" href="day-20.html" aria-label="Next chapter, Guarding against echoes" title="Guarding against echoes"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Guarding against echoes</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

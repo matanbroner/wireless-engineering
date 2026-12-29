@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A scanner sees strong reference signals while the modem reports poor quality. Can both be right?">
-<title>Sensitivity and receiver measurements - Wireless Engineering</title>
+<meta name="description" content="How can a phone report a strong signal and poor reception at the same time?">
+<title>What a receiver can detect - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" aria-current="page"><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" aria-current="page"><b>7.</b> What a receiver can detect</a>
 <div class="sections"><a href="#sensitivity-is-conditional"><b>7.1.</b> How faint a signal can we decode?</a><a href="#read-the-measurement-resource"><b>7.2.</b> What the phone’s power meter counts</a><a href="#audit-the-average"><b>7.3.</b> When two averages disagree</a><a href="#at-the-engineering-review"><b>7.4.</b> Is this a calibration bug?</a><a href="#check-your-understanding"><b>7.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>7.6.</b> Explain it aloud</a></div>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,9 +97,9 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Sensitivity and receiver measurements</a></h1>
+<h1 id="title"><a href="#title">What a receiver can detect</a></h1>
 
-<article><p>The phone says reception is excellent. The photo you’re trying to upload is still stuck at 12%. There’s a surprisingly good chance the phone is telling the truth. It may be measuring how well it hears the base station. Your photograph has to travel the other way.</p>
+<article><p>The phone says reception is excellent. The photo you’re trying to upload is still stuck at 12%. The phone may be measuring how well it hears the base station on the <em>downlink</em>. The photograph has to travel the other way, on the <em>uplink</em>.</p>
 <p>Even after you’ve picked the right direction, you can find two power readings on the same receiver that seem impossible to reconcile. One screen says −95 dBm and another says −62 dBm. A 33 dB discrepancy is a factor of about two thousand. Before reaching for the calibration file, find out what went into each number.</p>
 <h2 id="sensitivity-is-conditional"><a href="#sensitivity-is-conditional">How faint a signal can we decode?</a></h2>
 <p>One place to look for a sanity check is the receiver’s <strong>sensitivity</strong>, the weakest signal it can decode well enough to meet a stated target. A figure such as −96 dBm needs some fine print. How wide was the signal? Which waveform did the test use? How many errors counted as a pass?</p>
@@ -124,9 +124,9 @@ x, y = 10, 3
 print(measure(x, y))</code></pre></details>
 <p>The noise in 10 MHz comes to −99 dBm, so a 3 dB target gives a sensitivity of −96 dBm. Either change gets us to about −99 dBm. Double the bandwidth again and you give up 3 dB. With a negative target the decoder can recover data even when the noise has more power than the signal. A formal test also pins down the waveform, the assigned resources and the pass criterion.</p>
 <h2 id="read-the-measurement-resource"><a href="#read-the-measurement-resource">What the phone’s power meter counts</a></h2>
-<p>Back to our two screens. The −95 dBm reading is <strong>SS-RSRP</strong>. The phone knows what the base station’s synchronization signal (SS) should look like, so it can pick out that reference signal and measure its power. That’s the <em>reference signal received power</em> part of the name.</p>
-<p>The −62 dBm reading is <strong>RSSI</strong>, the received signal strength indicator. It includes everything in the specified measurement window, down to the noise and the traffic from other cells. There’s plenty of room for those other contributions in a busy band.</p>
-<p>The phone can use both numbers to report a quality measure, <strong>SS-RSRQ</strong> (reference signal received quality). Multiply the reference power in milliwatts by the number of resource blocks (RBs) measured, then divide by the corresponding NR carrier RSSI in milliwatts. For 20 RBs the multiplication adds about 13 dB. Our two screens give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>95</mn><mo>+</mo><mn>13</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>62</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-95+13-(-62)</annotation></semantics></math>, or about −20 dB.</p>
+<p>Back to our two screens. The first is showing how strongly the phone hears a particular 5G base station. The station broadcasts a known pattern so that phones can find it and line up their clocks. A phone can pick out this <em>synchronization signal</em> (SS) and average the power in the grid positions that carry the reference pattern. In a log, look for <strong>SS-RSRP</strong>. The last four letters stand for <em>reference signal received power</em>. On this phone it’s −95 dBm.</p>
+<p>The −62 dBm reading is <strong>RSSI</strong>, the received signal strength indicator. It includes everything in the specified measurement window. That covers the reference pattern, transmissions to other phones, signals from nearby base stations and noise. In a busy <em>cell</em>, the area served by a particular radio signal from a base station, those other contributions can dwarf the reference.</p>
+<p>How much does the reference signal stand out against everything else? The phone can combine the readings into <strong>SS-RSRQ</strong>, a measure of <em>reference signal received quality</em>. Multiply the reference power in milliwatts by the number of resource blocks (RBs) measured, then divide by the RSSI in milliwatts for that same measurement band and the specified time intervals. For 20 RBs the multiplication adds about 13 dB. Our two screens give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>95</mn><mo>+</mo><mn>13</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>62</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-95+13-(-62)</annotation></semantics></math>, or about −20 dB.</p>
 <figure class="plate" id="fig-reference"><svg role="img" aria-label="Two schematic measurements show the same reference contribution and noise. Other signals enlarge the second total." viewBox="0 0 400 223" stroke-linejoin="round" stroke-linecap="round"><text x="18" y="22" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Power in one measurement window</text><rect x="20" y="40" width="70" height="26" fill="var(--links)" fill-opacity="0.68" stroke="var(--links)" stroke-width="1"/><rect x="90" y="40" width="68" height="26" fill="var(--ochre)" fill-opacity="0.54" stroke="var(--ochre)" stroke-width="1"/><rect x="158" y="40" width="32" height="26" fill="var(--quiet)" fill-opacity="0.28" stroke="var(--quiet)" stroke-width="1"/><polyline points="20,71 20,79" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="190,71 190,79" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="20,75 190,75" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="105" y="93" fill="currentColor" text-anchor="middle" font-size="14">Quiet cell</text><rect x="20" y="117" width="70" height="26" fill="var(--links)" fill-opacity="0.68" stroke="var(--links)" stroke-width="1"/><rect x="90" y="117" width="213" height="26" fill="var(--ochre)" fill-opacity="0.54" stroke="var(--ochre)" stroke-width="1"/><rect x="303" y="117" width="32" height="26" fill="var(--quiet)" fill-opacity="0.28" stroke="var(--quiet)" stroke-width="1"/><polyline points="20,148 20,156" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="335,148 335,156" fill="none" stroke="currentColor" stroke-width="1.2"/><polyline points="20,152 335,152" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="177.5" y="170" fill="currentColor" text-anchor="middle" font-size="14">Busy cell</text><rect x="18" y="197" width="14" height="14" fill="var(--links)" fill-opacity="0.68" stroke="var(--links)" stroke-width="1"/><text x="40" y="209" fill="var(--links)" text-anchor="start" font-size="14">Reference</text><rect x="147" y="197" width="14" height="14" fill="var(--ochre)" fill-opacity="0.54" stroke="var(--ochre)" stroke-width="1"/><text x="169" y="209" fill="var(--ochre)" text-anchor="start" font-size="14">Other signals</text><rect x="308" y="197" width="14" height="14" fill="var(--quiet)" fill-opacity="0.28" stroke="var(--quiet)" stroke-width="1"/><text x="330" y="209" fill="var(--quiet)" text-anchor="start" font-size="14">Noise</text></svg><figcaption><a href="#fig-reference">Figure 7.1</a> &ensp;The full bar represents all the power the receiver counts. As traffic grows, the reference signal occupies a smaller share of the bar even though its own power stays fixed.</figcaption></figure>
 <p>Suppose some of that traffic goes quiet and RSSI falls to −68 dBm. The reference stays at −95 dBm. The same subtraction now gives about −14 dB. The quality reading has improved by 6 dB without either end of the link moving an inch.</p>
 <p>It’s worth pausing over that factor of twenty. It scales the reference reading to the width used in the definition of RSRQ. It doesn’t tell you what the base station spent on data. The grid positions used for data can carry quite different amounts of power. When comparing logs, find the symbols and bandwidth each receiver used for the RSSI in the denominator.</p>
@@ -150,7 +150,7 @@ x, y = -62, 20
 print(measure(x, y))</code></pre></details>
 <p>The reference stays fixed while the denominator grows, so RSRQ falls. The controls let you vary the two inputs independently. In a real receiver, widening the measurement usually raises RSSI too. We still have to ask the base station how well it heard the upload.</p>
 <h2 id="audit-the-average"><a href="#audit-the-average">When two averages disagree</a></h2>
-<p>Suppose both teams agree on the direction, the frequencies, the beam and even the exact samples in the recording. Their averages can still be 7 dB apart.</p>
+<p>Give two programs the very same recording and ask each to report the average power. Even with identical samples their answers can be 7 dB apart.</p>
 <p>The signal spends half its time at −100 dBm and half at −80 dBm. A logger that averages its dBm readings will print −90 dBm, the level corresponding to the geometric mean of the powers. An energy meter adds up the energy in both halves before dividing by the elapsed time. Which half supplies most of that energy?</p>
 <p>Keep the contrast at 20 dB and the share at 50%. Predict which instrument reads higher, then try to make the two agree by moving just one slider.</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Difference (dB)">
@@ -176,7 +176,7 @@ print(measure(x, y))</code></pre></details>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Is this a calibration bug?</a></h2>
 <p>Start with a constant tone on one beam and feed both measurement paths from the same point. If they agree, switch between two levels, first for equal times and then for unequal times. A disagreement that appears only when you switch levels points you toward watts versus decibels, the duration weights and the boundaries of the two windows. A discrepancy that survives even the constant tone gives you a much better reason to open that calibration file.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
-<details class="question"><summary>1. What meets a −2 dB target in 1 MHz at 5 dB NF?</summary><p>−174+60+5−2 gives about −111 dBm at 290 K.</p></details>
+<details class="question"><summary>1. At 290 K, how strong must a signal be to meet a −2 dB SNR target in 1 MHz with a 5 dB noise figure?</summary><p>−174+60+5−2 gives about −111 dBm.</p></details>
 <details class="question"><summary>2. Why could downlink RSRP stay high during an uplink outage?</summary><p>The base station may radiate more power. A capped handset may be too weak, or uplink interference may be higher.</p></details>
 <details class="question"><summary>3. Equal-length observations alternate between −100 and −80 dBm. What would an energy meter show?</summary><p>Relative to the weak sample, powers are 1 and 100. Their mean is 50.5. Add 17.03 dB to −100 for −82.97 dBm. The arithmetic mean of dBm is −90.</p></details>
 <h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
@@ -187,7 +187,7 @@ print(measure(x, y))</code></pre></details>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/18.02.00_60/ts_138215v180200p.pdf">3GPP TS 38.215 · NR measurements</a> · <a href="https://stanford.edu/~dntse/wireless_book.html">Tse and Viswanath · Fundamentals of Wireless Communication</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
 <small>Chapter 7 · 15–20 min</small></div><p><a href="day-08.html">Next chapter — Sampling and aliasing</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-06.html" aria-label="Previous chapter, SNR, SINR and interference" title="SNR, SINR and interference"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>SNR, SINR and interference</span></a><a class="arrow next" rel="next" href="day-08.html" aria-label="Next chapter, Sampling and aliasing" title="Sampling and aliasing"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Sampling and aliasing</span></a></div>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-06.html" aria-label="Previous chapter, Signal, noise and interference" title="Signal, noise and interference"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Signal, noise and interference</span></a><a class="arrow next" rel="next" href="day-08.html" aria-label="Next chapter, Sampling and aliasing" title="Sampling and aliasing"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Sampling and aliasing</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

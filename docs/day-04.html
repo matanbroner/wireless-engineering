@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Build a phone-to-satellite uplink and size a grant as the satellite crosses the sky.">
+<meta name="description" content="How much of a phone’s power reaches a satellite as it crosses the sky?">
 <title>Path loss and link budgets - Wireless Engineering</title>
 <script>
 try {
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" aria-current="page"><b>4.</b> Path loss and link budgets</a>
 <div class="sections"><a href="#why-distance-costs-6-db"><b>4.1.</b> Why doubling the distance costs 6 dB</a><a href="#the-friis-equation"><b>4.2.</b> The Friis equation</a><a href="#follow-a-satellite-pass"><b>4.3.</b> The geometry of a satellite pass</a><a href="#does-frequency-cost-6-db"><b>4.4.</b> What changes when we double the frequency?</a><a href="#build-the-uplink-budget"><b>4.5.</b> Build the uplink budget</a><a href="#size-the-grant"><b>4.6.</b> A smaller grant near the horizon</a><a href="#check-your-understanding"><b>4.7.</b> Check your understanding</a><a href="#explain-it-aloud"><b>4.8.</b> Explain it aloud</a></div>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -100,7 +100,8 @@ try {
 <h1 id="title"><a href="#title">Path loss and link budgets</a></h1>
 
 <article><h2 id="why-distance-costs-6-db"><a href="#why-distance-costs-6-db">Why doubling the distance costs 6 dB</a></h2>
-<p>A satellite in a circular orbit passes directly over your phone at an altitude of 550 km. A few minutes later it’s still 550 km high, and the signal from your phone has lost more than 10 dB. The satellite hasn’t had to climb a meter to put all that extra distance between you.</p>
+<p>To see how distance affects an upload, we need a receiver we can move a long way without putting a building or a hill in the way. A satellite makes a good test case.</p>
+<p>Imagine a phone sending data to a satellite in a circular orbit. It passes directly overhead at an altitude of 550 km. A few minutes later it’s still 550 km high, and the signal from the phone has lost more than 10 dB. The satellite hasn’t had to climb a meter to put all that extra distance between it and the phone.</p>
 <p>To work out what this costs the upload, start with the sphere we drew around the transmitter in the last chapter. Double the radius and its surface area quadruples. The phone’s 200 mW now has four times the area to cover, so a receiving antenna of the same effective size collects a quarter as much power. That’s a <strong>6.02 dB loss</strong>. We’d pay it even in a perfect vacuum.</p>
 <div style="overflow-x:auto"><table>
 <thead>
@@ -137,12 +138,12 @@ try {
 <p>For this calculation the antennas have a clear line of sight and matching polarization. They’re also far enough apart for the shape of each antenna’s beam to have settled, a region called the <em>far field</em>.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>r</mi></msub><mo>=</mo><msub><mi>P</mi><mi>t</mi></msub><msub><mi>G</mi><mi>t</mi></msub><msub><mi>G</mi><mi>r</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>λ</mi><mrow><mn>4</mn><mi>π</mi><mi>d</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_r=P_tG_tG_r\left(\frac{\lambda}{4\pi d}\right)^2</annotation></semantics></math></p>
 <p>Read <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> as transmit and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> as receive. Here the antenna gains are ordinary multipliers, so 0 dBi goes into the formula as 1. As long as you measure the distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and the wavelength <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> in the same units, you can use anything from millimeters to miles.</p>
-<p>Link budgets usually list the last factor as a positive number of decibels to subtract. To get it, turn the fraction upside down and replace the wavelength with the speed of light divided by the carrier frequency, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>c</mi><mi>/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\lambda=c/f</annotation></semantics></math>.</p>
+<p>Link budgets usually list the last factor as a positive number of decibels to subtract, the <em>free-space path loss</em>. To get it, turn the fraction upside down and replace the wavelength with the speed of light divided by the frequency of the radio wave, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>c</mi><mi>/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\lambda=c/f</annotation></semantics></math>. For a narrow band of frequencies, using the center of the band for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> gives a good estimate.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi></mrow></msub><mo>=</mo><mn>20</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mi>d</mi><mi>f</mi></mrow><mi>c</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_{\mathrm{FS}}=20\log_{10}\left(\frac{4\pi df}{c}\right)</annotation></semantics></math></p>
 <p>Why multiply by 20 when a power ratio calls for ten? The ratio contains a square. Taking the logarithm brings that extra factor of two out front.</p>
 <p>Using kilometers for distance and GHz for frequency saves a few keystrokes. The loss becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>92.45</mn><mo>+</mo><mn>20</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>20</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">92.45+20\log_{10}(d_{\mathrm{km}})+20\log_{10}(f_{\mathrm{GHz}})</annotation></semantics></math>. At 2 GHz we lose 98.47 dB over the first kilometer, 118.47 dB over ten kilometers and 153.28 dB on the 550 km trip straight up.</p>
 <h2 id="follow-a-satellite-pass"><a href="#follow-a-satellite-pass">The geometry of a satellite pass</a></h2>
-<p>For exactly one instant on this pass the distance we want is printed in the orbit description. At every other instant we need the <strong>slant range</strong>, the straight-line distance from the phone (UE) to the satellite. An observer at the phone can measure the satellite’s <em>elevation</em> above the local horizontal. It’s 90° overhead and 0° at the geometric horizon.</p>
+<p>When the satellite is directly overhead, the distance to the phone equals the altitude. At any other point in the pass we need to calculate the <strong>slant range</strong>, the straight-line distance from the phone to the satellite. An observer at the phone can measure the satellite’s <em>elevation</em> above the local horizontal. It’s 90° overhead and 0° at the geometric horizon.</p>
 <figure class="plate" id="fig-elevation"><svg role="img" aria-label="At one altitude a satellite overhead is 550 km from the phone. At 30 degrees above the horizon it is 993 km away." viewBox="0 0 400 253" stroke-linejoin="round" stroke-linecap="round"><polyline points="9,145.1 11.26,144.69 13.52,144.31 15.77,143.93 18.03,143.58 20.29,143.24 22.55,142.92 24.8,142.62 27.06,142.33 29.32,142.06 31.58,141.81 33.84,141.57 36.09,141.35 38.35,141.15 40.61,140.96 42.87,140.79 45.12,140.64 47.38,140.5 49.64,140.38 51.9,140.28 54.16,140.19 56.41,140.12 58.67,140.06 60.93,140.03 63.19,140.01 65.45,140 67.7,140.01 69.96,140.04 72.22,140.08 74.48,140.14 76.73,140.22 78.99,140.32 81.25,140.43 83.51,140.55 85.77,140.7 88.02,140.86 90.28,141.03 92.54,141.23 94.8,141.44 97.05,141.66 99.31,141.9 101.57,142.16 103.83,142.44 106.09,142.73 108.34,143.05 110.6,143.37 112.86,143.72 115.12,144.08 117.38,144.46 119.63,144.85 121.89,145.26 124.15,145.7 126.41,146.14 128.66,146.61 130.92,147.09 133.18,147.59 135.44,148.11 137.7,148.64 139.95,149.2 142.21,149.77 144.47,150.36 146.73,150.97 148.98,151.59 151.24,152.24 153.5,152.9 155.76,153.58 158.02,154.28 160.27,155 162.53,155.74 164.79,156.5 167.05,157.28 169.3,158.07 171.56,158.89 173.82,159.73 176.08,160.58 178.34,161.46 180.59,162.36 182.85,163.28 185.11,164.21 187.37,165.17 189.62,166.15 191.88,167.16 194.14,168.18 196.4,169.23 198.66,170.29 200.91,171.38 203.17,172.5 205.43,173.63 207.69,174.79 209.95,175.97 212.2,177.18 214.46,178.41 216.72,179.66 218.98,180.94 221.23,182.25 223.49,183.58 225.75,184.94 228.01,186.32 230.27,187.73 232.52,189.16 234.78,190.63 237.04,192.12 239.3,193.64 241.55,195.19 243.81,196.77 246.07,198.38 248.33,200.02 250.59,201.69 252.84,203.39 255.1,205.13 257.36,206.9 259.62,208.7 261.88,210.54 264.13,212.42 266.39,214.33 268.65,216.28 270.91,218.26 273.16,220.29 275.42,222.35 277.68,224.46 279.94,226.61 282.2,228.81 284.45,231.05 286.71,233.33 288.97,235.67 291.23,238.05 293.48,240.49 295.74,242.98 298,245.52" fill="none" stroke="currentColor" stroke-width="1.5"/><polyline points="9,117.93 11.26,117.55 13.52,117.2 15.77,116.86 18.03,116.53 20.29,116.22 22.55,115.92 24.8,115.65 27.06,115.38 29.32,115.13 31.58,114.9 33.84,114.68 36.09,114.48 38.35,114.29 40.61,114.12 42.87,113.97 45.12,113.83 47.38,113.7 49.64,113.59 51.9,113.49 54.16,113.41 56.41,113.35 58.67,113.3 60.93,113.26 63.19,113.24 65.45,113.24 67.7,113.25 69.96,113.27 72.22,113.32 74.48,113.37 76.73,113.44 78.99,113.53 81.25,113.63 83.51,113.75 85.77,113.88 88.02,114.03 90.28,114.19 92.54,114.37 94.8,114.56 97.05,114.77 99.31,114.99 101.57,115.23 103.83,115.48 106.09,115.75 108.34,116.04 110.6,116.34 112.86,116.66 115.12,116.99 117.38,117.34 119.63,117.7 121.89,118.08 124.15,118.47 126.41,118.88 128.66,119.31 130.92,119.75 133.18,120.21 135.44,120.69 137.7,121.18 139.95,121.69 142.21,122.21 144.47,122.75 146.73,123.31 148.98,123.88 151.24,124.47 153.5,125.07 155.76,125.7 158.02,126.34 160.27,127 162.53,127.67 164.79,128.36 167.05,129.07 169.3,129.8 171.56,130.54 173.82,131.3 176.08,132.08 178.34,132.88 180.59,133.7 182.85,134.53 185.11,135.39 187.37,136.26 189.62,137.15 191.88,138.06 194.14,138.98 196.4,139.93 198.66,140.9 200.91,141.88 203.17,142.89 205.43,143.91 207.69,144.96 209.95,146.03 212.2,147.11 214.46,148.22 216.72,149.35 218.98,150.5 221.23,151.67 223.49,152.87 225.75,154.08 228.01,155.32 230.27,156.58 232.52,157.86 234.78,159.17 237.04,160.5 239.3,161.85 241.55,163.23 243.81,164.63 246.07,166.06 248.33,167.51 250.59,168.99 252.84,170.49 255.1,172.03 257.36,173.58 259.62,175.17 261.88,176.78 264.13,178.42 266.39,180.09 268.65,181.79 270.91,183.52 273.16,185.28 275.42,187.07 277.68,188.89 279.94,190.75 282.2,192.64 284.45,194.56 286.71,196.52 288.97,198.51 291.23,200.54 293.48,202.61 295.74,204.71 298,206.85" fill="none" stroke="var(--quiet)" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="65,140 379,140" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="3 3"/><polyline points="65,140 65,113.24" fill="none" stroke="var(--links)" stroke-width="2"/><polyline points="65,140 106.83,115.85" fill="none" stroke="var(--ochre)" stroke-width="2.5"/><circle cx="65" cy="140" r="3" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><circle cx="65" cy="113.24" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="106.83" cy="115.85" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="65" y="164" fill="currentColor" text-anchor="middle" font-size="14">Phone</text><text x="73" y="43" fill="var(--links)" text-anchor="middle" font-size="14">Overhead</text><text x="73" y="64" fill="var(--links)" text-anchor="middle" font-size="14" font-weight="bold">550 km</text><polyline points="65,73 65,107" fill="none" stroke="var(--links)" stroke-width="1"/><text x="200" y="66" fill="var(--ochre)" text-anchor="middle" font-size="14">30° elevation</text><text x="200" y="87" fill="var(--ochre)" text-anchor="middle" font-size="14" font-weight="bold">993 km</text><polyline points="158,93 109.83,112.85" fill="none" stroke="var(--ochre)" stroke-width="1.2"/><text x="372" y="132" fill="var(--quiet)" text-anchor="end" font-size="14">Local horizontal</text><text x="330" y="203" fill="var(--quiet)" text-anchor="middle" font-size="14">Orbit</text><text x="212" y="214" fill="currentColor" text-anchor="middle" font-size="14">Surface</text><polyline points="225,199 234,191" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><figcaption><a href="#fig-elevation">Figure 4.1</a> &ensp;The phone stays at one end of both paths. The dashed line marks the local horizontal. Follow each path to the orbit to see how the distance changes while the satellite stays at the same altitude.</figcaption></figure>
 <p>If the ground were flat, the altitude would be the slant range times the sine of the elevation. At 30° the sine is one half, so we’d expect a 1,100 km path and the familiar 6 dB loss. That’s a useful first guess.</p>
 <p>Look at the orbit in the drawing, though. It curves down toward the horizontal and meets our line of sight a little sooner, at about 993 km. At the horizon the flat model puts the satellite infinitely far away. The real one is only 2,704 km from the phone.</p>
@@ -161,7 +162,7 @@ try {
 <label class="form-label">Altitude · <output>550 km</output><input class="form-range" type="range" min="300" max="1200" step="25" value="550"></label>
 <label class="form-label">Elevation · <output>90°</output><input class="form-range" type="range" min="0" max="90" value="90"></label>
 <div class="viz-row"><button class="btn" type="button">90°</button><button class="btn" type="button">30°</button><button class="btn" type="button">10°</button><button class="btn" type="button">Reset</button></div>
-<svg class="geo" role="img" aria-label="Earth surface, orbit and the direct path from the UE to the satellite"></svg>
+<svg class="geo" role="img" aria-label="Earth surface, orbit and the direct path from the phone to the satellite"></svg>
 <div aria-live="polite"><h3 class="result"></h3><div class="more"></div></div>
 </section>
 <script>
@@ -175,7 +176,7 @@ r.querySelector('.more').textContent=(D/299.792458).toFixed(2)+' ms one way · +
 const w=Math.round(s.getBoundingClientRect().width)||320,scale=Math.min((w-66)/Math.sqrt(H*(2*R+H)),104/H),ox=32,oy=134,px=ox+scale*D*Math.cos(A),py=oy-scale*D*Math.sin(A)
 s.setAttribute('viewBox','0 0 '+w+' 184')
 const arc=radius=>{let path='';for(let i=0;i<=w;i+=2){const v=oy+scale*R-Math.sqrt(Math.max(0,(radius*scale)**2-(i-ox)**2));path+=(i?'L':'M')+i+' '+v.toFixed(2)}return path}
-s.innerHTML='<path fill="var(--muted)" stroke="var(--border)" d="'+arc(R)+' L'+w+' 185 L0 185 Z"/><path fill="none" stroke="var(--muted-foreground)" stroke-dasharray="5 4" d="'+arc(R+H)+'"/><path fill="none" stroke="var(--border)" d="M0 134 H'+w+'"/><line x1="32" y1="134" x2="'+px+'" y2="'+py+'" stroke="var(--viz-series-1)" stroke-width="3"/><circle cx="32" cy="134" r="5" fill="var(--foreground)"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--viz-series-1)"/><text x="32" y="155" text-anchor="middle">UE</text><text x="'+px+'" y="'+(py-12)+'" text-anchor="middle">Satellite</text><text x="'+(w-10)+'" y="177" text-anchor="end">Dashed orbit</text>'
+s.innerHTML='<path fill="var(--muted)" stroke="var(--border)" d="'+arc(R)+' L'+w+' 185 L0 185 Z"/><path fill="none" stroke="var(--muted-foreground)" stroke-dasharray="5 4" d="'+arc(R+H)+'"/><path fill="none" stroke="var(--border)" d="M0 134 H'+w+'"/><line x1="32" y1="134" x2="'+px+'" y2="'+py+'" stroke="var(--viz-series-1)" stroke-width="3"/><circle cx="32" cy="134" r="5" fill="var(--foreground)"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--viz-series-1)"/><text x="32" y="155" text-anchor="middle">Phone</text><text x="'+px+'" y="'+(py-12)+'" text-anchor="middle">Satellite</text><text x="'+(w-10)+'" y="177" text-anchor="end">Dashed orbit</text>'
 }
 h.oninput=e.oninput=draw
 r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===3)h.value=550;e.value=[90,30,10,90][i];draw()})
@@ -237,14 +238,14 @@ for angle in (90, 60, 30, 10, 0):
 </tbody>
 </table></div>
 <p>At 10° we’ve found our missing 10 dB. The path is now over 1,800 km long. You can see a second cost in the last column. Even at 30° the first 3.31 ms of an upload go entirely to getting the signal to the satellite. Forwarding and processing still lie ahead, along with any wait for another transmission opportunity.</p>
-<p>A scheduler may need a more forgiving modulation and coding scheme (MCS) on the longer path. Software waiting for feedback has a timing problem too. Both the radio’s retry procedure (HARQ) and the Radio Link Control layer (RLC) may have to wait longer, depending on where the network sends the data next.</p>
+<p>Suppose the phone starts a timer when it sends a block of data. How soon could it possibly hear back? Even if the satellite could acknowledge the block instantly, the reply has to cover the same distance again. At 10° the round trip alone takes about 12 ms. A retry timer that worked perfectly at 90° could expire while the reply was still in flight.</p>
 <h2 id="does-frequency-cost-6-db"><a href="#does-frequency-cost-6-db">What changes when we double the frequency?</a></h2>
 <p>Two engineers are comparing a 2 GHz link with a 4 GHz one. One points to the frequency term in the equation and predicts a 6.02 dB loss. The other points to our sphere and asks what happened to the missing watts. The sphere is still the same size.</p>
-<p>They need to agree on which receiving antenna to use. Keep the transmitter’s EIRP fixed, so the same power per square meter reaches the satellite. A receive antenna with the same gain at both frequencies collects only a quarter as much power at 4 GHz. Its effective aperture has shrunk with the square of the wavelength.</p>
+<p>They need to agree on which receiving antenna to use. Keep the transmitter’s <a href="day-03.html#eirp-and-the-transmit-chain">equivalent isotropically radiated power</a> (EIRP) fixed toward the satellite, so the same power per square meter reaches it. A receive antenna with the same gain at both frequencies collects only a quarter as much power at 4 GHz. Its effective aperture has shrunk with the square of the wavelength.</p>
 <p>What if we keep the collecting area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>e</mi></msub><annotation encoding="application/x-tex">A_e</annotation></semantics></math> fixed? Receive gain is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>π</mi><msub><mi>A</mi><mi>e</mi></msub><mi>/</mi><msup><mi>λ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4\pi A_e/\lambda^2</annotation></semantics></math>, so halving the wavelength quadruples the gain. Substitute that into the Friis equation and the wavelength cancels.</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi></mrow><mo>×</mo><msub><mi>A</mi><mi>e</mi></msub></mrow><mrow><mn>4</mn><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">P_r=\frac{\mathrm{EIRP}\times A_e}{4\pi d^2}.</annotation></semantics></math></p>
 <p>With EIRP in watts, this is simply power per square meter times square meters. The geometry costs us nothing extra at 4 GHz. Real antennas and paths can still behave differently there because aperture efficiency, pointing loss, penetration and atmospheric attenuation can all change with frequency.</p>
-<p>Both receivers start at 30 dBi at 2 GHz, equivalent to 1.788 m² of aperture. Before switching to 4 GHz, decide which meter should move. Then double the range to 1,100 km. Will the two meters agree on that change?</p>
+<p>Both receivers start at 30 dBi at 2 GHz, equivalent to 1.788 m² of aperture. The <strong>Carrier frequency</strong> slider sets the center frequency of the transmission. Before switching to 4 GHz, decide which meter should move. Then double the range to 1,100 km. Will the two meters agree on that change?</p>
 <div class="lab" id="lab-2"><section id="leofreq" class="tabular-nums" aria-label="Received powers at fixed gain and fixed effective aperture">
 <style>
 #leofreq .rail{background:var(--muted);height:15px;margin:5px 0 10px}
@@ -253,8 +254,8 @@ for angle in (90, 60, 30, 10, 0):
 #leofreq .axis{display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:no-preference){#leofreq .rail div{transition:width .14s}}
 </style>
-<h3>Experiment 2. Same UE · 24 dBm EIRP</h3>
-<label class="form-label">Carrier · <output>2 GHz</output><input class="form-range" type="range" min="1" max="4" step=".1" value="2"></label>
+<h3>Experiment 2. Received power at a fixed 24 dBm EIRP</h3>
+<label class="form-label">Carrier frequency · <output>2 GHz</output><input class="form-range" type="range" min="1" max="4" step=".1" value="2"></label>
 <label class="form-label">Slant range · <output>550 km</output><input class="form-range" type="range" min="400" max="2500" step="10" value="550"></label>
 <div class="viz-row"><button class="btn" type="button">2 GHz</button><button class="btn" type="button">4 GHz</button><button class="btn" type="button">Reset</button></div>
 <hr>
@@ -292,7 +293,7 @@ for f in (2e9, 4e9):
     print(round(24+30-loss, 2), round(24+g-loss, 2))</code></pre></details>
 <p>Both start at −99.28 dBm. At 4 GHz the receiver with fixed gain falls to −105.30 dBm while the one with fixed aperture stays at −99.28 dBm. Doubling the distance costs both receivers 6.02 dB.</p>
 <h2 id="build-the-uplink-budget"><a href="#build-the-uplink-budget">Build the uplink budget</a></h2>
-<p>Let’s give the scheduler a decision to make. Can we send the photograph on ten resource blocks (RBs) for the whole pass? Start with the satellite 550 km overhead at 2 GHz. Assume a clear path, steady antenna gains and no interference. We’ll ask for a signal-to-noise ratio (SNR) of 3 dB, a target we’ve picked for this particular decoder and data format.</p>
+<p>Can the phone keep using ten resource blocks (RBs) for its upload as the satellite crosses the sky? Start with the satellite 550 km overhead at 2 GHz. Assume a clear path, steady antenna gains and no interference. The part of the receiver that recovers the bits is called the <em>decoder</em>. Suppose our decoder needs a signal-to-noise ratio (SNR) of 3 dB to meet its error target for this data format.</p>
 <p>Each block contains twelve tones spaced 15 kHz apart. Notice how far down the budget we can get before we need to know the width of the grant.</p>
 <div style="overflow-x:auto"><table>
 <thead>
@@ -304,7 +305,7 @@ for f in (2e9, 4e9):
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">UE EIRP</td>
+<td style="text-align: left;">Phone EIRP</td>
 <td style="text-align: left;">23 dBm − 1 dB feed + 2 dBi</td>
 <td style="text-align: right;">24 dBm</td>
 </tr>
@@ -337,7 +338,7 @@ for f in (2e9, 4e9):
 </table></div>
 <p>The signal amounts to about 118 femtowatts. Against the noise in 1.8 MHz it clears the target by 4.17 dB. That spare 4.17 dB is our <strong>link margin</strong>, and we already know the trip down to 30° will cost us 5.13 dB.</p>
 <h2 id="size-the-grant"><a href="#size-the-grant">A smaller grant near the horizon</a></h2>
-<p>Can we make up the shortfall by giving the receiver a little less bandwidth to listen to? At 30°, compare the presets for ten and eight RBs. At 10°, see how many we can keep. Then reset the experiment and turn the handset gain from +2 to −4 dBi to see what a poor orientation might cost.</p>
+<p>Can we make up the shortfall by giving the receiver a little less bandwidth to listen to? At 30°, compare the presets for ten and eight RBs. At 10°, see how many we can keep. Then reset the experiment and turn <strong>Phone antenna gain</strong> from +2 to −4 dBi to see what a poor orientation might cost.</p>
 <div class="lab" id="lab-3"><section id="leobudget" class="tabular-nums" aria-label="Uplink budget with a three decibel SNR target">
 <style>
 #leobudget .track{background:var(--muted);height:14px;margin:4px 0 8px}
@@ -348,10 +349,10 @@ for f in (2e9, 4e9):
 </style>
 <h3>Experiment 3. Uplink · 550 km altitude · 2 GHz</h3>
 <label class="form-label">Elevation · <output>90°</output><input class="form-range" type="range" min="5" max="90" value="90"></label>
-<label class="form-label">UE power · <output>23 dBm</output><input class="form-range" type="range" min="10" max="23" value="23"></label>
-<label class="form-label">UE antenna gain · <output>2 dBi</output><input class="form-range" type="range" min="-6" max="5" value="2"></label>
-<label class="form-label">Satellite gain · <output>30 dBi</output><input class="form-range" type="range" min="20" max="40" value="30"></label>
-<label class="form-label">Grant · <output>10 RBs</output><input class="form-range" type="range" min="1" max="50" value="10"></label>
+<label class="form-label">Phone transmit power · <output>23 dBm</output><input class="form-range" type="range" min="10" max="23" value="23"></label>
+<label class="form-label">Phone antenna gain · <output>2 dBi</output><input class="form-range" type="range" min="-6" max="5" value="2"></label>
+<label class="form-label">Satellite antenna gain · <output>30 dBi</output><input class="form-range" type="range" min="20" max="40" value="30"></label>
+<label class="form-label">Blocks assigned · <output>10 RBs</output><input class="form-range" type="range" min="1" max="50" value="10"></label>
 <div class="viz-row"><button class="btn" type="button">30° · 10 RBs</button><button class="btn" type="button">30° · 8 RBs</button><button class="btn" type="button">Reset</button></div>
 <hr>
 <div aria-live="polite"><h3 class="result"></h3><div class="limit"></div><div class="info text-small"></div>
@@ -392,7 +393,7 @@ for angle in (90, 30, 10):
     print(angle, round(snr, 2), limit)</code></pre></details>
 <p>Using −169 dBm/Hz for noise, we can afford 26 RBs overhead, eight at 30° and just two at 10°. Look closely at that eight-block result. It clears the target by 0.011 dB. In <a href="day-05.html">Chapter 5</a> we’ll see whether it survives a rounding change.</p>
 <h3 id="avoid-a-per-grant-search"><a href="#avoid-a-per-grant-search">Solving for the largest grant</a></h3>
-<p>A scheduler needn’t try every grant width the way we just did. With fixed received power and flat noise, we can work backwards from the target. Subtract the noise density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>0</mn></msub><annotation encoding="application/x-tex">N_0</annotation></semantics></math> in dBm/Hz, the required SNR and any margin from the received level in dBm. Undoing the logarithm gives the bandwidth we can afford in hertz. Divide by the width of one block and round down.</p>
+<p>Suppose we want the software that assigns frequencies to phones to calculate this limit for every upload. With fixed received power and flat noise, we can work backwards from the target. Subtract the noise density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>0</mn></msub><annotation encoding="application/x-tex">N_0</annotation></semantics></math> in dBm/Hz, the required SNR and any margin from the received level in dBm. Undoing the logarithm gives the bandwidth we can afford in hertz. Divide by the width of one block and round down. In the code, <code>scs_hz</code> is the spacing between adjacent tones in hertz.</p>
 <details class="code"><summary>View C++</summary><button class="copy" aria-label="Copy C++">Copy</button><pre class="cpp"><code>unsigned max_rbs(double rx, double density, double target,
                  double margin, double scs_hz,
                  unsigned available) {
@@ -403,7 +404,7 @@ for angle in (90, 30, 10):
         std::min(n, double(available)));
 }</code></pre></details>
 <p>This version assumes finite inputs and positive spacing. If the calculation runs in a hot path, you can also precompute the cost in decibels of each allowed width. The choice of margin is likely to matter rather more than the choice of algorithm. With 3 dB of margin at 30°, the limit drops from eight blocks to four.</p>
-<p>Before adding allowances for real hardware, find out what the measurements already include. If the antenna team measured handset gain with a hand around the phone, a separate allowance for that same absorption would charge the hand twice. Apply the same care to loss from steering the beam, polarization mismatch, atmosphere and blockage. On the receiver side, account for interference, noise temperature, estimation error and any frequency shift left after correcting for motion (residual Doppler).</p>
+<p>Before adding allowances for real hardware, find out what the measurements already include. If a lab measured antenna gain with a hand around the phone, a separate allowance for absorption would charge the hand twice. A different grip, a beam that misses its target or a tree in the way could still cost us signal. Even with a clear view of the sky, we need to know how much noise the receiver adds.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. The satellite moves from 600 to 1,200 km away. How much signal do we lose to distance alone?</summary><p>Twice the distance spreads the power over four times the area. The loss is 20 log₁₀(2) = 6.02 dB.</p></details>
 <details class="question"><summary>2. We switch from 1 to 4 GHz at the same EIRP, range and receive gain. What does the power meter do?</summary><p>Quadrupling frequency costs 12.04 dB in received power.</p></details>
@@ -420,7 +421,7 @@ for angle in (90, 30, 10):
 <p>Further reading — <a href="https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-4-201908-S%21%21PDF-E.pdf">ITU-R P.525 on free-space attenuation</a> and <a href="https://capmimo.ece.wisc.edu/capmimo_papers/friis_original_1946.pdf">Friis’s transmission formula</a>.</p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
 <small>Chapter 4 · 15–20 min</small></div><p><a href="day-05.html">Next chapter — Thermal noise and noise figure</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-03.html" aria-label="Previous chapter, Antenna gain and EIRP" title="Antenna gain and EIRP"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Antenna gain and EIRP</span></a><a class="arrow next" rel="next" href="day-05.html" aria-label="Next chapter, Thermal noise and noise figure" title="Thermal noise and noise figure"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Thermal noise and noise figure</span></a></div>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-03.html" aria-label="Previous chapter, Antenna gain and direction" title="Antenna gain and direction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Antenna gain and direction</span></a><a class="arrow next" rel="next" href="day-05.html" aria-label="Next chapter, Thermal noise and noise figure" title="Thermal noise and noise figure"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Thermal noise and noise figure</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

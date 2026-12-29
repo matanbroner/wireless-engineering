@@ -6,15 +6,15 @@
 #thermalgrant .ticks{display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:no-preference){#thermalgrant .rail div{transition:width .14s}}
 </style>
-<h3>30° uplink · 290 K</h3>
-<label class="form-label">Grant · <output>10 RBs</output><input class="form-range" type="range" min="1" max="50" value="10"></label>
-<label class="form-label">Receiver NF · <output>5 dB</output><input class="form-range" type="range" min="0" max="10" step="0.5" value="5"></label>
+<h3>Receiver noise at 30° satellite elevation</h3>
+<label class="form-label">Blocks assigned · <output>10 RBs</output><input class="form-range" type="range" min="1" max="50" value="10"></label>
+<label class="form-label">Receiver noise figure · <output>5 dB</output><input class="form-range" type="range" min="0" max="10" step="0.5" value="5"></label>
 <div class="viz-row"><button class="btn" type="button">7 RBs</button><button class="btn" type="button">8 RBs</button><button class="btn" type="button">Reset</button></div>
 <label class="form-check form-switch"><input type="checkbox" class="form-check-input"><span class="form-check-label">Round thermal density to −174 dBm/Hz</span></label>
 <hr>
 <div aria-live="polite">
 <h3 class="snr"></h3><div class="density"></div>
-<div class="text-small text-muted">Target 3 dB · Fixed signal −104.405 dBm</div>
+<div class="text-small text-muted">290 K · Target SNR 3 dB · Fixed signal −104.405 dBm</div>
 <div class="rail"><div style="width:63.9875%"></div></div>
 <div class="total"></div><div class="rail"><div class="noise"></div></div>
 </div>

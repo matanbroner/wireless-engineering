@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Which rate should a scheduler choose when the channel estimate is uncertain?">
-<title>CQI, MCS and link adaptation - Wireless Engineering</title>
+<meta name="description" content="How many bits should a phone try to send when conditions are uncertain?">
+<title>Choosing a data rate - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" aria-current="page"><b>31.</b> CQI, MCS and link adaptation</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" aria-current="page"><b>31.</b> Choosing a data rate</a>
 <div class="sections"><a href="#estimate-a-payload"><b>31.1.</b> How many bytes fit in a grant?</a><a href="#trade-bler-for-useful-bytes"><b>31.2.</b> When more failures still deliver more bytes</a><a href="#close-an-outer-loop"><b>31.3.</b> How the scheduler learns from errors</a><a href="#at-the-engineering-review"><b>31.4.</b> Is a higher average MCS good news?</a><a href="#check-your-understanding"><b>31.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>31.6.</b> Explain it aloud</a></div>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,13 +97,14 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">CQI, MCS and link adaptation</a></h1>
+<h1 id="title"><a href="#title">Choosing a data rate</a></h1>
 
-<article><p>Over a hundred uplink transmissions, one format gets about 95 blocks through on the first try. Another gets only 70 through, yet delivers 10,000 more bytes in the same airtime. Which one would you pick?</p>
-<p>How much fits in a block depends in part on the <strong>modulation and coding scheme</strong> (MCS) the base station chooses. An index in the active MCS table tells you how many coded bits each point in the constellation carries and what fraction of those bits the transmitter aims to devote to information. More information per point can buy you a larger payload. Whether the receiver can recover it is another question.</p>
-<p>You might already have a promising number in the trace. The phone reports a high <strong>channel quality indicator</strong> (CQI) and seems happy to receive data at a high rate. But that report describes the downlink under specified reference conditions. On the upload, the phone has its own power limit and the base station hears different interference. There’s no universal conversion from CQI to uplink signal-to-interference-plus-noise ratio (SINR), so the base station usually judges the uplink from its own observations.</p>
+<article><p>A phone tries two ways of sending a file to a base station. With the first, the base station decodes about 95 out of 100 blocks on the first try. With the second, it decodes only 70, yet receives 10,000 more bytes in the same airtime. Which would you pick?</p>
+<p>The base station has two ways to fit more data into the same airtime and bandwidth. It can use a larger <a href="day-12.html">constellation</a>, so each transmitted symbol carries more bits. Or it can devote fewer bits to <a href="day-14.html">redundancy</a>, leaving more room for the file. The first choice puts the points closer together at the same power. The second gives the decoder less help when it makes a mistake.</p>
+<p>The radio pairs these choices in a table. An entry specifies a <strong>modulation and coding scheme</strong> (MCS), giving the number of coded bits per symbol and a target code rate. The base station tells the phone which entry to use by sending its index. Choosing an entry as conditions change is called <em>link adaptation</em>.</p>
+<p>Whose measurements should guide that choice? A phone can send a <strong>channel quality indicator</strong> (CQI) to report what data rate it expects to handle on the downlink under specified conditions. A high value is encouraging for a download. For an upload the phone has its own power limit, and the base station hears different interference. To judge the uplink, the base station can measure the phone’s signal against the interference and noise it hears and keep track of which blocks it decodes.</p>
 <h2 id="estimate-a-payload"><a href="#estimate-a-payload">How many bytes fit in a grant?</a></h2>
-<p>Start with one stream and 1,200 places to put data symbols, called resource elements. At four coded bits per symbol that’s 4,800 bits. A target code rate of 60% leaves about 2,880 information bits, or 360 bytes. We’ll leave out the rounding rules for transport block size (TBS) so you can see what each input contributes.</p>
+<p>For one transmission, the base station grants the phone a set of frequencies and a length of time. Suppose that leaves 1,200 positions for data on one stream, each spanning one tone for one symbol interval. At four coded bits per position that’s 4,800 bits. A target code rate of 60% leaves about 2,880 information bits, or 360 bytes. That gives us a first estimate of the <em>transport block size</em> (TBS), the amount of data the radio takes for this transmission. We’ll leave out the rounding rules so you can see what each input contributes.</p>
 <p>Try trading extra bits per symbol for a lower code rate. Can a scheme that sends only two coded bits per symbol carry more information than one that sends four?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Payload estimate (bytes)">
 <h3>Experiment 1. Payload estimate (bytes)</h3>
@@ -122,14 +123,14 @@ def measure(x, y):
 
 x, y = 4, 60
 print(measure(x, y))</code></pre></details>
-<p>At an 80% code rate, QPSK carries 1.6 information bits per position, or 240 bytes in all. At 35%, 16-QAM carries 1.4 per position, or 210 bytes. <a href="day-12.html">Chapter 12</a> shows how the coded bits map to points. To work back to bytes from a logged MCS index, you’ll also need the table in use, the allocation and the number of layers.</p>
+<p>At an 80% code rate, two coded bits per symbol (QPSK) give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0.8</mn><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">2\times0.8=1.6</annotation></semantics></math> information bits per position, or 240 bytes in all. Four coded bits (16-QAM) at 35% give just 1.4 per position, or 210 bytes. To work back to bytes from a logged MCS index, you’ll also need the table in use, the allocation and the number of layers.</p>
 <h2 id="trade-bler-for-useful-bytes"><a href="#trade-bler-for-useful-bytes">When more failures still deliver more bytes</a></h2>
 <p>Now give the two formats at the start of the chapter the same amount of time and spectrum. The smaller one carries 1,000 bytes. Its block error rate (BLER), the fraction of blocks the receiver fails to decode, is 5% on first attempts. On average that’s 950 bytes delivered per attempt. The other format carries 1,500 bytes, giving it room to lose quite a few blocks before the smaller one catches up.</p>
 <figure class="plate" id="fig-crossover"><svg role="img" aria-label="Expected delivery for a 1,500-byte block falls through the 950 bytes expected from a 1,000-byte block at a 36.7 percent failure rate." viewBox="0 0 400 255" stroke-linejoin="round" stroke-linecap="round"><text x="13" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Expected bytes on the first try</text><polyline points="48,195 372,195" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="200" fill="var(--quiet)" text-anchor="end" font-size="14">0</text><polyline points="48,145 372,145" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="150" fill="var(--quiet)" text-anchor="end" font-size="14">500</text><polyline points="48,100 372,100" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="105" fill="var(--quiet)" text-anchor="end" font-size="14">950</text><polyline points="48,45 372,45" fill="none" stroke="var(--table)" stroke-width="1.2"/><text x="42" y="50" fill="var(--quiet)" text-anchor="end" font-size="14">1500</text><polyline points="48,100 372,100" fill="none" stroke="var(--links)" stroke-width="2.5"/><polyline points="48,45 372,135" fill="none" stroke="var(--ochre)" stroke-width="2.4"/><circle cx="246" cy="100" r="4" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><polyline points="246,106 246,195" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/><text x="246" y="87" fill="currentColor" text-anchor="middle" font-size="14" font-weight="bold">36.7%</text><text x="73" y="119" fill="var(--links)" text-anchor="start" font-size="14">1,000 B</text><text x="140" y="51" fill="var(--ochre)" text-anchor="middle" font-size="14">1,500 B</text><text x="48" y="215" fill="currentColor" text-anchor="middle" font-size="14">0</text><text x="102" y="215" fill="currentColor" text-anchor="middle" font-size="14">10</text><text x="156" y="215" fill="currentColor" text-anchor="middle" font-size="14">20</text><text x="210" y="215" fill="currentColor" text-anchor="middle" font-size="14">30</text><text x="264" y="215" fill="currentColor" text-anchor="middle" font-size="14">40</text><text x="318" y="215" fill="currentColor" text-anchor="middle" font-size="14">50</text><text x="372" y="215" fill="currentColor" text-anchor="middle" font-size="14">60</text><text x="213" y="243" fill="var(--quiet)" text-anchor="middle" font-size="14">First-attempt BLER of larger block (%)</text></svg><figcaption><a href="#fig-crossover">Figure 31.1</a> &ensp;Pick a failure rate for the larger block and read straight up to both lines. The gap between them measures the difference in expected bytes on the first attempt. The smaller block’s failure rate stays at 5%.</figcaption></figure>
 <p>At 30% failures, the larger format gets about 70 of its 100 blocks through. Those 70 carry 105,000 bytes. The 95 smaller blocks carry 95,000 bytes. There’s the extra 10,000.</p>
 <p>What becomes of that lead when we go back for the missing blocks? Suppose each retry costs as much airtime as the first attempt and always succeeds. All 100 large blocks take about 130 transmissions to deliver, while the small ones take about 105. Divide the total payload by the number of transmissions and the larger format still wins, with about 1,154 bytes per opportunity against 952.</p>
 <p>Now give each message a deadline short enough that a retry arrives too late. If each block carries one message, the choice is between roughly 30 missed deadlines and five. You can see why two applications on the same link might want different BLER targets.</p>
-<p>For the moment, count only bytes that arrive on the first try. Where does the 1,500-byte format lose its advantage?</p>
+<p>For the moment, count only bytes that arrive on the first try. The plot labels the larger format <em>aggressive</em> and subtracts the smaller format’s 950 expected bytes from its result. At what failure rate does the 1,500-byte format lose its advantage?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="First-pass advantage (bytes)">
 <h3>Experiment 2. First-pass advantage (bytes)</h3>
 <script type="application/json">{"x":{"label":"Aggressive BLER (%)","values":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100],"initial":15},"y":{"label":"Aggressive payload (bytes)","values":[1000,1050,1100,1150,1200,1250,1300,1350,1400,1450,1500,1550,1600,1650,1700,1750,1800,1850,1900,1950,2000],"initial":10},"label":"First-pass advantage (bytes)","rows":[[50.0,30.0,10.0,-10.0,-30.0,-50.0,-70.0,-90.0,-110.0,-130.0,-150.0,-170.0,-190.0,-210.0,-230.0,-250.0,-270.0,-290.0,-310.0,-330.0,-350.0,-370.0,-390.0,-410.0,-430.0,-450.0,-470.0,-490.0,-510.0,-530.0,-550.0,-570.0,-590.0,-610.0,-630.0,-650.0,-670.0,-690.0,-710.0,-730.0,-750.0,-770.0,-790.0,-810.0,-830.0,-850.0,-870.0,-890.0,-910.0,-930.0,-950.0],[100.0,79.0,58.0,37.0,16.0,-5.0,-26.0,-47.0,-68.0,-89.0,-110.0,-131.0,-152.0,-173.0,-194.0,-215.0,-236.0,-257.0,-278.0,-299.0,-320.0,-341.0,-362.0,-383.0,-404.0,-425.0,-446.0,-467.0,-488.0,-509.0,-530.0,-551.0,-572.0,-593.0,-614.0,-635.0,-656.0,-677.0,-698.0,-719.0,-740.0,-761.0,-782.0,-803.0,-824.0,-845.0,-866.0,-887.0,-908.0,-929.0,-950.0],[150.0,128.0,106.0,84.0,62.0,40.0,18.0,-4.0,-26.0,-48.0,-70.0,-92.0,-114.0,-136.0,-158.0,-180.0,-202.0,-224.0,-246.0,-268.0,-290.0,-312.0,-334.0,-356.0,-378.0,-400.0,-422.0,-444.0,-466.0,-488.0,-510.0,-532.0,-554.0,-576.0,-598.0,-620.0,-642.0,-664.0,-686.0,-708.0,-730.0,-752.0,-774.0,-796.0,-818.0,-840.0,-862.0,-884.0,-906.0,-928.0,-950.0],[200.0,177.0,154.0,131.0,108.0,85.0,62.0,39.0,16.0,-7.0,-30.0,-53.0,-76.0,-99.0,-122.0,-145.0,-168.0,-191.0,-214.0,-237.0,-260.0,-283.0,-306.0,-329.0,-352.0,-375.0,-398.0,-421.0,-444.0,-467.0,-490.0,-513.0,-536.0,-559.0,-582.0,-605.0,-628.0,-651.0,-674.0,-697.0,-720.0,-743.0,-766.0,-789.0,-812.0,-835.0,-858.0,-881.0,-904.0,-927.0,-950.0],[250.0,226.0,202.0,178.0,154.0,130.0,106.0,82.0,58.0,34.0,10.0,-14.0,-38.0,-62.0,-86.0,-110.0,-134.0,-158.0,-182.0,-206.0,-230.0,-254.0,-278.0,-302.0,-326.0,-350.0,-374.0,-398.0,-422.0,-446.0,-470.0,-494.0,-518.0,-542.0,-566.0,-590.0,-614.0,-638.0,-662.0,-686.0,-710.0,-734.0,-758.0,-782.0,-806.0,-830.0,-854.0,-878.0,-902.0,-926.0,-950.0],[300.0,275.0,250.0,225.0,200.0,175.0,150.0,125.0,100.0,75.0,50.0,25.0,0,-25.0,-50.0,-75.0,-100.0,-125.0,-150.0,-175.0,-200.0,-225.0,-250.0,-275.0,-300.0,-325.0,-350.0,-375.0,-400.0,-425.0,-450.0,-475.0,-500.0,-525.0,-550.0,-575.0,-600.0,-625.0,-650.0,-675.0,-700.0,-725.0,-750.0,-775.0,-800.0,-825.0,-850.0,-875.0,-900.0,-925.0,-950.0],[350.0,324.0,298.0,272.0,246.0,220.0,194.0,168.0,142.0,116.0,90.0,64.0,38.0,12.0,-14.0,-40.0,-66.0,-92.0,-118.0,-144.0,-170.0,-196.0,-222.0,-248.0,-274.0,-300.0,-326.0,-352.0,-378.0,-404.0,-430.0,-456.0,-482.0,-508.0,-534.0,-560.0,-586.0,-612.0,-638.0,-664.0,-690.0,-716.0,-742.0,-768.0,-794.0,-820.0,-846.0,-872.0,-898.0,-924.0,-950.0],[400.0,373.0,346.0,319.0,292.0,265.0,238.0,211.0,184.0,157.0,130.0,103.0,76.0,49.0,22.0,-5.0,-32.0,-59.0,-86.0,-113.0,-140.0,-167.0,-194.0,-221.0,-248.0,-275.0,-302.0,-329.0,-356.0,-383.0,-410.0,-437.0,-464.0,-491.0,-518.0,-545.0,-572.0,-599.0,-626.0,-653.0,-680.0,-707.0,-734.0,-761.0,-788.0,-815.0,-842.0,-869.0,-896.0,-923.0,-950.0],[450.0,422.0,394.0,366.0,338.0,310.0,282.0,254.0,226.0,198.0,170.0,142.0,114.0,86.0,58.0,30.0,2.0,-26.0,-54.0,-82.0,-110.0,-138.0,-166.0,-194.0,-222.0,-250.0,-278.0,-306.0,-334.0,-362.0,-390.0,-418.0,-446.0,-474.0,-502.0,-530.0,-558.0,-586.0,-614.0,-642.0,-670.0,-698.0,-726.0,-754.0,-782.0,-810.0,-838.0,-866.0,-894.0,-922.0,-950.0],[500.0,471.0,442.0,413.0,384.0,355.0,326.0,297.0,268.0,239.0,210.0,181.0,152.0,123.0,94.0,65.0,36.0,7.0,-22.0,-51.0,-80.0,-109.0,-138.0,-167.0,-196.0,-225.0,-254.0,-283.0,-312.0,-341.0,-370.0,-399.0,-428.0,-457.0,-486.0,-515.0,-544.0,-573.0,-602.0,-631.0,-660.0,-689.0,-718.0,-747.0,-776.0,-805.0,-834.0,-863.0,-892.0,-921.0,-950.0],[550.0,520.0,490.0,460.0,430.0,400.0,370.0,340.0,310.0,280.0,250.0,220.0,190.0,160.0,130.0,100.0,70.0,40.0,10.0,-20.0,-50.0,-80.0,-110.0,-140.0,-170.0,-200.0,-230.0,-260.0,-290.0,-320.0,-350.0,-380.0,-410.0,-440.0,-470.0,-500.0,-530.0,-560.0,-590.0,-620.0,-650.0,-680.0,-710.0,-740.0,-770.0,-800.0,-830.0,-860.0,-890.0,-920.0,-950.0],[600.0,569.0,538.0,507.0,476.0,445.0,414.0,383.0,352.0,321.0,290.0,259.0,228.0,197.0,166.0,135.0,104.0,73.0,42.0,11.0,-20.0,-51.0,-82.0,-113.0,-144.0,-175.0,-206.0,-237.0,-268.0,-299.0,-330.0,-361.0,-392.0,-423.0,-454.0,-485.0,-516.0,-547.0,-578.0,-609.0,-640.0,-671.0,-702.0,-733.0,-764.0,-795.0,-826.0,-857.0,-888.0,-919.0,-950.0],[650.0,618.0,586.0,554.0,522.0,490.0,458.0,426.0,394.0,362.0,330.0,298.0,266.0,234.0,202.0,170.0,138.0,106.0,74.0,42.0,10.0,-22.0,-54.0,-86.0,-118.0,-150.0,-182.0,-214.0,-246.0,-278.0,-310.0,-342.0,-374.0,-406.0,-438.0,-470.0,-502.0,-534.0,-566.0,-598.0,-630.0,-662.0,-694.0,-726.0,-758.0,-790.0,-822.0,-854.0,-886.0,-918.0,-950.0],[700.0,667.0,634.0,601.0,568.0,535.0,502.0,469.0,436.0,403.0,370.0,337.0,304.0,271.0,238.0,205.0,172.0,139.0,106.0,73.0,40.0,7.0,-26.0,-59.0,-92.0,-125.0,-158.0,-191.0,-224.0,-257.0,-290.0,-323.0,-356.0,-389.0,-422.0,-455.0,-488.0,-521.0,-554.0,-587.0,-620.0,-653.0,-686.0,-719.0,-752.0,-785.0,-818.0,-851.0,-884.0,-917.0,-950.0],[750.0,716.0,682.0,648.0,614.0,580.0,546.0,512.0,478.0,444.0,410.0,376.0,342.0,308.0,274.0,240.0,206.0,172.0,138.0,104.0,70.0,36.0,2.0,-32.0,-66.0,-100.0,-134.0,-168.0,-202.0,-236.0,-270.0,-304.0,-338.0,-372.0,-406.0,-440.0,-474.0,-508.0,-542.0,-576.0,-610.0,-644.0,-678.0,-712.0,-746.0,-780.0,-814.0,-848.0,-882.0,-916.0,-950.0],[800.0,765.0,730.0,695.0,660.0,625.0,590.0,555.0,520.0,485.0,450.0,415.0,380.0,345.0,310.0,275.0,240.0,205.0,170.0,135.0,100.0,65.0,30.0,-5.0,-40.0,-75.0,-110.0,-145.0,-180.0,-215.0,-250.0,-285.0,-320.0,-355.0,-390.0,-425.0,-460.0,-495.0,-530.0,-565.0,-600.0,-635.0,-670.0,-705.0,-740.0,-775.0,-810.0,-845.0,-880.0,-915.0,-950.0],[850.0,814.0,778.0,742.0,706.0,670.0,634.0,598.0,562.0,526.0,490.0,454.0,418.0,382.0,346.0,310.0,274.0,238.0,202.0,166.0,130.0,94.0,58.0,22.0,-14.0,-50.0,-86.0,-122.0,-158.0,-194.0,-230.0,-266.0,-302.0,-338.0,-374.0,-410.0,-446.0,-482.0,-518.0,-554.0,-590.0,-626.0,-662.0,-698.0,-734.0,-770.0,-806.0,-842.0,-878.0,-914.0,-950.0],[900.0,863.0,826.0,789.0,752.0,715.0,678.0,641.0,604.0,567.0,530.0,493.0,456.0,419.0,382.0,345.0,308.0,271.0,234.0,197.0,160.0,123.0,86.0,49.0,12.0,-25.0,-62.0,-99.0,-136.0,-173.0,-210.0,-247.0,-284.0,-321.0,-358.0,-395.0,-432.0,-469.0,-506.0,-543.0,-580.0,-617.0,-654.0,-691.0,-728.0,-765.0,-802.0,-839.0,-876.0,-913.0,-950.0],[950.0,912.0,874.0,836.0,798.0,760.0,722.0,684.0,646.0,608.0,570.0,532.0,494.0,456.0,418.0,380.0,342.0,304.0,266.0,228.0,190.0,152.0,114.0,76.0,38.0,0,-38.0,-76.0,-114.0,-152.0,-190.0,-228.0,-266.0,-304.0,-342.0,-380.0,-418.0,-456.0,-494.0,-532.0,-570.0,-608.0,-646.0,-684.0,-722.0,-760.0,-798.0,-836.0,-874.0,-912.0,-950.0],[1000.0,961.0,922.0,883.0,844.0,805.0,766.0,727.0,688.0,649.0,610.0,571.0,532.0,493.0,454.0,415.0,376.0,337.0,298.0,259.0,220.0,181.0,142.0,103.0,64.0,25.0,-14.0,-53.0,-92.0,-131.0,-170.0,-209.0,-248.0,-287.0,-326.0,-365.0,-404.0,-443.0,-482.0,-521.0,-560.0,-599.0,-638.0,-677.0,-716.0,-755.0,-794.0,-833.0,-872.0,-911.0,-950.0],[1050.0,1010.0,970.0,930.0,890.0,850.0,810.0,770.0,730.0,690.0,650.0,610.0,570.0,530.0,490.0,450.0,410.0,370.0,330.0,290.0,250.0,210.0,170.0,130.0,90.0,50.0,10.0,-30.0,-70.0,-110.0,-150.0,-190.0,-230.0,-270.0,-310.0,-350.0,-390.0,-430.0,-470.0,-510.0,-550.0,-590.0,-630.0,-670.0,-710.0,-750.0,-790.0,-830.0,-870.0,-910.0,-950.0]]}</script>
@@ -149,7 +150,7 @@ x, y = 30, 1500
 print(measure(x, y))</code></pre></details>
 <p>At about 36.7% failures, the larger block also delivers 950 bytes on average. On the slider you can bracket the crossing between 36% and 38%. You might aim well below that point if retries would miss a deadline, have few chances to get through or take airtime from another user.</p>
 <h2 id="close-an-outer-loop"><a href="#close-an-outer-loop">How the scheduler learns from errors</a></h2>
-<p>Once you’ve picked a target, how do you persuade the scheduler to stay near it? Suppose its estimate of link quality is a little too optimistic. It keeps picking formats the receiver struggles to decode. Each failure is a chance to back off, and a run of successes is a reason to try a little more.</p>
+<p>Suppose the base station’s scheduler estimates link quality from the last few signal measurements. Its estimate is a little too optimistic, so it keeps picking formats the receiver struggles to decode. We could use the results of those attempts to adjust the estimate. Each failure is a chance to back off, and a run of successes is a reason to try a little more.</p>
 <p>This feedback mechanism is called an <em>outer loop</em>. In ours, each success adds 0.1 dB to the estimate used for rate selection. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> be the fraction of first attempts that fail and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> the number of decibels we subtract for each failure. Weight the two changes by how often they happen and the average update per block is</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>d</mi><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">0.1(1-p)-dp.</annotation></semantics></math></p>
 <p>If a more optimistic estimate reliably leads to more failures, the loop tends toward the point where the two changes balance. Setting that average to zero gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p=0.1/(0.1+d)</annotation></semantics></math>. Doubling <strong>both</strong> steps keeps the same target but moves the estimate twice as far each time a result arrives. If a whole batch of results is still in flight, the scheduler may make several large steps before it hears how the first one went.</p>
@@ -171,22 +172,22 @@ def measure(x, y):
 
 x, y = 10, 0.9
 print(measure(x, y))</code></pre></details>
-<p>Nine successes add 0.9 dB, so one failure should take away 0.9 dB. Delayed feedback can make the rate swing back and forth. The loop also settles at a different operating point if you count only the failures left after all hybrid automatic repeat request (HARQ) retries.</p>
+<p>Nine successes add 0.9 dB, so one failure should take away 0.9 dB. Delayed feedback can make the rate swing back and forth. A block that failed once and succeeded on a retry still counts as a failure for this loop. Counting only blocks that never arrived would hide the cost of those retries.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Is a higher average MCS good news?</a></h2>
-<p>The quickest way to raise the average MCS might be to stop scheduling the phones with weak links. I’d check who got served and how often they needed a retry. With comparable amounts of data waiting, how did latency change, and how many new payload bytes arrived per resource block per symbol?</p>
+<p>One easy way to raise the average MCS index is to stop serving phones with weak links. Before crediting the radio with an improvement, compare which phones got a turn and how often they needed a retry. With comparable amounts of data waiting, how did latency change, and how many new payload bytes arrived per resource block per symbol?</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. What failure rate do steps of +0.1 and −0.4 dB target?</summary><p>One failure undoes four successes. In a group of five attempts that’s one failure, or 20%. Solving 0.1(1−p)=0.4p gives the same p=0.2.</p></details>
 <details class="question"><summary>2. Can you recover the exact useful payload by multiplying the mapped bit count by the target code rate?</summary><p>That gives an estimate. Rounding and segmentation, the bits used for error checks (CRCs) and rate matching all affect the final count.</p></details>
 <details class="question"><summary>3. A 1,500-byte block competes with a format that delivers 950 bytes on average. At what first-attempt BLER do they tie?</summary><p>For equal resource cost, solve 1,500(1−p)=950. The larger format needs about 63.3% success, so it can tolerate about 36.7% failures.</p></details>
 <h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
-<p>Your team’s average MCS went up while applications received fewer useful bytes per second. Give a plausible explanation and say what you’d measure to test it.</p>
+<p>A base station reports a higher average MCS index while applications receive fewer useful bytes per second. Give a plausible explanation and say what you’d measure to test it.</p>
 <p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
 <p><label class="check"><input type="checkbox">I worked the questions before checking the answers.</label></p>
 <p><label class="check"><input type="checkbox">I can calculate the error rate at which a larger block loses its first-attempt advantage.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/17.10.00_60/ts_138214v171000p.pdf">3GPP TS 38.214 · NR data procedures</a> · <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/18.02.00_60/ts_138215v180200p.pdf">3GPP TS 38.215 · NR measurements</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 31 · 15–20 min</small></div><p><a href="day-32.html">Next chapter — HARQ and soft combining</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-30.html" aria-label="Previous chapter, Power headroom reports" title="Power headroom reports"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Power headroom reports</span></a><a class="arrow next" rel="next" href="day-32.html" aria-label="Next chapter, HARQ and soft combining" title="HARQ and soft combining"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>HARQ and soft combining</span></a></div>
+<small>Chapter 31 · 15–20 min</small></div><p><a href="day-32.html">Next chapter — Combining retries with HARQ</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-30.html" aria-label="Previous chapter, Reporting spare transmit power" title="Reporting spare transmit power"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Reporting spare transmit power</span></a><a class="arrow next" rel="next" href="day-32.html" aria-label="Next chapter, Combining retries with HARQ" title="Combining retries with HARQ"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Combining retries with HARQ</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

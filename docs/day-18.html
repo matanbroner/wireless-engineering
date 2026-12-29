@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A transmitter passes its own signal quality test. How much power leaks into the next channel?">
-<title>EVM and adjacent leakage - Wireless Engineering</title>
+<title>Distortion and channel leakage - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" aria-current="page"><b>18.</b> EVM and adjacent leakage</a>
+<a data-day="18" href="day-18.html" aria-current="page"><b>18.</b> Distortion and channel leakage</a>
 <div class="sections"><a href="#separate-rotation-from-noise"><b>18.1.</b> Rotation and noise on a constellation</a><a href="#convert-a-residual"><b>18.2.</b> What the instrument adds</a><a href="#measure-leakage"><b>18.3.</b> Power in the next channel</a><a href="#at-the-engineering-review"><b>18.4.</b> Could one gain change improve both measurements?</a><a href="#check-your-understanding"><b>18.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>18.6.</b> Explain it aloud</a></div>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,15 +97,16 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">EVM and adjacent leakage</a></h1>
+<h1 id="title"><a href="#title">Distortion and channel leakage</a></h1>
 
-<article><p>Rotate every I/Q sample in a recording by 30° and hand the result to someone looking at a power spectrum. They could put the two traces on top of each other and see a perfect match. Hand the same recording to someone checking where the symbols landed and they’ll measure an error of more than 50%, unless they correct the rotation first.</p>
-<p>The colleague checking symbols is measuring <strong>error vector magnitude</strong> (EVM), a measure of how far the received points missed their targets. The colleague looking at the spectrum can check <strong>adjacent channel leakage ratio</strong> (ACLR), which compares the power in our own band with the power that spilled into a neighboring one.</p>
+<article><p>Two engineers get the same recording of a transmitter sending a known pattern of bits. One plots the <em>power spectrum</em>, which shows how the signal’s power is distributed across frequencies. The other plots the <a href="day-12.html">constellation</a>, comparing each received symbol with the point the transmitter meant to send.</p>
+<p>Now rotate every I/Q sample by 30° and run both tests again. The two power spectra match perfectly. The constellation shows an error of more than 50% unless the receiver corrects the rotation first. How could such a large error escape the first test?</p>
+<p>To put a number on each observation, we’ll measure how far the symbols missed their targets using <strong>error vector magnitude</strong> (EVM). Then we’ll use the spectrum to compare power in the assigned frequency band with power that spilled into a neighboring one. That comparison gives the <strong>adjacent channel leakage ratio</strong> (ACLR).</p>
 <figure class="plate" id="fig-residual"><svg role="img" aria-label="A unit vector rotates through thirty degrees. The straight-line error vector is the chord between the two tips." viewBox="0 0 400 246" stroke-linejoin="round" stroke-linecap="round"><polyline points="62,208 62,18" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="65.55,25.17 62,26 58.45,25.17 62,18" fill="var(--quiet)" stroke="none" stroke-width="0"/><polyline points="62,208 360,208" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="352.83,211.55 352,208 352.83,204.45 360,208" fill="var(--quiet)" stroke="none" stroke-width="0"/><text x="45" y="31" fill="var(--quiet)" text-anchor="middle" font-size="14">Q</text><text x="367" y="227" fill="var(--quiet)" text-anchor="middle" font-size="14">I</text><polyline points="62,208 242,208" fill="none" stroke="var(--links)" stroke-width="2.5"/><polyline points="234.83,211.55 234,208 234.83,204.45 242,208" fill="var(--links)" stroke="none" stroke-width="0"/><circle cx="242" cy="208" r="3.5" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="62,208 217.88,118" fill="none" stroke="currentColor" stroke-width="1.7"/><polyline points="213.45,124.66 210.96,122 209.9,118.51 217.88,118" fill="currentColor" stroke="none" stroke-width="0"/><circle cx="217.88" cy="118" r="3" stroke="currentColor" stroke-width="1.5" fill="currentColor"/><polyline points="242,205 218.88,123" fill="none" stroke="var(--ochre)" stroke-width="2.5"/><polyline points="224.25,128.94 221.06,130.7 217.41,130.86 218.88,123" fill="var(--ochre)" stroke="none" stroke-width="0"/><polyline points="242,208 241.97,204.86 241.89,201.72 241.75,198.58 241.56,195.44 241.32,192.31 241.01,189.18 240.66,186.06 240.25,182.95 239.78,179.84 239.27,176.74 238.69,173.65 238.07,170.58 237.39,167.51 236.65,164.45 235.87,161.41 235.03,158.39 234.13,155.37 233.19,152.38 232.19,149.4 231.14,146.44 230.04,143.49 228.89,140.57 227.69,137.67 226.44,134.79 225.14,131.93 223.78,129.09 222.38,126.28 220.93,123.5 219.43,120.73 217.88,118 216.29,115.29 214.65,112.61 212.96,109.96 211.23,107.35 209.45,104.76 207.62,102.2 205.75,99.67 203.84,97.18 201.89,94.72 199.89,92.3 197.85,89.91 195.77,87.56 193.64,85.24 191.48,82.96 189.28,80.72 187.04,78.52 184.76,76.36 182.44,74.23 180.09,72.15 177.7,70.11 175.28,68.11 172.82,66.16 170.33,64.25 167.8,62.38 165.24,60.55 162.65,58.77 160.04,57.04 157.39,55.35 154.71,53.71 152,52.12" fill="none" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="3 4"/><polyline points="118,208 117.99,207.02 117.97,206.05 117.92,205.07 117.86,204.09 117.79,203.12 117.69,202.15 117.58,201.18 117.46,200.21 117.31,199.24 117.15,198.28 116.97,197.31 116.78,196.36 116.56,195.4 116.34,194.45 116.09,193.51 115.83,192.56 115.55,191.63 115.26,190.7 114.95,189.77 114.62,188.85 114.28,187.93 113.92,187.02 113.55,186.12 113.16,185.22 112.75,184.33 112.33,183.45 111.9,182.58 111.45,181.71 110.98,180.85 110.5,180" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><text x="142" y="194" fill="currentColor" text-anchor="middle" font-size="14">30°</text><text x="249" y="106" fill="currentColor" text-anchor="start" font-size="14">Measured</text><text x="249" y="233" fill="var(--links)" text-anchor="middle" font-size="14">Ideal</text><text x="248" y="159" fill="var(--ochre)" text-anchor="start" font-size="14" font-weight="bold">Error vector</text></svg><figcaption><a href="#fig-residual">Figure 18.1</a> &ensp;Follow the short arrow from the tip of the ideal signal to the tip of the measured one. This is the error vector. Both long arrows have length one.</figcaption></figure>
 <p>To find the length of the error vector, subtract the I coordinates and the Q coordinates separately. If the intended point is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math> and the measured one is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mi>θ</mi><mo>,</mo><mo>sin</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\cos\theta,\sin\theta)</annotation></semantics></math>, the squared distance between them is</p>
 <p class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mi>θ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mo>sin</mo><mn>2</mn></msup><mi>θ</mi><mo>=</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>cos</mo><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(\cos\theta-1)^2+\sin^2\theta=2-2\cos\theta.</annotation></semantics></math></p>
 <p>At 30° the distance is about 0.518. Repeat this for a whole recording, average the squared distances and take the square root. That gives the <em>root mean square</em> (RMS) error. Divide by the RMS length of the intended signals to get EVM. For our unit points every error has the same length, so the result is 51.8%.</p>
-<p>Where did such a large error hide in the spectrum? Applying one fixed rotation to every sample rotates every Fourier component by the same angle. The power in each bin depends only on the length of its arrow. You could check every bin and still miss the change.</p>
+<p>Apply one fixed rotation to every sample and every Fourier component rotates by the same angle. The power in each <a href="day-11.html#determine-the-grid">frequency bin</a> depends only on the length of its arrow. You could check every bin and still miss the change.</p>
 <h2 id="separate-rotation-from-noise"><a href="#separate-rotation-from-noise">Rotation and noise on a constellation</a></h2>
 <p>A cloud of random errors could also give you 51.8% EVM. If you keep the complex error vectors, you can put them back on the constellation plot and see whether all the points turned together. A receiver can often estimate a shared rotation from a few known points and undo it.</p>
 <p>For now, leave the rotation in place. The straight line joining the tips in the figure is a chord of the unit circle. Its length gives the error from rotation alone. Add independent noise with zero mean and the average squared error becomes the squared chord length plus the mean squared noise.</p>
@@ -130,7 +131,7 @@ print(measure(x, y))</code></pre></details>
 <p>Five degrees gives about 8.72% EVM. Turn the phase offset down to zero and set the noise to 9% for a similar reading. A receiver that corrects the common phase can remove the first error. It can’t undo the random noise that way. When you compare measurements, ask how each instrument aligned the timing and corrected the channel and phase.</p>
 <h2 id="convert-a-residual"><a href="#convert-a-residual">What the instrument adds</a></h2>
 <p>If all the error left after correction is uncorrelated additive noise, EVM squared is the ratio of noise power to reference signal power. Take the reciprocal and you have an estimate of the signal-to-noise ratio (SNR). At 4% EVM the arithmetic is 1 divided by 0.04 squared, or 625, just under 28 dB.</p>
-<p>The instrument adds a little error of its own. If that error is independent, add the two squared fractions before taking the reciprocal. Suppose the instrument measures a 2% residual even with an ideal source. At what point will it be contributing as much error power as the device you’re testing?</p>
+<p>The instrument adds a little error of its own. If the two errors are independent and have zero mean, add the two squared fractions before taking the reciprocal. Even with an ideal source, the instrument might report 2% EVM. We call that reading the <em>instrument floor</em>. At what point will the instrument be contributing as much error power as the device you’re testing?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Apparent SNR (dB)">
 <h3>Experiment 2. Apparent SNR (dB)</h3>
 <script type="application/json">{"x":{"label":"Device EVM (%)","values":[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5,18,18.5,19,19.5,20],"initial":7},"y":{"label":"Instrument floor (%)","values":[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5],"initial":4},"label":"Apparent SNR (dB)","rows":[[46.0205999,40.0,36.4781748,33.9794001,32.0411998,30.4575749,29.1186391,27.9588002,26.9357497,26.0205999,25.1927462,24.436975,23.7417329,23.0980392,22.4987747,21.9382003,21.4116215,20.9151498,20.4455279,20.0,19.576214,19.1721463,18.7860432,18.4163751,18.0617997,17.721133,17.3933246,17.0774393,16.77264,16.4781748,16.193366,15.9176003,15.6503211,15.3910216,15.139239,14.8945499,14.6565654,14.424928,14.1993078,13.9794001],[43.0103,39.0308999,36.0205999,33.7161107,31.8708664,30.3385827,29.0308999,27.8914663,26.8824614,25.9773862,25.1570016,24.4069199,23.7161107,23.0759377,22.4795155,21.9212687,21.3966199,20.9017663,20.4335142,19.9891562,19.5663772,19.1631825,18.7778412,18.4088418,18.0548566,17.7147132,17.3873713,17.0719033,16.767479,16.473352,16.1888492,15.9133613,15.6463349,15.3872663,15.1356952,14.8912002,14.6533942,14.4219214,14.1964534,13.9766866],[39.0308999,36.9897,34.8811664,33.0103,31.3966199,30.0,28.7778412,27.6955108,26.7264107,25.8502665,25.0514998,24.3179828,23.6401389,23.0103,22.4222451,21.8708664,21.3519237,20.8618615,20.3976713,19.9567863,19.5369998,19.1364017,18.7533278,18.38632,18.0340935,17.6955108,17.3695602,17.0553377,16.7520328,16.4589156,16.1753268,15.9006688,15.6343983,15.37602,15.1250811,14.8811664,14.6438945,14.4129143,14.1879015,13.9685563],[36.0205999,34.8811664,33.4678749,32.0411998,30.7058107,29.4884748,28.38632,27.3873713,26.4781748,25.6463349,24.8811664,24.1736856,23.5163999,22.9030613,22.3284413,21.7881412,21.2784373,20.7961576,20.3385827,19.9033668,19.4884748,19.0921307,18.7127772,18.3490413,17.9997073,17.6636942,17.3400363,17.027868,16.7264107,16.4349611,16.1528826,15.8795967,15.6145765,15.3573407,15.1074483,14.8644948,14.6281077,14.3979438,14.1736856,13.9550395],[33.7161107,33.0103,32.0411998,30.9691001,29.8927613,28.8605665,27.8914663,26.9897,26.1528826,25.37602,24.6533942,23.9794001,23.3488826,22.7572413,22.2004295,21.6749109,21.1776015,20.7058107,20.2571864,19.8296666,19.4214379,19.0308999,18.6566349,18.2973828,17.9520196,17.619539,17.2990372,16.9897,16.6907917,16.4016452,16.1216543,15.8502665,15.5869771,15.3313238,15.0828821,14.8412616,14.6061022,14.3770714,14.1538612,13.9361863],[31.8708664,31.3966199,30.7058107,29.8927613,29.0308999,28.1673016,27.3282827,26.5266998,25.7675413,25.0514998,24.3770714,23.7417329,23.1425826,22.5766772,22.0411998,21.5335367,21.0513034,20.5923456,20.1547269,19.7367106,19.3367407,18.9534221,18.5855023,18.2318552,17.8914663,17.5634197,17.2468865,16.9411147,16.645421,16.3591826,16.0818308,15.812845,15.551748,15.2981009,15.0514998,14.8115717,14.5779722,14.350382,14.128505,13.9120663],[30.3385827,30.0,29.4884748,28.8605665,28.1673016,27.4472749,26.7264107,26.0205999,25.3387413,24.6852108,24.0616034,23.4678749,22.9030613,22.3657201,21.8541948,21.3667714,20.9017663,20.4575749,20.0326948,19.625735,19.2354161,18.8605665,18.5001154,18.1530857,17.8185853,17.4958,17.1839856,16.8824614,16.590604,16.3078414,16.0336483,15.7675413,15.5090747,15.2578374,15.013449,14.7755577,14.5438367,14.3179828,14.0977138,13.8827669],[29.0308999,28.7778412,28.38632,27.8914663,27.3282827,26.7264107,26.1083392,25.4898155,24.8811664,24.2887372,23.7161107,23.1650268,22.636035,22.1289391,21.6430943,21.1776015,20.7314329,20.3035116,19.8927613,19.4981365,19.1186391,18.7533278,18.4013215,18.0617997,17.7340009,17.4172198,17.1108039,16.8141499,16.5266998,16.2479378,15.9773862,15.7146027,15.4591773,15.2107294,14.9689056,14.7333771,14.5038376,14.2800018,14.0616034,13.8483934],[27.8914663,27.6955108,27.3873713,26.9897,26.5266998,26.0205999,25.4898155,24.9485002,24.4069199,23.8721614,23.3488826,22.8399666,22.3470407,21.8708664,21.4116215,20.9691001,20.5428529,20.1322827,19.7367106,19.3554201,18.9876861,18.6327943,18.290053,17.9588002,17.6384077,17.3282827,17.027868,16.7366414,16.4541141,16.1798296,15.9133613,15.654311,15.4023068,15.1570016,14.9180707,14.6852108,14.458138,14.2365865,14.0203072,13.8090667],[26.8824614,26.7264107,26.4781748,26.1528826,25.7675413,25.3387413,24.8811664,24.4069199,23.9254498,23.4438142,22.9670862,22.4987747,22.0411998,21.5958022,21.1633856,20.7443009,20.3385827,19.9460497,19.5663772,19.1991491,18.8438949,18.5001154,18.1673016,17.8449462,17.5325529,17.2296411,16.9357497,16.6504388,16.3732907,16.1039098,15.8419227,15.5869771,15.3387413,15.0969029,14.8611681,14.6312605,14.4069199,14.1879015,13.9739748,13.7649228],[25.9773862,25.8502665,25.6463349,25.37602,25.0514998,24.6852108,24.2887372,23.8721614,23.4438142,23.0103,22.5766772,22.1467016,21.7230771,21.3076828,20.9017663,20.5060999,20.1211039,19.7469413,19.3835907,19.0308999,18.6886273,18.3564714,18.0340935,17.721133,17.4172198,17.1219827,16.8350546,16.5560773,16.2847037,16.0205999,15.7634461,15.5129368,15.2687814,15.0307035,14.7984411,14.5717457,14.350382,14.134127,13.9227698,13.7161107]]}</script>
@@ -178,7 +179,7 @@ print(measure(x, y))</code></pre></details>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. What’s the EVM when error energy is one hundredth of reference energy?</summary><p>The square root of 0.01 is 0.1. As a percentage that’s 10% EVM.</p></details>
 <details class="question"><summary>2. Does a constant phase rotation broaden the spectrum?</summary><p>No. A constant rotation leaves the length of every Fourier component alone, even when it causes a large error against an uncorrected reference.</p></details>
-<details class="question"><summary>3. A transmitter delivers 20 dBm with 45 dB ACLR. How much adjacent power reaches another receiver through 70 dB of coupling loss?</summary><p>The total adjacent power at the transmitter is 20 − 45 = −25 dBm. Subtract 70 dB of loss to get −95 dBm before any additional filtering.</p></details>
+<details class="question"><summary>3. A transmitter delivers 20 dBm with 45 dB ACLR. How much power in the adjacent channel reaches a receiver if the path between them loses 70 dB?</summary><p>The total adjacent power at the transmitter is 20 − 45 = −25 dBm. Subtract 70 dB of loss to get −95 dBm before any additional filtering.</p></details>
 <h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
 <p>Two recordings have the same EVM. Explain how you’d check for a phase-reference mismatch in one and extra energy spreading into neighboring frequencies, or spectral regrowth, in the other.</p>
 <p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
@@ -186,8 +187,8 @@ print(measure(x, y))</code></pre></details>
 <p><label class="check"><input type="checkbox">I can tell whether a poor EVM reading also implies leakage into another channel.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/15.21.00_60/ts_13810101v152100p.pdf">3GPP TS 38.101-1 · FR1 UE radio requirements</a> · <a href="https://www.analog.com/en/resources/technical-articles/why-millimeter-wave-requires-a-different-approach.html">Analog Devices · Power amplifier linearization</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 18 · 15–20 min</small></div><p><a href="day-19.html">Next chapter — OFDM and orthogonality</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-17.html" aria-label="Previous chapter, Clipping in complex samples" title="Clipping in complex samples"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Clipping in complex samples</span></a><a class="arrow next" rel="next" href="day-19.html" aria-label="Next chapter, OFDM and orthogonality" title="OFDM and orthogonality"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>OFDM and orthogonality</span></a></div>
+<small>Chapter 18 · 15–20 min</small></div><p><a href="day-19.html">Next chapter — Separating overlapping tones with OFDM</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-17.html" aria-label="Previous chapter, Clipping in complex samples" title="Clipping in complex samples"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Clipping in complex samples</span></a><a class="arrow next" rel="next" href="day-19.html" aria-label="Next chapter, Separating overlapping tones with OFDM" title="Separating overlapping tones with OFDM"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Separating overlapping tones with OFDM</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Two phones get twice the bandwidth. Why does only one lose 3 dB per resource block?">
-<title>Uplink power control - Wireless Engineering</title>
+<meta name="description" content="Two phones each get twice the bandwidth. Why does only one transmit more power?">
+<title>How a phone sets transmit power - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" ><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" ><b>22.</b> Reducing peaks in an OFDM signal</a>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" aria-current="page"><b>29.</b> Uplink power control</a>
+<a data-day="29" href="day-29.html" aria-current="page"><b>29.</b> How a phone sets transmit power</a>
 <div class="sections"><a href="#locate-the-knee"><b>29.1.</b> Where the phone runs out of power</a><a href="#compensate-path-loss"><b>29.2.</b> Full and partial path loss compensation</a><a href="#compare-numerologies"><b>29.3.</b> Different block counts, same bandwidth</a><a href="#at-the-engineering-review"><b>29.4.</b> Is the firmware ignoring power commands?</a><a href="#check-your-understanding"><b>29.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>29.6.</b> Explain it aloud</a></div>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,18 +97,19 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">Uplink power control</a></h1>
+<h1 id="title"><a href="#title">How a phone sets transmit power</a></h1>
 
-<article><p>An upload is in progress when the base station doubles the phone’s share of the spectrum. The phone turns up its transmit power by 3 dB. A moment later the base station doubles the allocation again, and this time the power hardly budges. Did the phone miss a command?</p>
-<p>You can often settle that question with one extra column in a trace. Alongside the power the phone actually sent, log the power it calculated it would need for the physical uplink shared channel (PUSCH). The two columns agree until the phone reaches its limit. After that, the gap between them tells you how much more power the phone would need.</p>
+<article><p>A phone is uploading a video. The base station gives it twice as much bandwidth and the phone turns up its transmit power by 3 dB. A moment later the base station doubles the bandwidth again. This time the power hardly budges. Did the phone miss a command?</p>
+<p>There are two decisions here. The base station decides when the phone may transmit and which frequencies it may use. It sends those instructions in an uplink <em>grant</em>. The phone then calculates how much power to use for the transmission. This is the power calculation for the <strong>physical uplink shared channel</strong> (PUSCH), the radio channel the phones in a cell share for uploads.</p>
+<p>Imagine logging two numbers for every grant, the power the calculation calls for and the power the phone actually sends. In our example the two columns agree until the phone hits its limit. After that, the gap between them tells us how much more power the phone would need.</p>
 <h3 id="following-one-phone-through-four-grants"><a href="#following-one-phone-through-four-grants">Following one phone through four grants</a></h3>
-<p>Give the phone five resource blocks (RBs) for its first transmission, then ten, twenty and forty. Each allocation is called a <em>grant</em>. Keep the phone in one place and the channel unchanged throughout. Suppose the power calculation calls for 13 dBm per RB and the phone can supply at most 23 dBm in total.</p>
-<figure class="plate" id="fig-cap"><svg role="img" aria-label="For five, ten, twenty and forty resource blocks requested power rises by 3 dB per step. Actual total levels off at 23 dBm and per-block power then falls." viewBox="0 0 400 255" stroke-linejoin="round" stroke-linecap="round"><text x="18" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Power (dBm)</text><text x="37" y="196" fill="var(--quiet)" text-anchor="end" font-size="14">7</text><polyline points="47,191 377,191" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="178" fill="var(--quiet)" text-anchor="end" font-size="14">10</text><polyline points="47,173 377,173" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="160" fill="var(--quiet)" text-anchor="end" font-size="14">13</text><polyline points="47,155 377,155" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="136" fill="var(--quiet)" text-anchor="end" font-size="14">17</text><polyline points="47,131 377,131" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="118" fill="var(--quiet)" text-anchor="end" font-size="14">20</text><polyline points="47,113 377,113" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="100" fill="var(--quiet)" text-anchor="end" font-size="14">23</text><polyline points="47,95 377,95" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="82" fill="var(--quiet)" text-anchor="end" font-size="14">26</text><polyline points="47,77 377,77" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="64" fill="var(--quiet)" text-anchor="end" font-size="14">29</text><polyline points="47,59 377,59" fill="none" stroke="var(--table)" stroke-width="0.8"/><polyline points="73,113 167,95 261,77 355,59" fill="none" stroke="var(--quiet)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="73" cy="113" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="167" cy="95" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="261" cy="77" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="355" cy="59" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><polyline points="73,113 167,95 261,95 355,95" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="73" cy="113" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="167" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="261" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="355" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="73,155 167,155 261,173 355,191" fill="none" stroke="var(--ochre)" stroke-width="2"/><circle cx="73" cy="155" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="167" cy="155" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="261" cy="173" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="355" cy="191" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="73" y="220" fill="currentColor" text-anchor="middle" font-size="14">5</text><text x="167" y="220" fill="currentColor" text-anchor="middle" font-size="14">10</text><text x="261" y="220" fill="currentColor" text-anchor="middle" font-size="14">20</text><text x="355" y="220" fill="currentColor" text-anchor="middle" font-size="14">40</text><text x="233" y="49" fill="var(--quiet)" text-anchor="middle" font-size="14">Request</text><text x="303" y="112" fill="var(--links)" text-anchor="middle" font-size="14">Total sent</text><text x="189" y="191" fill="var(--ochre)" text-anchor="middle" font-size="14">Per RB</text><text x="200" y="244" fill="var(--quiet)" text-anchor="middle" font-size="14">Grant width (RBs)</text></svg><figcaption><a href="#fig-cap">Figure 29.1</a> &ensp;Where the total power levels off, the dashed line continues upward with the request. Follow the lower curve to see how much power each block gets.</figcaption></figure>
+<p>The base station hands out frequencies in groups of twelve adjacent tones called <a href="day-21.html">resource blocks</a> (RBs). Give the phone five blocks for its first transmission, then ten, twenty and forty. Keep the phone in one place and the channel unchanged throughout. Suppose the power calculation calls for 13 dBm per RB and the phone can supply at most 23 dBm in total.</p>
+<figure class="plate" id="fig-cap"><svg role="img" aria-label="For five, ten, twenty and forty resource blocks requested power rises by 3 dB per step. Actual total levels off at 23 dBm and per-block power then falls." viewBox="0 0 400 255" stroke-linejoin="round" stroke-linecap="round"><text x="18" y="21" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Power (dBm)</text><text x="37" y="196" fill="var(--quiet)" text-anchor="end" font-size="14">7</text><polyline points="47,191 377,191" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="178" fill="var(--quiet)" text-anchor="end" font-size="14">10</text><polyline points="47,173 377,173" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="160" fill="var(--quiet)" text-anchor="end" font-size="14">13</text><polyline points="47,155 377,155" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="136" fill="var(--quiet)" text-anchor="end" font-size="14">17</text><polyline points="47,131 377,131" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="118" fill="var(--quiet)" text-anchor="end" font-size="14">20</text><polyline points="47,113 377,113" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="100" fill="var(--quiet)" text-anchor="end" font-size="14">23</text><polyline points="47,95 377,95" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="82" fill="var(--quiet)" text-anchor="end" font-size="14">26</text><polyline points="47,77 377,77" fill="none" stroke="var(--table)" stroke-width="0.8"/><text x="37" y="64" fill="var(--quiet)" text-anchor="end" font-size="14">29</text><polyline points="47,59 377,59" fill="none" stroke="var(--table)" stroke-width="0.8"/><polyline points="73,113 167,95 261,77 355,59" fill="none" stroke="var(--quiet)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="73" cy="113" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="167" cy="95" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="261" cy="77" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><circle cx="355" cy="59" r="3" stroke="var(--quiet)" stroke-width="1.5" fill="var(--quiet)"/><polyline points="73,113 167,95 261,95 355,95" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="73" cy="113" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="167" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="261" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><circle cx="355" cy="95" r="3" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="73,155 167,155 261,173 355,191" fill="none" stroke="var(--ochre)" stroke-width="2"/><circle cx="73" cy="155" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="167" cy="155" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="261" cy="173" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><circle cx="355" cy="191" r="3" stroke="var(--ochre)" stroke-width="1.5" fill="var(--ochre)"/><text x="73" y="220" fill="currentColor" text-anchor="middle" font-size="14">5</text><text x="167" y="220" fill="currentColor" text-anchor="middle" font-size="14">10</text><text x="261" y="220" fill="currentColor" text-anchor="middle" font-size="14">20</text><text x="355" y="220" fill="currentColor" text-anchor="middle" font-size="14">40</text><text x="233" y="49" fill="var(--quiet)" text-anchor="middle" font-size="14">Request</text><text x="303" y="112" fill="var(--links)" text-anchor="middle" font-size="14">Total sent</text><text x="189" y="191" fill="var(--ochre)" text-anchor="middle" font-size="14">Per RB</text><text x="200" y="244" fill="var(--quiet)" text-anchor="middle" font-size="14">Grant width (RBs)</text></svg><figcaption><a href="#fig-cap">Figure 29.1</a> &ensp;The dashed line shows how much power the phone would need to keep every block at 13 dBm. Where the total power levels off, follow the lower curve to see what happens to the power in each block.</figcaption></figure>
 <p>It’s easier to see where the power goes in milliwatts. At roughly 20 mW per block, five blocks need 100 mW and ten need 200 mW. A receiver watching just the first block would barely notice that anything had changed.</p>
 <p>Twenty blocks would take 400 mW. The phone has only 200 mW to go around, so each block gets 10 mW. By the fourth grant each gets just 5 mW. With every doubling past ten blocks, the 3 dB you expected to see added to the total turns up as a 3 dB loss on each block.</p>
 <p>That gives you a way to check the story from both ends of the link. Where the phone’s total power levels off, the power the base station receives per block should start to fall. Look for those bends at the <strong>same width</strong>. If the phone keeps raising its total power while the receiver loses power per block, check where the new blocks landed in frequency. Some may be in a <a href="day-23.html#move-across-the-band">channel notch</a>.</p>
 <h2 id="locate-the-knee"><a href="#locate-the-knee">Where the phone runs out of power</a></h2>
-<p>What determines where the curve bends? In 5G New Radio (NR), the phone starts from a baseline, accounts for the way the data is encoded and makes up a fraction of the loss along the path. The base station can fine-tune the result with commands based on earlier measurements. That feedback closes the power-control loop.</p>
+<p>Where does that 13 dBm target come from? In 5G New Radio (NR), the phone starts from a baseline set by the network, accounts for the way the data is encoded and makes up a fraction of the loss along the path. After listening to earlier transmissions, the base station can send small adjustments called <em>transmit power control</em> (TPC) commands. That feedback closes the power-control loop. Even without a new TPC command, changing the width of the grant can change how much power the phone needs.</p>
 <p>For now, fix the tone spacing at 15 kHz and collect all those terms in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, the request for one RB. To give each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> blocks the same power takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> times as many milliwatts, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mi>M</mi></mrow><annotation encoding="application/x-tex">b+10\log_{10}M</annotation></semantics></math> dBm in total. The phone caps that total at 23 dBm and divides the available power equally among the blocks.</p>
 <p>With the target at 13 dBm, you know where to expect the bend. Which way will it move if you lower the target by 3 dB?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Actual per RB (dBm)">
@@ -131,7 +132,7 @@ x, y = 20, 13
 print(measure(x, y))</code></pre></details>
 <p>At 13 dBm per block the phone can supply ten blocks in full. At twenty, each gets about 10 dBm. Lowering the target to 10 dBm lets the phone reach almost twenty blocks before the curve turns down. Raising the maximum by 3 dB would also roughly double the width it could support at the original target.</p>
 <h2 id="compensate-path-loss"><a href="#compensate-path-loss">Full and partial path loss compensation</a></h2>
-<p>Now keep the grant fixed and let the phone move away. At 100 dB of path loss it requests 10 dBm, so the base station receives −90 dBm. We’ll assume both antennas have unity gain and the phone can estimate the loss by listening to the base station.</p>
+<p>Now keep the grant fixed and let the phone move away. At 100 dB of path loss the phone calculates that it needs 10 dBm, so the base station receives −90 dBm. We’ll give both antennas 0 dB of gain. To estimate the loss, the phone compares the known power of a reference signal sent by the base station with the power it receives.</p>
 <p>The compensation factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> sets how much of any extra loss the phone tries to make up. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\alpha=0.8</annotation></semantics></math>, another 10 dB of loss raises the request by 8 dB. The receiver ends up 2 dB worse off. If you let the phone compensate for the whole loss, how long can it hold the received power at −90 dBm?</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Received total (dBm)">
 <h3>Experiment 2. Received total (dBm)</h3>
@@ -153,7 +154,7 @@ print(measure(x, y))</code></pre></details>
 <p>With full compensation the phone reaches 23 dBm at 113 dB of path loss. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\alpha=0.8</annotation></semantics></math> it takes 116.25 dB of loss to get there. Until the phone hits its limit, each extra decibel of loss costs the receiver <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math> dB. After that it costs the full decibel. One reason to settle for partial compensation is that the phone can cause less interference in neighboring cells.</p>
 <h2 id="compare-numerologies"><a href="#compare-numerologies">Different block counts, same bandwidth</a></h2>
 <p>A trace shows the grant shrinking from ten RBs to five, yet the power request stays the same. Before looking for another limit, check the tone spacing.</p>
-<p>The numerology index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> sets that spacing. Each step doubles the width of a block, which is why the NR bandwidth calculation includes a factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>μ</mi></msup><annotation encoding="application/x-tex">2^\mu</annotation></semantics></math>. Ten blocks at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu=0</annotation></semantics></math> use twelve tones each at 15 kHz, for a total of 1.8 MHz. Five blocks at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu=1</annotation></semantics></math> use 30 kHz spacing and occupy exactly the same 1.8 MHz. Counting blocks alone would put you off by 3 dB.</p>
+<p>In NR a setting called the <a href="day-21.html">numerology index</a>, written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>, sets the tone spacing to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>×</mo><msup><mn>2</mn><mi>μ</mi></msup></mrow><annotation encoding="application/x-tex">15\times2^\mu</annotation></semantics></math> kHz. Each step doubles the width of a block. Ten blocks at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu=0</annotation></semantics></math> use twelve tones each at 15 kHz, for a total of 1.8 MHz. Five blocks at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu=1</annotation></semantics></math> use 30 kHz spacing and occupy exactly the same 1.8 MHz. Counting blocks alone would put you off by 3 dB.</p>
 <p>At a fixed reference power density you can compare <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><msup><mn>2</mn><mi>μ</mi></msup></mrow><annotation encoding="application/x-tex">M2^\mu</annotation></semantics></math> across grants. Let the baseline, corrections and path loss contribute 10 dBm before the bandwidth term. What total should each of those two grants request before the phone applies its limit?</p>
 <div class="lab" id="lab-3"><section class="sweep tabular-nums" aria-label="Requested total (dBm)">
 <h3>Experiment 3. Requested total (dBm)</h3>
@@ -175,7 +176,7 @@ print(measure(x, y))</code></pre></details>
 <p>Both requests come to 20 dBm. In a modem the parameter sets and reference signals can change between grants, and the phone may be transmitting on another channel at the same time.</p>
 <p>If you’re checking an implementation, <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf">TS 38.213, section 7.1</a> spells out the PUSCH procedure. Our one-block target combines several quantities that a modem can select separately, so matching this curve checks only the bandwidth term. LTE has its own procedure.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Is the firmware ignoring power commands?</a></h2>
-<p>Find the first transmit power control (TPC) command that seems to have gone missing. Line it up with the grant where it takes effect. Does the feedback correction rise? Does the requested power rise with it?</p>
+<p>Find the first command to increase power that seems to have gone missing. Line it up with the grant where it takes effect. Did the phone add the correction to its calculation? Did the requested power rise with it?</p>
 <p>If both go up while the output holds steady at the applicable maximum, the phone may be following every command. Without the extra column we put in the trace at the start, a missed update would look much the same.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. A grant needs 17 dBm. What happens if you double its width at the same power density?</summary><p>Twice the power adds about 3 dB, taking the request to 20 dBm. A 23 dBm limit leaves plenty of room to keep the power per RB steady.</p></details>
@@ -188,8 +189,8 @@ print(measure(x, y))</code></pre></details>
 <p><label class="check"><input type="checkbox">I can identify the grant width where a phone runs out of transmit power.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/18.03.00_60/ts_138213v180300p.pdf">3GPP TS 38.213 · NR control procedures</a> · <a href="https://www.etsi.org/deliver/etsi_ts/136200_136299/136213/12.13.00_60/ts_136213v121300p.pdf">3GPP TS 36.213 · LTE physical layer procedures</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 29 · 15–20 min</small></div><p><a href="day-30.html">Next chapter — Power headroom reports</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-28.html" aria-label="Previous chapter, MIMO and spatial layers" title="MIMO and spatial layers"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>MIMO and spatial layers</span></a><a class="arrow next" rel="next" href="day-30.html" aria-label="Next chapter, Power headroom reports" title="Power headroom reports"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Power headroom reports</span></a></div>
+<small>Chapter 29 · 15–20 min</small></div><p><a href="day-30.html">Next chapter — Reporting spare transmit power</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-28.html" aria-label="Previous chapter, Parallel data streams with MIMO" title="Parallel data streams with MIMO"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>Parallel data streams with MIMO</span></a><a class="arrow next" rel="next" href="day-30.html" aria-label="Next chapter, Reporting spare transmit power" title="Reporting spare transmit power"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Reporting spare transmit power</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>

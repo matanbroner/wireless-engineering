@@ -7,7 +7,7 @@
 <label class="form-label">Altitude · <output>550 km</output><input class="form-range" type="range" min="300" max="1200" step="25" value="550"></label>
 <label class="form-label">Elevation · <output>90°</output><input class="form-range" type="range" min="0" max="90" value="90"></label>
 <div class="viz-row"><button class="btn" type="button">90°</button><button class="btn" type="button">30°</button><button class="btn" type="button">10°</button><button class="btn" type="button">Reset</button></div>
-<svg class="geo" role="img" aria-label="Earth surface, orbit and the direct path from the UE to the satellite"></svg>
+<svg class="geo" role="img" aria-label="Earth surface, orbit and the direct path from the phone to the satellite"></svg>
 <div aria-live="polite"><h3 class="result"></h3><div class="more"></div></div>
 </section>
 <script>
@@ -21,7 +21,7 @@ r.querySelector('.more').textContent=(D/299.792458).toFixed(2)+' ms one way · +
 const w=Math.round(s.getBoundingClientRect().width)||320,scale=Math.min((w-66)/Math.sqrt(H*(2*R+H)),104/H),ox=32,oy=134,px=ox+scale*D*Math.cos(A),py=oy-scale*D*Math.sin(A)
 s.setAttribute('viewBox','0 0 '+w+' 184')
 const arc=radius=>{let path='';for(let i=0;i<=w;i+=2){const v=oy+scale*R-Math.sqrt(Math.max(0,(radius*scale)**2-(i-ox)**2));path+=(i?'L':'M')+i+' '+v.toFixed(2)}return path}
-s.innerHTML='<path fill="var(--muted)" stroke="var(--border)" d="'+arc(R)+' L'+w+' 185 L0 185 Z"/><path fill="none" stroke="var(--muted-foreground)" stroke-dasharray="5 4" d="'+arc(R+H)+'"/><path fill="none" stroke="var(--border)" d="M0 134 H'+w+'"/><line x1="32" y1="134" x2="'+px+'" y2="'+py+'" stroke="var(--viz-series-1)" stroke-width="3"/><circle cx="32" cy="134" r="5" fill="var(--foreground)"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--viz-series-1)"/><text x="32" y="155" text-anchor="middle">UE</text><text x="'+px+'" y="'+(py-12)+'" text-anchor="middle">Satellite</text><text x="'+(w-10)+'" y="177" text-anchor="end">Dashed orbit</text>'
+s.innerHTML='<path fill="var(--muted)" stroke="var(--border)" d="'+arc(R)+' L'+w+' 185 L0 185 Z"/><path fill="none" stroke="var(--muted-foreground)" stroke-dasharray="5 4" d="'+arc(R+H)+'"/><path fill="none" stroke="var(--border)" d="M0 134 H'+w+'"/><line x1="32" y1="134" x2="'+px+'" y2="'+py+'" stroke="var(--viz-series-1)" stroke-width="3"/><circle cx="32" cy="134" r="5" fill="var(--foreground)"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--viz-series-1)"/><text x="32" y="155" text-anchor="middle">Phone</text><text x="'+px+'" y="'+(py-12)+'" text-anchor="middle">Satellite</text><text x="'+(w-10)+'" y="177" text-anchor="end">Dashed orbit</text>'
 }
 h.oninput=e.oninput=draw
 r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===3)h.value=550;e.value=[90,30,10,90][i];draw()})

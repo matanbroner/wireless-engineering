@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Why might an uplink choose transform precoding near the power ceiling?">
-<title>PAPR and DFT-spread OFDM - Wireless Engineering</title>
+<meta name="description" content="Can a different way of sending the same bits keep an amplifier from clipping?">
+<title>Reducing peaks in an OFDM signal - Wireless Engineering</title>
 <script>
 try {
   const pref = localStorage.getItem('rf-mode') || 'light'
@@ -23,57 +23,57 @@ try {
 <a href="labs.html" >Lab index</a>
 <a href="figures.html" >List of figures</a>
 <a href="reference.html" >Field reference</a>
-<h2>I. RF fundamentals</h2>
-<a data-day="1" href="day-01.html" ><b>1.</b> Thinking in dB and dBm</a>
-<a data-day="2" href="day-02.html" ><b>2.</b> Power spectral density</a>
-<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and EIRP</a>
+<h2>I. Radio fundamentals</h2>
+<a data-day="1" href="day-01.html" ><b>1.</b> Measuring power in dB and dBm</a>
+<a data-day="2" href="day-02.html" ><b>2.</b> Power per unit of bandwidth</a>
+<a data-day="3" href="day-03.html" ><b>3.</b> Antenna gain and direction</a>
 <a data-day="4" href="day-04.html" ><b>4.</b> Path loss and link budgets</a>
 <h2>II. The receiver</h2>
 <a data-day="5" href="day-05.html" ><b>5.</b> Thermal noise and noise figure</a>
-<a data-day="6" href="day-06.html" ><b>6.</b> SNR, SINR and interference</a>
-<a data-day="7" href="day-07.html" ><b>7.</b> Sensitivity and receiver measurements</a>
+<a data-day="6" href="day-06.html" ><b>6.</b> Signal, noise and interference</a>
+<a data-day="7" href="day-07.html" ><b>7.</b> What a receiver can detect</a>
 <h2>III. Signal processing</h2>
 <a data-day="8" href="day-08.html" ><b>8.</b> Sampling and aliasing</a>
-<a data-day="9" href="day-09.html" ><b>9.</b> Complex baseband and I/Q</a>
+<a data-day="9" href="day-09.html" ><b>9.</b> I/Q samples and complex numbers</a>
 <a data-day="10" href="day-10.html" ><b>10.</b> Filtering and convolution</a>
-<a data-day="11" href="day-11.html" ><b>11.</b> Fourier analysis for trace readers</a>
+<a data-day="11" href="day-11.html" ><b>11.</b> Finding frequencies with Fourier analysis</a>
 <h2>IV. Digital communication</h2>
-<a data-day="12" href="day-12.html" ><b>12.</b> Modulation and constellations</a>
+<a data-day="12" href="day-12.html" ><b>12.</b> How modulation carries bits</a>
 <a data-day="13" href="day-13.html" ><b>13.</b> Decisions and soft information</a>
-<a data-day="14" href="day-14.html" ><b>14.</b> Coding, redundancy and rate matching</a>
+<a data-day="14" href="day-14.html" ><b>14.</b> Error correction and code rate</a>
 <a data-day="15" href="day-15.html" ><b>15.</b> Capacity and energy per bit</a>
-<h2>V. RF hardware</h2>
+<h2>V. Radio hardware</h2>
 <a data-day="16" href="day-16.html" ><b>16.</b> The power amplifier</a>
 <a data-day="17" href="day-17.html" ><b>17.</b> Clipping in complex samples</a>
-<a data-day="18" href="day-18.html" ><b>18.</b> EVM and adjacent leakage</a>
-<h2>VI. OFDM</h2>
-<a data-day="19" href="day-19.html" ><b>19.</b> OFDM and orthogonality</a>
-<a data-day="20" href="day-20.html" ><b>20.</b> Cyclic prefixes and FFT timing</a>
-<a data-day="21" href="day-21.html" ><b>21.</b> NR numerology and resource accounting</a>
-<a data-day="22" href="day-22.html" aria-current="page"><b>22.</b> PAPR and DFT-spread OFDM</a>
+<a data-day="18" href="day-18.html" ><b>18.</b> Distortion and channel leakage</a>
+<h2>VI. Many tones at once</h2>
+<a data-day="19" href="day-19.html" ><b>19.</b> Separating overlapping tones with OFDM</a>
+<a data-day="20" href="day-20.html" ><b>20.</b> Guarding against echoes</a>
+<a data-day="21" href="day-21.html" ><b>21.</b> How 5G divides time and frequency</a>
+<a data-day="22" href="day-22.html" aria-current="page"><b>22.</b> Reducing peaks in an OFDM signal</a>
 <div class="sections"><a href="#align-the-tones"><b>22.1.</b> When all the tones line up</a><a href="#cancel-a-transform-pair"><b>22.2.</b> A peak that changes places</a><a href="#translate-backoff-into-coverage"><b>22.3.</b> How much farther can the phone reach?</a><a href="#at-the-engineering-review"><b>22.4.</b> Can we see the benefit in a headroom report?</a><a href="#check-your-understanding"><b>22.5.</b> Check your understanding</a><a href="#explain-it-aloud"><b>22.6.</b> Explain it aloud</a></div>
 <h2>VII. The wireless channel</h2>
-<a data-day="23" href="day-23.html" ><b>23.</b> Multipath and fading</a>
-<a data-day="24" href="day-24.html" ><b>24.</b> Motion and channel aging</a>
+<a data-day="23" href="day-23.html" ><b>23.</b> Reflections and fading</a>
+<a data-day="24" href="day-24.html" ><b>24.</b> Doppler shift and motion</a>
 <a data-day="25" href="day-25.html" ><b>25.</b> Pilots and equalization</a>
 <h2>VIII. Antenna arrays</h2>
-<a data-day="26" href="day-26.html" ><b>26.</b> Receive diversity</a>
+<a data-day="26" href="day-26.html" ><b>26.</b> Receiving with several antennas</a>
 <a data-day="27" href="day-27.html" ><b>27.</b> Steering and beam errors</a>
-<a data-day="28" href="day-28.html" ><b>28.</b> MIMO and spatial layers</a>
+<a data-day="28" href="day-28.html" ><b>28.</b> Parallel data streams with MIMO</a>
 <h2>IX. LTE and 5G</h2>
-<a data-day="29" href="day-29.html" ><b>29.</b> Uplink power control</a>
-<a data-day="30" href="day-30.html" ><b>30.</b> Power headroom reports</a>
-<a data-day="31" href="day-31.html" ><b>31.</b> CQI, MCS and link adaptation</a>
-<a data-day="32" href="day-32.html" ><b>32.</b> HARQ and soft combining</a>
+<a data-day="29" href="day-29.html" ><b>29.</b> How a phone sets transmit power</a>
+<a data-day="30" href="day-30.html" ><b>30.</b> Reporting spare transmit power</a>
+<a data-day="31" href="day-31.html" ><b>31.</b> Choosing a data rate</a>
+<a data-day="32" href="day-32.html" ><b>32.</b> Combining retries with HARQ</a>
 <a data-day="33" href="day-33.html" ><b>33.</b> Scheduling, fairness and queues</a>
 <h2>X. Satellite communications</h2>
 <a data-day="34" href="day-34.html" ><b>34.</b> Following a low Earth orbit pass</a>
 <a data-day="35" href="day-35.html" ><b>35.</b> Timing advance and long delays</a>
-<a data-day="36" href="day-36.html" ><b>36.</b> NTN frequency compensation</a>
+<a data-day="36" href="day-36.html" ><b>36.</b> Correcting frequency shifts from orbit</a>
 <h2>XI. Practical engineering</h2>
-<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rising noise floor</a>
-<a data-day="38" href="day-38.html" ><b>38.</b> Case study — clean RSSI, bad symbols</a>
-<a data-day="39" href="day-39.html" ><b>39.</b> Case study — more grants, less efficiency</a>
+<a data-day="37" href="day-37.html" ><b>37.</b> Case study — a rise in measured noise</a>
+<a data-day="38" href="day-38.html" ><b>38.</b> Case study — a strong but distorted signal</a>
+<a data-day="39" href="day-39.html" ><b>39.</b> Case study — two phones sharing a channel</a>
 <a data-day="40" href="day-40.html" ><b>40.</b> Capstone — simulate a power-limited uplink</a></nav>
 <p class="progress"><span id="done"></span> completed on this device</p>
 </aside>
@@ -97,12 +97,12 @@ try {
 <button id="clear" aria-label="Close search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
 <div id="results"></div>
 </div>
-<h1 id="title"><a href="#title">PAPR and DFT-spread OFDM</a></h1>
+<h1 id="title"><a href="#title">Reducing peaks in an OFDM signal</a></h1>
 
 <article><p>An amplifier that can handle a one-watt peak might have to run at an average of just 62.5 milliwatts to get sixteen tones through cleanly. That’s a lot of power to give up for a peak that may rarely occur. How much of that power could the phone put back into the upload if it sent the same bits a different way?</p>
 <p>We’ll measure the size of a peak relative to the rest of the waveform by dividing the largest instantaneous power by the mean power over the same interval. The result is the <strong>peak-to-average power ratio</strong> (PAPR). Two uploads with the same mean power can have very different PAPRs. What we measure depends on which tones we use, what data they carry, how we filter the signal and how often we sample it.</p>
 <h2 id="align-the-tones"><a href="#align-the-tones">When all the tones line up</a></h2>
-<p>For the one-watt example, give each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> tones an amplitude of one and arrange for all their peaks to coincide. At that instant the arrows line up and their lengths add to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. Squaring that length gives the peak power. Over a full useful OFDM interval, the tones are orthogonal, so their individual powers add to just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> on average.</p>
+<p>For the one-watt example, give each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> tones an amplitude of one and arrange for all their peaks to coincide. At that instant the arrows line up and their lengths add to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. Squaring that length gives a peak power of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>K</mi><mn>2</mn></msup><annotation encoding="application/x-tex">K^2</annotation></semantics></math> in our chosen units. Over a <a href="day-19.html#audit-transform-scaling">full OFDM measurement interval</a>, the tones are orthogonal, so their individual powers add to just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> on average. Divide the peak by the average and the ratio is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. That ratio stays the same when we scale the waveform to fit a one-watt amplifier.</p>
 <p>We’ll set the average power low enough to leave room for that worst case. Start with sixteen tones and a peak limit of 30 dBm, or one watt. If you double the number of tones, which doubles at the instant of alignment, the amplitude or the power? How much room does that leave for the average?</p>
 <div class="lab" id="lab-1"><section class="sweep tabular-nums" aria-label="Safe average (dBm)">
 <h3>Experiment 1. Safe average (dBm)</h3>
@@ -123,10 +123,10 @@ x, y = 16, 30
 print(measure(x, y))</code></pre></details>
 <p>Sixteen aligned tones put the peak at sixteen times the mean, leaving 62.5 mW, or about 18 dBm, for the average. Doubling the count doubles the peak amplitude and quadruples the peak power, while the mean power only doubles. To stay under the same limit you’d have to halve the allowable average again. In practice you’d want to know how often real data produces peaks that large before deciding how much to reduce the amplifier drive. That reduction is called backoff.</p>
 <h2 id="cancel-a-transform-pair"><a href="#cancel-a-transform-pair">A peak that changes places</a></h2>
-<p>What if only twelve of our sixteen tones line up? We’ll use binary phase-shift keying (BPSK) with twelve +1s followed by four −1s. If we put one value in each of sixteen frequency bins, the inverse fast Fourier transform (IFFT) gives the time samples in the top panel.</p>
+<p>What if only twelve of our sixteen tones line up? Let each tone carry one bit by pointing its arrow either right (+1) or left (−1) at the start of the symbol. This is <em>binary phase-shift keying</em> (BPSK). Put twelve +1s followed by four −1s into sixteen frequency bins. The inverse fast Fourier transform (IFFT) gives the time samples in the top panel.</p>
 <figure class="plate" id="fig-peaks"><svg role="img" aria-label="Normalized powers from a twelve-positive, four-negative BPSK sequence. Direct mapping gives peaks above the mean. Full spreading restores constant sampled power." viewBox="0 0 400 272" stroke-linejoin="round" stroke-linecap="round"><text x="14" y="22" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Direct mapping</text><polyline points="31,111 372,111" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="45,111 45,55" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="45" cy="55" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="66,111 66,65.02" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="66" cy="65.02" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="87,111 87,87.1" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="87" cy="87.1" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="108,111 108,105.33" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="108" cy="105.33" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="129,111 129,111" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="129" cy="111" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="150,111 150,108.47" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="150" cy="108.47" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="171,111 171,106.9" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="171" cy="106.9" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="192,111 192,109.18" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="192" cy="109.18" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="213,111 213,111" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="213" cy="111" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="234,111 234,109.18" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="234" cy="109.18" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="255,111 255,106.9" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="255" cy="106.9" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="276,111 276,108.47" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="276" cy="108.47" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="297,111 297,111" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="297" cy="111" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="318,111 318,105.33" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="318" cy="105.33" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="339,111 339,87.1" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="339" cy="87.1" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="360,111 360,65.02" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="360" cy="65.02" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="32,97 374,97" fill="none" stroke="var(--ochre)" stroke-width="1.3" stroke-dasharray="5 4"/><text x="371" y="54" fill="var(--ochre)" text-anchor="end" font-size="14">Peak / mean = 4.0×</text><text x="18" y="102" fill="var(--quiet)" text-anchor="middle" font-size="14">1</text><text x="14" y="143" fill="currentColor" text-anchor="start" font-size="14" font-weight="bold">Transform precoding</text><polyline points="31,232 372,232" fill="none" stroke="var(--quiet)" stroke-width="1.2"/><polyline points="45,232 45,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="45" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="66,232 66,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="66" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="87,232 87,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="87" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="108,232 108,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="108" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="129,232 129,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="129" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="150,232 150,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="150" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="171,232 171,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="171" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="192,232 192,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="192" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="213,232 213,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="213" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="234,232 234,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="234" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="255,232 255,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="255" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="276,232 276,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="276" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="297,232 297,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="297" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="318,232 318,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="318" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="339,232 339,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="339" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="360,232 360,218" fill="none" stroke="var(--links)" stroke-width="2"/><circle cx="360" cy="218" r="2.8" stroke="var(--links)" stroke-width="1.5" fill="var(--links)"/><polyline points="32,218 374,218" fill="none" stroke="var(--ochre)" stroke-width="1.3" stroke-dasharray="5 4"/><text x="371" y="175" fill="var(--ochre)" text-anchor="end" font-size="14">Peak / mean = 1×</text><text x="18" y="223" fill="var(--quiet)" text-anchor="middle" font-size="14">1</text><text x="200" y="261" fill="var(--quiet)" text-anchor="middle" font-size="14">Sixteen consecutive time samples</text></svg><figcaption><a href="#fig-peaks">Figure 22.1</a> &ensp;Each stem shows one sample’s power divided by the mean for that block. The dashed line marks the mean. Both panels use the same scale and carry the same twelve +1s and four −1s.</figcaption></figure>
-<p>You can work out the first stem in your head. At sample zero every weight in the inverse transform is one, so twelve positives and four negatives add up to eight. Before normalization that gives a power of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">8^2=64</annotation></semantics></math>. Over the sixteen samples the cross terms between tones cancel, leaving a mean power of sixteen. The first sample alone asks the amplifier for four times the average, or 6.02 dB of headroom.</p>
-<p>For the bottom panel we’ve inserted a discrete Fourier transform (DFT) immediately before the inverse transform. Each input symbol now contributes to many bins. This is <em>transform precoding</em>, also called DFT spreading.</p>
+<p>At sample zero none of the arrows has started turning yet, so twelve positives and four negatives add up to eight. Before normalization that gives a power of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">8^2=64</annotation></semantics></math>. Over the sixteen samples the cross terms between tones cancel, leaving a mean power of sixteen. The first sample alone asks the amplifier for four times the average, or 6.02 dB of room above the mean.</p>
+<p>In the bottom panel, we treat the same sixteen numbers as a sequence in time. We run a discrete Fourier transform (DFT) on that sequence and put the results into the frequency bins. Each input symbol now contributes to many bins. This is <em>transform precoding</em>, also called DFT spreading.</p>
 <p>We seem to have gone to some trouble to do a transform and immediately undo it. In this particular example that’s exactly what happens. The transforms have the same size and we use all sixteen bins, so the IFFT reconstructs the original sequence up to a common scale factor. The signs still change, but every sample has the same magnitude because both +1 and −1 have length one.</p>
 <p>Now make the first eight values positive and the last eight negative. That ought to get rid of the peak at sample zero. Will it lower the largest peak anywhere in the block? Compare the two modes and see which one keeps a constant envelope at the sampled instants.</p>
 <div class="lab" id="lab-2"><section class="sweep tabular-nums" aria-label="Sampled PAPR (dB)">
@@ -175,11 +175,12 @@ x, y = 3, 3
 print(measure(x, y))</code></pre></details>
 <p>At an exponent of three the radius grows by a factor of about 1.26. For a circular footprint that’s roughly 26% more range and 59% more area. Both estimates assume the amplifier was limiting the link and the phone may use the extra power. Interference, obstructions and changing geometry can all alter the range you measure.</p>
 <h2 id="at-the-engineering-review"><a href="#at-the-engineering-review">Can we see the benefit in a headroom report?</a></h2>
-<p>A power headroom report (PHR) gives the medium access control (MAC) scheduler an estimate of spare power under particular conditions. To isolate the effect of the waveform, I’d try each supported waveform with the same allocation, modulation, power limit and temperature. I’d measure output power and error vector magnitude (EVM), then see whether the fraction of blocks that fail to decode, the block error rate (BLER), changes as well.</p>
+<p>There are two different gaps to keep track of here. The peak-to-average ratio tells us how far a waveform’s peaks rise above its mean. A <a href="day-30.html">power headroom report</a> tells the base station how much room the phone has between the power a transmission calls for and the applicable transmit power limit. The report alone can’t tell us what the peaks looked like.</p>
+<p>To isolate the effect of spreading, send the same data with spreading off and on. Keep the assigned tones, modulation, power limit and temperature fixed. In each run, find the highest average output that still meets the same <a href="day-18.html">error vector magnitude</a> limit. Then compare the fraction of blocks that fail to decode, the <em>block error rate</em>, at those two power settings.</p>
 <h2 id="check-your-understanding"><a href="#check-your-understanding">Check your understanding</a></h2>
 <details class="question"><summary>1. What’s the PAPR if the peak is 12 W and the mean is 3 W?</summary><p>Divide 12 by 3 to get a power ratio of four. In decibels that’s 6.02 dB.</p></details>
 <details class="question"><summary>2. Why sample faster than usual when measuring peaks?</summary><p>A crest can fall between two ordinary sample instants. Missing those crests makes large peaks look rarer and smaller than they are.</p></details>
-<details class="question"><summary>3. At fixed power per hertz, how much wider a grant could 2 dB of recovered power support?</summary><p>A power ratio of 10 raised to 0.2 is about 1.58. That would let you use 58% more bandwidth at the same density if the allocation and power limits allow it.</p></details>
+<details class="question"><summary>3. At fixed power per hertz, how much more bandwidth could a phone use if it gained 2 dB of transmit power?</summary><p>A power ratio of 10 raised to 0.2 is about 1.58. That would let the phone use 58% more bandwidth at the same density if the network makes it available.</p></details>
 <h2 id="explain-it-aloud"><a href="#explain-it-aloud">Explain it aloud</a></h2>
 <p>Use the sixteen BPSK symbols to explain how a choice made before the IFFT can let a phone transmit more average power through the same amplifier. Why would you still measure the output?</p>
 <p><label class="check"><input type="checkbox">I ran all three experiments and tested my predictions.</label></p>
@@ -187,8 +188,8 @@ print(measure(x, y))</code></pre></details>
 <p><label class="check"><input type="checkbox">I can relate the peaks in a waveform to the average power the amplifier can supply.</label></p>
 <p>Further reading — <a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.05.00_60/ts_138211v180500p.pdf">3GPP TS 38.211 · NR physical channels and modulation</a> · <a href="https://www.analog.com/en/resources/technical-articles/why-millimeter-wave-requires-a-different-approach.html">Analog Devices · Power amplifier linearization</a></p><div class="end">
 <label><input type="checkbox" class="complete"> Mark chapter complete</label>
-<small>Chapter 22 · 15–20 min</small></div><p><a href="day-23.html">Next chapter — Multipath and fading</a></p></article>
-<div class="arrows"><a class="arrow prev" rel="prev" href="day-21.html" aria-label="Previous chapter, NR numerology and resource accounting" title="NR numerology and resource accounting"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>NR numerology and resource accounting</span></a><a class="arrow next" rel="next" href="day-23.html" aria-label="Next chapter, Multipath and fading" title="Multipath and fading"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Multipath and fading</span></a></div>
+<small>Chapter 22 · 15–20 min</small></div><p><a href="day-23.html">Next chapter — Reflections and fading</a></p></article>
+<div class="arrows"><a class="arrow prev" rel="prev" href="day-21.html" aria-label="Previous chapter, How 5G divides time and frequency" title="How 5G divides time and frequency"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-8 8 8 8"/></svg><span>How 5G divides time and frequency</span></a><a class="arrow next" rel="next" href="day-23.html" aria-label="Next chapter, Reflections and fading" title="Reflections and fading"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><span>Reflections and fading</span></a></div>
 </main>
 </div>
 <script src="search.js"></script><script src="book.js"></script><script src="sweeps.js"></script>
