@@ -4,28 +4,28 @@
 
 ## Preface
 
-Consider a phone halfway through uploading a photograph. Its software has a queue of bytes waiting to go. At the other end of the radio link a base station has a queue of bytes it has accepted. In between, for a brief time, the photograph exists on the air as a changing electric field.
+Suppose you change a few lines of code in the scheduler, the part of a base station that decides which phone can transmit and on which frequencies. A phone uploading a photograph can now use four times as much spectrum. You run the test again. In the same stretch of time, the phone gets more of the picture through.
 
-@figure uplink The path of one upload. The receiver has to infer the transmitted bits from a wave that has lost power and picked up noise along the way.
+There’s just one awkward number in the results. The fraction of transmissions that fail on the first try has jumped from 5% to 35%. Would you ship the change?
 
-If you could pause the upload, what would you find at each point? At the phone you could count the bytes the scheduler has allowed it to send. At the antenna you could measure power. Inside the receiver you could inspect a sequence of signed numbers, two per sample. None of those observations alone would tell you whether the photograph arrived intact.
+It’s a surprisingly hard call to make from either end of the link. At the phone you can watch bytes leave a queue. At the base station you can count the ones that arrived intact. In between, for a fraction of a second, part of the photograph is traveling through the air as a changing electric field.
 
-One question connects them. Suppose the base station gives the phone four times as much spectrum. In the example we’ll study, the phone delivers more bytes, more of its transmissions fail on the first attempt, and each unit of spectrum carries less useful data. The explanation starts with how the phone divides its power. In [Chapter 39](day-39.html) we’ll return to the same upload and work out whether the change helps the other people using the cell.
+@figure uplink Follow a few bytes of the photograph from left to right. By the time the wave reaches the base station, it’s so faint that the receiver has to pick it out of the noise.
 
-If you’ve written software but never worked with a radio, start here. A **base station** coordinates the phones it serves. A transmission from a phone to the base station travels on the **uplink**. Traffic in the other direction uses the **downlink**. Both LTE and 5G New Radio (NR) have to solve the same problem. How can many devices share a limited range of frequencies?
+If you’re comfortable with the queues and a little less sure about the electric field, this book is for you. The trip our photograph makes, from phone to base station, is the **uplink**. The reply travels on the **downlink**. In LTE and 5G New Radio (NR), the base station has to decide how to share a limited range of frequencies among all those phones.
 
-You’ll use ratios and a little algebra. We’ll work through logarithms and complex numbers when we need them. If a label on a plot is unfamiliar, the [glossary](reference.html#glossary) gives you a quick way back into the discussion.
+We’ll start with the power available to one phone. Ratios and a little algebra will take us quite far. We’ll work out the logarithms and complex numbers as we need them. In [Chapter 8](day-08.html) a buffer full of numbers turns up in the receiver. How did a wave get into that buffer, and how do we get our bits back out? The answers take us through [modulation](day-12.html) and [OFDM](day-19.html) and eventually back to the [scheduler](day-33.html), where those few lines of code live.
 
-The first five chapters follow power from the transmitter to the receiver. When we get to [sampling](day-08.html), we change perspective and ask what the receiver can learn from a finite list of numbers. Those numbers lead to [modulation](day-12.html) and [OFDM](day-19.html), the connection between a block of bits and a waveform. The later chapters put the pieces back together in a [scheduler](day-33.html) and a [working simulation](day-40.html).
+There’s one person missing from the upload test. Someone else may have been waiting to use those same frequencies. In [Chapter 39](day-39.html) we’ll put a second phone in the cell and find out exactly how much traffic it takes to change our recommendation. In the [final chapter](day-40.html) you can run the scheduler yourself.
 
 ## How to use the book
 
-Set aside 15–20 minutes for a chapter. Before moving a slider, guess which way the result will go. Even a guess about the direction gives you something to check. If the plot surprises you, change just one input and see where your prediction stops working.
+Allow about 15–20 minutes for a chapter. Before you move a slider, take a guess. Even “that curve ought to be flat” gives you a reason to stop at the first bend and figure out what happened.
 
-You can do every experiment in your phone’s browser. The Python 3 examples are optional, self-contained and use only the standard library. From Chapter 6 on, the plots use values calculated by that Python when the book is built. Tap a point to inspect it or swap the axes to see what happens as the other input changes.
+Every experiment works in your phone’s browser. If you’re curious about the arithmetic, open **View Python**. The examples run with Python 3 and its standard library. From Chapter 6 onward, the plots use numbers the examples calculated when the book was built. Tap a point to see its inputs in the code, or swap the axes to explore the other variable.
 
-Try the questions before opening the worked answers. When you can explain a result and say what evidence would change your mind, mark the chapter complete. Only you can mark it complete, and your checks stay in this browser.
+The answers at the end of each chapter stay folded away until you open them. Try explaining one to a colleague, real or imaginary. You decide when to mark a chapter complete, and your checkmarks stay in this browser.
 
-If you’re debugging a live issue, try the [diagnostic checklist](reference.html#first-five-minutes), the cases on [noise](day-37.html) and [distortion](day-38.html), or the [uplink simulator](day-40.html). Each experiment leaves some details out so you can isolate one effect. For a real modem, compare its trace with the specification release and configuration it uses.
+If you came here with a trace open, try the [diagnostic checklist](reference.html#first-five-minutes) or look up a label in the [glossary](reference.html#glossary). The cases on [noise](day-37.html) and [distortion](day-38.html) show how to test an explanation against a measurement. The [uplink simulator](day-40.html) deliberately leaves out some of the messier parts of a real modem. When a detail matters to your trace, check the equipment configuration and the release of the specification it implements.
 
 ## Contents
