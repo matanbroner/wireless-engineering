@@ -1,6 +1,6 @@
 [
-["I. Radio fundamentals", "Measuring power in dB and dBm", "Why might a phone be harder to hear when it gets more room to transmit?", "2026-12-24"],
-["I. Radio fundamentals", "Power per unit of bandwidth", "What happens to the power in each slice of spectrum when an upload gets more bandwidth?", "2026-12-25"],
+["I. Radio fundamentals", "Measuring power in dB and dBm", "How can a radio send four bits across a room? How much of the power reaches the other side?", "2026-12-24"],
+["I. Radio fundamentals", "Power per unit of bandwidth", "What else does a receiver pick up when it listens to more frequencies at once?", "2026-12-25"],
 ["I. Radio fundamentals", "Antenna gain and direction", "How can one transmitter’s data sheet list both 200 mW and 20 W?", "2026-12-26"],
 ["I. Radio fundamentals", "Path loss and link budgets", "How much of a phone’s power reaches a satellite as it crosses the sky?", "2026-12-27"],
 ["II. The receiver", "Thermal noise and noise figure", "Why can a signal still be hard to decode after 100 dB of amplification?", "2026-12-28"],

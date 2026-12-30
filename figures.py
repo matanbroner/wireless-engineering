@@ -94,7 +94,7 @@ def uplink(p):
         p.text(x+76,y+26,desc)
     p.arrow(90,54,90,76)
     p.arrow(305,76,305,54)
-    for x,top,low in [(14,'Encode bits','Form a waveform'),(229,'Decode bits','Measure the wave')]:
+    for x,top,low in [(14,'Read the bits','Drive the antenna'),(229,'Recover the bits','Measure voltage')]:
         p.box(x,80,152,60,blue,.06)
         p.text(x+76,102,top,blue)
         p.text(x+76,127,low,blue)
@@ -102,12 +102,86 @@ def uplink(p):
     p.arrow(305,179,305,140)
     p.text(197,160,'Radio path',rust,bold=True)
     p.line(90,198,305,198,faint)
-    p.plot(90,304,lambda x:198-16*cos((x-90)*.33)*(.63+.37*sin((x-90)*.11)),rust)
+    p.plot(90,304,lambda x:198-(22-16*(x-90)/214)*cos((x-90)*.33),rust)
 
     return 222,'Data at the phone becomes a waveform. A base station measures that waveform and attempts to recover the data.'
 
 
-@drawing('Power measured at four ports')
+@drawing('Sending four bits by switching a radio on and off')
+def four_bits(p):
+    x,w=24,88
+    for i,bit in enumerate([1,0,1,1]):
+        start=x+i*w
+        p.text(start+w/2,21,bit,ink,size=17,bold=True)
+        p.line(start,30,start,111,faint,1,'4 4')
+        p.line(start,70,start+w,70,faint,1)
+        p.plot(start,start+w,lambda u:70-30*bit*sin(turn*3*(u-start)/w),blue,2,n=72)
+    p.line(x+4*w,30,x+4*w,111,faint,1,'4 4')
+    p.span(x,x+w,120,'1 µs',rust,18)
+    p.arrow(162,124,364,124,soft,1.2)
+    p.text(254,144,'Time',soft)
+    return 152,'A voltage recorded over four equal intervals. Three cycles in the first microsecond, silence in the second, then six continuous cycles over the last two microseconds. The bits are one, zero, one, one.'
+
+
+@drawing('Counting cycles over the same length of time')
+def cycles(p):
+    x,w=27,346
+    for i,(n,a,label) in enumerate([(2,23,'2 MHz'),(4,23,'4 MHz'),(4,11.5,'4 MHz, half the amplitude')]):
+        y=54+85*i
+        p.text(x,y-31,label,ink,'start',15,True)
+        p.line(x,y,x+w,y,faint)
+        p.line(x,y-25,x,y+25,soft)
+        p.line(x+w,y-25,x+w,y+25,soft)
+        for j in range(1,n):
+            u=x+w*j/n
+            p.line(u,y-24,u,y+24,faint,1,'3 3')
+        p.plot(x,x+w,lambda u:y-a*sin(turn*n*(u-x)/w),blue if not i else rust,2.2,n=144)
+    p.span(x,x+w,260,'1 microsecond',soft,21)
+    return 290,'The three voltage traces cover one microsecond each. The first has two cycles. The other two have four cycles, even though the last wave is half as tall.'
+
+
+@drawing('Moving a band and making it wider')
+def bands(p):
+    x,w=44,154
+    for j in range(3):
+        xx=x+j*w
+        p.line(xx,34,xx,201,faint,1,'3 3')
+        p.text(xx,222,900+j,ink)
+    for j,(start,width,title) in enumerate([(0,1,'Original band'),(1,1,'Shift the band'),(0,2,'Double the width')]):
+        y=33+66*j
+        p.text(x,y-9,title,ink,'start',15,True)
+        p.box(x+w*start,y,w*width,28,blue if j<2 else rust,.1,1.5)
+        p.text(x+w*(start+width/2),y+19,str(width)+' MHz',blue if j<2 else rust,bold=True)
+    p.arrow(x,201,x+2*w+20,201,soft,1.2)
+    p.text(200,246,'Frequency (MHz)',soft)
+    return 255,'From 900 to 901 MHz is one megahertz wide. Moving both ends up by one puts the same width between 901 and 902. Keeping the lower end at 900 and moving the upper end to 902 doubles the width.'
+
+
+@drawing('Sending four bits in two turns')
+def together(p):
+    x,w=64,154
+    p.text(x+w/2,18,'First microsecond',ink,bold=True)
+    p.text(x+w*1.5,18,'Second microsecond',ink,bold=True)
+    for i in range(3):
+        p.line(x+i*w,27,x+i*w,282,faint,1,'4 4')
+    for j,(y,label,c) in enumerate([(77,'3 MHz',blue),(166,'4 MHz',rust),(248,'Sum',ink)]):
+        p.text(x-6,y+5,label,c,'end',13,True)
+        p.line(x,y,x+2*w,y,faint)
+        for i in (0,1):
+            start=x+i*w
+            if j<2:
+                p.text(start+w/2,y-27,1 if j==0 else i,c,size=16,bold=True)
+            def voltage(u):
+                t=(u-start)/w
+                low,high=sin(turn*3*t),i*sin(turn*4*t)
+                return y-18*(low,high,low+high)[j]
+            p.plot(start,start+w,voltage,c,2.1,n=144)
+    p.arrow(x,291,x+2*w,291,soft,1.2)
+    p.text(x+w,311,'Time',soft)
+    return 320,'During the first microsecond only the 3 MHz tone is on, sending one and zero. In the second both the 3 MHz and 4 MHz tones are on, sending one and one. The receiver measures their sum as one voltage.'
+
+
+@drawing('Power measured at four connections')
 def levels(p):
     xs = [14,135,239,374]
     for x,v,m in zip(xs,['0','20','16.99','26.99'],[1,100,50,500]):
@@ -174,6 +248,22 @@ def pattern(p):
         p.arrow(x,y,x+38*gain(0),y,rust,2.3)
         p.text(x,194,'1× forward' if x<200 else '2× forward',rust,bold=True)
     return 206,'Polar sections of two equal-power sources. Radius shows intensity. One is uniform and one has twice the intensity forward and zero backward.'
+
+
+@drawing('How two waves add at a receiving antenna')
+def addition(p):
+    for col,(name,sign) in enumerate([('Same phase',1),('Half a cycle apart',-1)]):
+        x=18+col*198
+        p.text(x+82,20,name,ink,bold=True)
+        for y,a,label,c in [(62,16,'A',blue),(119,16*sign,'B',rust),(199,16*(1+sign),'A + B',ink)]:
+            p.line(x,y,x+164,y,faint,1)
+            p.plot(x,x+164,lambda u:y-a*sin(turn*2*(u-x)/164),c,2.3)
+            if col==0:
+                p.text(200,y+4,label,soft,size=13)
+        p.line(x,151,x+164,151,faint,1,'3 3')
+        p.arrow(x,245,x+164,245,soft,1)
+        p.text(x+82,263,'Time',soft)
+    return 273,'At left two equal voltage traces line up and sum to twice their individual amplitudes. At right the second trace lags by half a cycle, so the sum is zero at every instant.'
 
 
 @drawing('Slant range at two elevations')

@@ -1,40 +1,66 @@
-<section id="day-one-grant" class="tabular-nums" aria-label="Effect of grant size on power per resource block">
+<section id="day-one-grant" class="tabular-nums" aria-label="Compare the location and width of two frequency bands">
 <style>
-#day-one-grant .strip{height:30px;display:flex;gap:0;background:var(--muted);margin-block:6px 12px}
-#day-one-grant .strip div{flex:1;background:var(--viz-series-1)}
-#day-one-grant .strip div:nth-child(n+2){opacity:.28} #day-one-grant .strip div:nth-child(even){opacity:.5}
+#day-one-grant .track{background:var(--muted);margin-block:5px 9px}
+#day-one-grant .strip{display:flex;height:24px;color:var(--links)}
+#day-one-grant .choice{color:var(--ochre)}
+#day-one-grant .strip i{flex:1;background:currentColor;border-right:1px solid var(--code)}
+#day-one-grant .scale{display:flex;justify-content:space-between;gap:4px;font-size:.9em}
+#day-one-grant .power{margin:.8em 0 .1em}
 </style>
-<h3>Power per resource block</h3>
+<h3>Moving a band or making it wider</h3>
 <label class="form-label">Total transmit power · <output>23 dBm</output>
 <input class="form-range" type="range" min="10" max="23" value="23"></label>
 <label class="form-label">Blocks assigned · <output>10 RBs</output>
 <input class="form-range" type="range" min="1" max="100" value="10"></label>
-<div class="viz-row"><button class="btn">20 RBs</button><button class="btn">40 RBs</button><button class="btn">Reset</button></div>
+<div class="viz-row"><button class="btn" type="button">Move up</button><button class="btn" type="button">20 RBs</button><button class="btn" type="button">40 RBs</button><button class="btn" type="button">Reset</button></div>
 <hr>
+<div class="text-small">Original · 900.00–901.80 MHz</div>
+<div class="track" aria-hidden="true"><div class="strip"></div></div>
 <div aria-live="polite">
-<span class="reading"></span><div class="strip" aria-hidden="true"></div>
-<span class="reading"></span><div class="strip" aria-hidden="true"></div>
-<h3></h3><div class="text-muted"></div>
+<div class="selected text-small"></div>
+<div class="track" aria-hidden="true"><div class="strip choice"></div></div>
+<div class="scale text-muted"><span>900</span><span>Frequency (MHz)</span><span class="end-frequency"></span></div>
+<h3 class="power"></h3>
+<div class="reading"></div>
+<div class="change text-muted text-small"></div>
 </div>
 </section>
 <script>
 (()=>{
-const r=document.getElementById('day-one-grant'),[p,n]=r.querySelectorAll('input'),[x,y]=r.querySelectorAll('output'),[a,b]=r.querySelectorAll('.reading'),[s,t]=r.querySelectorAll('.strip')
-function blocks(node,count){
-node.replaceChildren(...Array.from({length:count},()=>document.createElement('div')))
+const root=document.getElementById('day-one-grant')
+const [power,count]=root.querySelectorAll('input')
+const [level,blocks]=root.querySelectorAll('output')
+const [original,current]=root.querySelectorAll('.strip')
+const [move,twenty,forty,reset]=root.querySelectorAll('button')
+const set=(selector,value)=>root.querySelector(selector).textContent=value
+let offset=0
+function band(el,start,n,scale){
+  el.style.marginLeft=100*start/scale+'%'
+  el.style.width=100*n/scale+'%'
+  if(el.childElementCount!==n)
+    el.replaceChildren(...Array.from({length:n},()=>document.createElement('i')))
 }
-blocks(s,10)
 function draw(){
-const k=+n.value,v=+p.value,base=10**(v/10),delta=10*Math.log10(10/k)
-x.value=v+' dBm';y.value=k+' RB'+(k===1?'':'s')
-a.textContent='10 RBs · '+(base/10).toFixed(2)+' mW per RB'
-b.textContent=y.value+' · '+(base/k).toFixed(2)+' mW per RB'
-blocks(t,k)
-r.querySelector('[aria-live] h3').textContent=(v-10*Math.log10(k)).toFixed(2)+' dBm per RB'
-r.querySelector('.text-muted').textContent=(delta>0?'+':'')+delta.toFixed(2)+' dB vs. 10 RBs at '+v+' dBm total'
+  const n=Number(count.value),dbm=Number(power.value)
+  const low=900+offset*.18,width=n*.18
+  const scale=Math.max(50,n+10)
+  const perBlock=dbm-10*Math.log10(n),delta=10*Math.log10(10/n)
+  level.value=dbm+' dBm'
+  blocks.value=n+(n===1?' RB':' RBs')
+  move.textContent=offset?'Move back':'Move up'
+  band(original,0,10,scale)
+  band(current,offset,n,scale)
+  set('.selected','Now · '+low.toFixed(2)+'–'+(low+width).toFixed(2)+' MHz')
+  set('.end-frequency',(900+scale*.18).toFixed(2))
+  set('.power',width.toFixed(2)+' MHz wide')
+  set('.reading',(10**(dbm/10)/n).toFixed(2)+' mW per block · '+perBlock.toFixed(2)+' dBm')
+  set('.change',(delta>0?'+':'')+delta.toFixed(2)+' dB per block compared with 10 blocks at the same total power')
 }
-p.oninput=n.oninput=draw
-r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)p.value=23;n.value=[20,40,10][i];draw()})
+power.oninput=count.oninput=draw
+move.onclick=()=>{offset=offset?0:10;draw()}
+twenty.onclick=()=>{count.value=20;draw()}
+forty.onclick=()=>{count.value=40;draw()}
+reset.onclick=()=>{count.value=10;power.value=23;offset=0;draw()}
 draw()
 })()
 </script>

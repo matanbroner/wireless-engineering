@@ -99,7 +99,7 @@ try {
 </div>
 <h1 id="title"><a href="#title">How a phone sets transmit power</a></h1>
 
-<article><p>A phone is uploading a video. The base station gives it twice as much bandwidth and the phone turns up its transmit power by 3 dB. A moment later the base station doubles the bandwidth again. This time the power hardly budges. Did the phone miss a command?</p>
+<article><p>A phone is uploading a video. The base station gives it ten <a href="day-01.html#sharing-power-across-rbs">resource blocks</a> in place of five. The phone doubles its transmit power, up 3 dB, so each block gets the same share in milliwatts as before. A moment later it gets twenty blocks. This time the power hardly budges. Did the phone miss a command?</p>
 <p>There are two decisions here. The base station decides when the phone may transmit and which frequencies it may use. It sends those instructions in an uplink <em>grant</em>. The phone then calculates how much power to use for the transmission. This is the power calculation for the <strong>physical uplink shared channel</strong> (PUSCH), the radio channel the phones in a cell share for uploads.</p>
 <p>Imagine logging two numbers for every grant, the power the calculation calls for and the power the phone actually sends. In our example the two columns agree until the phone hits its limit. After that, the gap between them tells us how much more power the phone would need.</p>
 <h3 id="following-one-phone-through-four-grants"><a href="#following-one-phone-through-four-grants">Following one phone through four grants</a></h3>

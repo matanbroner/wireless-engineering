@@ -65,7 +65,9 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 
 **AGC** — Automatic gain control. The receiver turns the gain up for a weak signal and down for a strong one to make good use of the converter’s range.
 
-**Bandwidth** — The width of a range of frequencies. A receiver listening from 900 to 905 MHz covers 5 MHz. The data rate in bits per second also depends on how much information the receiver can recover from that band.
+**Amplitude** — For a steady tone, the height from the middle of the wave to a peak. Compare [three waves](day-01.html#fig-cycles) with different heights and frequencies.
+
+**Bandwidth** — The difference between the highest and lowest frequencies in a band. A receiver listening from 900 to 905 MHz covers 5 MHz. Try [moving the band or making it wider](day-01.html#lab-2).
 
 **Base station** — The network equipment that sends radio signals to nearby devices and receives their transmissions. One base station can serve several cells.
 
@@ -98,6 +100,8 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 **EIRP** — Equivalent isotropically radiated power. How much power would an ideal antenna radiating equally in every direction need to match the signal in the direction you’re measuring?
 
 **EVM** — Error vector magnitude. Measure the distance between each received point and its intended position. Divide the root mean square (RMS) of those distances by the RMS length of the intended points. Check which corrections the instrument applied first.
+
+**Frequency** — How many complete cycles pass a point in one second. One cycle per second is one hertz (Hz). [Count the cycles](day-01.html#frequency).
 
 **gNB / eNB** — The base stations in 5G New Radio (NR) and LTE, respectively.
 
@@ -145,6 +149,8 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 
 **PH / PHR** — Power headroom and power headroom report. For the Type 1 example, subtract the power the grant calls for from the applicable limit. Check which cell and grant the value describes and how old it is.
 
+**Phase** — Where a wave is in its cycle relative to a reference. A quarter of a turn is 90°. See how [two waves add or cancel](day-03.html#fig-addition).
+
 **Pilot** — A known signal the receiver can use to measure how the channel changes a transmission.
 
 **PRB / RE** — Physical resource block and resource element. A resource block (RB) spans twelve adjacent subcarriers in frequency. An RE occupies one subcarrier for one OFDM symbol on a given port. An RB-symbol counts one RB for one symbol interval.
@@ -173,11 +179,15 @@ Adding a gain to a signal? Add the gain in dB directly to the level in dBm. Comb
 
 **TA / TPC** — Timing advance and transmit power control. The first adjusts when the phone starts transmitting. The second adjusts how much power it requests.
 
+**Tone** — A wave that repeats smoothly at a single frequency. A receiver can pick out [two tones](day-01.html#fig-together) from a single voltage recording.
+
 **Transport block / TBS** — A chunk of data handed to the physical layer for transmission. The transport block size counts its bits before the physical layer adds the error check.
 
 **UE** — User equipment, such as a handset or modem.
 
 **Uplink / downlink** — The uplink carries transmissions from the device to the base station. The downlink runs in the other direction.
+
+**Wavelength** — The distance a wave travels during one cycle. Divide the speed of the wave by its frequency. At 2 GHz in free space, [one wavelength](day-03.html#beamwidth-and-pointing) is about 15 cm.
 
 ## Specifications and textbooks
 

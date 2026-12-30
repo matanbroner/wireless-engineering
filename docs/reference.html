@@ -274,7 +274,8 @@ try {
 <p><strong>ACLR</strong> — Adjacent channel leakage ratio. Divide the filtered power in the wanted channel by the filtered power in the neighboring channel. A larger ratio means less relative leakage.</p>
 <p><strong>ADC / DAC</strong> — Analog-to-digital and digital-to-analog converters. An ADC samples an analog signal and turns each reading into a number. A DAC takes numbers and produces an analog signal.</p>
 <p><strong>AGC</strong> — Automatic gain control. The receiver turns the gain up for a weak signal and down for a strong one to make good use of the converter’s range.</p>
-<p><strong>Bandwidth</strong> — The width of a range of frequencies. A receiver listening from 900 to 905 MHz covers 5 MHz. The data rate in bits per second also depends on how much information the receiver can recover from that band.</p>
+<p><strong>Amplitude</strong> — For a steady tone, the height from the middle of the wave to a peak. Compare <a href="day-01.html#fig-cycles">three waves</a> with different heights and frequencies.</p>
+<p><strong>Bandwidth</strong> — The difference between the highest and lowest frequencies in a band. A receiver listening from 900 to 905 MHz covers 5 MHz. Try <a href="day-01.html#lab-2">moving the band or making it wider</a>.</p>
 <p><strong>Base station</strong> — The network equipment that sends radio signals to nearby devices and receives their transmissions. One base station can serve several cells.</p>
 <p><strong>BLER</strong> — Block error rate. The fraction of blocks the receiver fails to decode. Count first attempts, all attempts or blocks still missing after all retries, and specify which you used.</p>
 <p><strong>BSR</strong> — Buffer status report. The phone tells the base station how much uplink data is waiting in each logical channel group.</p>
@@ -291,6 +292,7 @@ try {
 <p><strong>DM-RS</strong> — Demodulation reference signal. The receiver knows what these symbols should look like and uses the difference to estimate how the channel changed them.</p>
 <p><strong>EIRP</strong> — Equivalent isotropically radiated power. How much power would an ideal antenna radiating equally in every direction need to match the signal in the direction you’re measuring?</p>
 <p><strong>EVM</strong> — Error vector magnitude. Measure the distance between each received point and its intended position. Divide the root mean square (RMS) of those distances by the RMS length of the intended points. Check which corrections the instrument applied first.</p>
+<p><strong>Frequency</strong> — How many complete cycles pass a point in one second. One cycle per second is one hertz (Hz). <a href="day-01.html#frequency">Count the cycles</a>.</p>
 <p><strong>gNB / eNB</strong> — The base stations in 5G New Radio (NR) and LTE, respectively.</p>
 <p><strong>Goodput</strong> — New payload bits successfully delivered per second. Count a payload only once, no matter how many tries it took.</p>
 <p><strong>Grant</strong> — The radio resources assigned for a transmission, including when it takes place and which frequencies it uses.</p>
@@ -314,6 +316,7 @@ try {
 <p><strong>PAPR</strong> — Peak-to-average power ratio. State the observation interval and sampling convention.</p>
 <p><strong>PF</strong> — Proportional fair scheduling. A phone gets a high score when the rate it could achieve now is high compared with its own recent average.</p>
 <p><strong>PH / PHR</strong> — Power headroom and power headroom report. For the Type 1 example, subtract the power the grant calls for from the applicable limit. Check which cell and grant the value describes and how old it is.</p>
+<p><strong>Phase</strong> — Where a wave is in its cycle relative to a reference. A quarter of a turn is 90°. See how <a href="day-03.html#fig-addition">two waves add or cancel</a>.</p>
 <p><strong>Pilot</strong> — A known signal the receiver can use to measure how the channel changes a transmission.</p>
 <p><strong>PRB / RE</strong> — Physical resource block and resource element. A resource block (RB) spans twelve adjacent subcarriers in frequency. An RE occupies one subcarrier for one OFDM symbol on a given port. An RB-symbol counts one RB for one symbol interval.</p>
 <p><strong>PSD</strong> — Power spectral density. Power per unit bandwidth.</p>
@@ -328,9 +331,11 @@ try {
 <p><strong>Subcarrier</strong> — One of the individual tones that share the bandwidth of an OFDM transmission.</p>
 <p><strong>Symbol</strong> — One choice from a set of possible signals. Four choices can encode two bits. In the phrase “OFDM symbol,” the term refers to a whole interval during which many tones can each carry a choice.</p>
 <p><strong>TA / TPC</strong> — Timing advance and transmit power control. The first adjusts when the phone starts transmitting. The second adjusts how much power it requests.</p>
+<p><strong>Tone</strong> — A wave that repeats smoothly at a single frequency. A receiver can pick out <a href="day-01.html#fig-together">two tones</a> from a single voltage recording.</p>
 <p><strong>Transport block / TBS</strong> — A chunk of data handed to the physical layer for transmission. The transport block size counts its bits before the physical layer adds the error check.</p>
 <p><strong>UE</strong> — User equipment, such as a handset or modem.</p>
 <p><strong>Uplink / downlink</strong> — The uplink carries transmissions from the device to the base station. The downlink runs in the other direction.</p>
+<p><strong>Wavelength</strong> — The distance a wave travels during one cycle. Divide the speed of the wave by its frequency. At 2 GHz in free space, <a href="day-03.html#beamwidth-and-pointing">one wavelength</a> is about 15 cm.</p>
 <h2 id="specifications-and-textbooks"><a href="#specifications-and-textbooks">Specifications and textbooks</a></h2>
 <p>The group that writes the LTE and 5G standards, 3GPP, divides them into technical specifications (TS). In a reference such as “TS 38.211 section 5,” the number 38.211 identifies a document and 5 is a section inside it. These links span several releases. To reproduce a particular device’s behavior, check which version and options it implements.</p>
 <ul>
